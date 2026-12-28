@@ -650,11 +650,11 @@
         <h1>Android systems &amp; AI safety work — built and shipped <em>from a phone.</em></h1>
         <p class="hero-sub">
           No laptop. Kotlin, Jetpack Compose, non-root Accessibility &amp; NotificationListener tooling,
-          Termux + GitHub Actions CI, and compositional LLM safety research.
-          Updated Dec 2026 with <strong>Vellum Journal</strong> and <strong>CalmRead</strong>.
+          Termux + GitHub Actions CI, and compositional LLM safety research — managed live from <strong>Atelier</strong>.
+          Every project below is shipped and backed by real screenshots.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#work">Explore 24 Projects ↓</a>
+          <a class="btn btn-primary" href="#work">Explore 20 Shipped Apps ↓</a>
           <a class="btn btn-ghost" href="https://github.com/krishna000627-pixel" target="_blank" rel="noopener">GitHub ↗</a>
           <button class="btn btn-ghost" id="heroUploadBtn">Upload Photos</button>
         </div>
@@ -675,8 +675,8 @@
 
     <div class="metrics">
       <div class="metric">
-        <div class="metric-val">87</div>
-        <div class="metric-label">GitHub Repos (49 Pub / 38 Priv)</div>
+        <div class="metric-val">20</div>
+        <div class="metric-label">Shipped Apps</div>
       </div>
       <div class="metric">
         <div class="metric-val">49k+</div>
@@ -1096,11 +1096,11 @@
       items.push({ url: cp.dataUrl, cap: cp.cap || (p ? p.title : "Uploaded"), wide: !!cp.wide, customId: cp.id });
     });
     const picks = [
-      ["vellum-journal", 0], ["calmread", 0], ["flownode", 0], ["tiledeck", 0],
-      ["questblock", 0], ["questblock", 1], ["swarkatha", 0], ["groq-humanizer", 0],
-      ["focus-brick", 0], ["gemini-live", 0], ["sentinel", 0], ["llm-boundaries", 0],
-      ["apphub", 0], ["aria-reply", 0], ["appboundry", 0], ["bgbrowser", 0],
-      ["gscholar", 0], ["videowall", 0], ["locallift", 0], ["myne", 0]
+      ["vellum-journal", 1], ["calmread", 3], ["swarkatha", 1], ["swarkatha", 3],
+      ["flownode", 1], ["tiledeck", 1], ["ashwa", 1], ["ashwa", 2],
+      ["sentinel", 1], ["sleeptimer", 0], ["trackit", 0], ["novelscraper", 0],
+      ["apphub", 0], ["questblock", 0], ["llm-boundaries", 0], ["aria-reply", 0],
+      ["appboundry", 0], ["bgbrowser", 0], ["gscholar", 0], ["locallift", 0], ["myne", 0]
     ];
     picks.forEach(([id, idx]) => {
       const p = PROJECTS.find(x => x.id === id);
@@ -1120,6 +1120,15 @@
   }
 
   function renderArchive() {
+    const sec = document.getElementById("archive");
+    const navLink = document.querySelector('a[href="#archive"]');
+    if (!ARCHIVE.length) {
+      if (sec) sec.classList.add("hidden");
+      if (navLink) navLink.classList.add("hidden");
+      return;
+    }
+    if (sec) sec.classList.remove("hidden");
+    if (navLink) navLink.classList.remove("hidden");
     $("#archiveList").innerHTML =
       `<div class="archive-row head"><div>Project</div><div>Status</div><div>What it does</div><div style="text-align:right;">Stack</div></div>` +
       ARCHIVE.map(item => {
