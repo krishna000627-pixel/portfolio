@@ -39,7 +39,7 @@
       "tagline": "Editorial Dark Obsidian personal App Store + AI & ZIP publisher synced live with this portfolio.",
       "category": "Flagships",
       "visibility": "private",
-      "stats": "v1.2.0 · Kotlin · Atomic Git API",
+      "stats": "v1.3.0 · Kotlin · Atomic Git API",
       "repoUrl": "https://github.com/krishna000627-pixel/krishna-store",
       "stack": [
         "Kotlin",
@@ -120,7 +120,8 @@
           "cap": "Vellum v1.3.0 — Export & Backup",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/vellum-hero.jpg"
     },
     {
       "id": "calmread",
@@ -178,7 +179,8 @@
           "cap": "CalmRead — Manage 22 RSS Feeds",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/calmread.jpg"
     },
     {
       "id": "swarkatha",
@@ -240,7 +242,8 @@
           "cap": "SwarKatha — Term Definition Sheet",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/swarkatha.jpg"
     },
     {
       "id": "questblock",
@@ -297,7 +300,8 @@
           "cap": "QuestBlock — Board Overview",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/showcase/themes-hero.png"
     },
     {
       "id": "llm-boundaries",
@@ -384,7 +388,8 @@
           "cap": "FlowNode — Execution History",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/flownode.jpg"
     },
     {
       "id": "tiledeck",
@@ -425,7 +430,8 @@
           "cap": "TileDeck — PIN App Lock",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/tiledeck.jpg"
     },
     {
       "id": "ashwa",
@@ -471,7 +477,8 @@
           "cap": "Ashwa — Saved Plans",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/ashwa.jpg"
     },
     {
       "id": "apphub",
@@ -564,7 +571,8 @@
           "cap": "Sentinel — VirusTotal & Exodus",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/sentinel.jpg"
     },
     {
       "id": "aria-reply",
