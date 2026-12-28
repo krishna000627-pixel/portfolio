@@ -39,7 +39,7 @@
       "tagline": "Editorial Dark Obsidian personal App Store + AI & ZIP publisher synced live with this portfolio.",
       "category": "Flagships",
       "visibility": "private",
-      "stats": "v1.3.0 · Kotlin · Atomic Git API",
+      "stats": "v1.4.0 · Kotlin · Cached Git API",
       "repoUrl": "https://github.com/krishna000627-pixel/krishna-store",
       "stack": [
         "Kotlin",
@@ -119,6 +119,11 @@
           "url": "./assets/screens/vellum/03-export.jpg",
           "cap": "Vellum v1.3.0 — Export & Backup",
           "wide": false
+        },
+        {
+          "url": "./assets/screens/vellum/04-editor.jpg",
+          "cap": "Vellum — Quiet Morning Editor",
+          "wide": false
         }
       ],
       "bannerUrl": "./assets/covers/vellum-hero.jpg"
@@ -177,6 +182,11 @@
         {
           "url": "./assets/screens/calmread/06-feeds.jpg",
           "cap": "CalmRead — Manage 22 RSS Feeds",
+          "wide": false
+        },
+        {
+          "url": "./assets/screens/calmread/07-saved.jpg",
+          "cap": "CalmRead — Saved & Highlights",
           "wide": false
         }
       ],
@@ -299,6 +309,21 @@
           "url": "./assets/showcase/questblock-board.png",
           "cap": "QuestBlock — Board Overview",
           "wide": false
+        },
+        {
+          "url": "./assets/questblock-4.webp",
+          "cap": "QuestBlock — Focus & Timers",
+          "wide": false
+        },
+        {
+          "url": "./assets/questblock-5.webp",
+          "cap": "QuestBlock — Shop & Themes",
+          "wide": false
+        },
+        {
+          "url": "./assets/questblock-6.webp",
+          "cap": "QuestBlock — Analytics",
+          "wide": false
         }
       ],
       "bannerUrl": "./assets/showcase/themes-hero.png"
@@ -386,6 +411,11 @@
         {
           "url": "./assets/screens/flownode/03-executions.jpg",
           "cap": "FlowNode — Execution History",
+          "wide": false
+        },
+        {
+          "url": "./assets/screens/flownode/04-settings.jpg",
+          "cap": "FlowNode — Background Engine & Permission Hub",
           "wide": false
         }
       ],
@@ -476,6 +506,21 @@
           "url": "./assets/screens/ashwa/04-plans-list.jpg",
           "cap": "Ashwa — Saved Plans",
           "wide": false
+        },
+        {
+          "url": "./assets/screens/ashwa/05-plans-hub.jpg",
+          "cap": "Ashwa — Saved Co-Plans Hub",
+          "wide": false
+        },
+        {
+          "url": "./assets/screens/ashwa/06-git-repos.jpg",
+          "cap": "Ashwa — All 88 Repos Synced",
+          "wide": false
+        },
+        {
+          "url": "./assets/screens/ashwa/07-plan-detail.jpg",
+          "cap": "Ashwa — Plan Detail & Transcript",
+          "wide": false
         }
       ],
       "bannerUrl": "./assets/covers/ashwa.jpg"
@@ -531,6 +576,26 @@
         {
           "url": "./assets/screens/apphub/06-builds.jpg",
           "cap": "App Hub — CI Build Log",
+          "wide": false
+        },
+        {
+          "url": "./assets/screens/apphub/07-settings.jpg",
+          "cap": "App Hub — Accounts & Notifications",
+          "wide": false
+        },
+        {
+          "url": "./assets/screens/apphub/08-app-settings.jpg",
+          "cap": "App Hub — Build & Keystore Controls",
+          "wide": false
+        },
+        {
+          "url": "./assets/screens/apphub/09-info.jpg",
+          "cap": "App Hub — App Info & Package Metadata",
+          "wide": false
+        },
+        {
+          "url": "./assets/screens/apphub/10-whats-new.jpg",
+          "cap": "App Hub — Silent Update Release Log",
           "wide": false
         }
       ]
@@ -611,6 +676,16 @@
           "url": "./assets/aria-3.webp",
           "cap": "Aria Reply — Filters & Context",
           "wide": false
+        },
+        {
+          "url": "./assets/aria-4.webp",
+          "cap": "Aria Reply — Reply Engine",
+          "wide": false
+        },
+        {
+          "url": "./assets/aria-5.webp",
+          "cap": "Aria Reply — Rules & Logs",
+          "wide": false
         }
       ]
     },
@@ -639,6 +714,16 @@
         {
           "url": "./assets/screens/novelscraper/01-library.jpg",
           "cap": "NovelScraper — Active Library",
+          "wide": false
+        },
+        {
+          "url": "./assets/screens/novelscraper/02-active.jpg",
+          "cap": "NovelScraper — Active Download Progress",
+          "wide": false
+        },
+        {
+          "url": "./assets/screens/novelscraper/03-add.jpg",
+          "cap": "NovelScraper — Multi-Source Add Book",
           "wide": false
         }
       ]
@@ -740,6 +825,16 @@
           "url": "./assets/camouflage-3.webp",
           "cap": "AppBoundary — Vault Controls",
           "wide": false
+        },
+        {
+          "url": "./assets/camouflage-4.webp",
+          "cap": "AppBoundary — Access Rules",
+          "wide": false
+        },
+        {
+          "url": "./assets/camouflage-5.webp",
+          "cap": "AppBoundary — Security Options",
+          "wide": false
         }
       ]
     },
@@ -778,6 +873,16 @@
         {
           "url": "./assets/bgbrowser-3.webp",
           "cap": "BgBrowser — Settings",
+          "wide": false
+        },
+        {
+          "url": "./assets/bgbrowser-4.webp",
+          "cap": "BgBrowser — Background Reader",
+          "wide": false
+        },
+        {
+          "url": "./assets/bgbrowser-5.webp",
+          "cap": "BgBrowser — Tor & Privacy",
           "wide": false
         }
       ]
@@ -819,6 +924,16 @@
           "url": "./assets/gscholar-3.webp",
           "cap": "GScholar — Reader & Notes",
           "wide": false
+        },
+        {
+          "url": "./assets/gscholar-4.webp",
+          "cap": "GScholar — Citations & Tags",
+          "wide": false
+        },
+        {
+          "url": "./assets/gscholar-5.webp",
+          "cap": "GScholar — Paper Detail",
+          "wide": false
         }
       ]
     },
@@ -856,6 +971,21 @@
         {
           "url": "./assets/screens/videowall/01-settings.jpg",
           "cap": "VideoWall — Theme & Shuffle Settings",
+          "wide": false
+        },
+        {
+          "url": "./assets/screens/videowall/02-empty.jpg",
+          "cap": "VideoWall — Clean Start Library",
+          "wide": false
+        },
+        {
+          "url": "./assets/videowall-3.webp",
+          "cap": "VideoWall — Playback Modes",
+          "wide": false
+        },
+        {
+          "url": "./assets/videowall-4.webp",
+          "cap": "VideoWall — Batch Controls",
           "wide": false
         }
       ]
@@ -945,6 +1075,16 @@
         {
           "url": "./assets/myne-1.webp",
           "cap": "Myne — Home Grid",
+          "wide": false
+        },
+        {
+          "url": "./assets/myne-2.webp",
+          "cap": "Myne — Discover & Catalog",
+          "wide": false
+        },
+        {
+          "url": "./assets/myne-3.webp",
+          "cap": "Myne — Reading View",
           "wide": false
         }
       ]
