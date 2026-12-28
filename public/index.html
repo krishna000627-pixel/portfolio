@@ -1,61 +1,1888 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Krishna - Android apps</title>
-<meta name="description" content="Android apps built and shipped from a phone.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Krishna Tiwari — Android Systems &amp; AI Safety Portfolio</title>
+<meta name="description" content="Android developer from Harda, MP building Kotlin/Jetpack Compose apps, non-root automation tools, and independent AI safety research — shipped entirely from a phone via Termux + GitHub Actions." />
+<meta name="theme-color" content="#08080a" />
+<link rel="canonical" href="https://krishna000627-pixel.github.io/portfolio/" />
+
+<!-- OpenGraph / Twitter -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://krishna000627-pixel.github.io/portfolio/" />
+<meta property="og:title" content="Krishna Tiwari — Android Systems &amp; AI Safety" />
+<meta property="og:description" content="87 GitHub repos, 49k+ LOC flagship QuestBlock, Vellum Journal, CalmRead, FlowNode, TileDeck, and LLM compositional safety research — built from a phone." />
+<meta property="og:image" content="https://krishna000627-pixel.github.io/portfolio/assets/covers/tiledeck.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Krishna Tiwari — Android Systems &amp; AI Safety" />
+<meta name="twitter:description" content="Kotlin/Compose Android apps &amp; independent LLM safety research, built and shipped from a phone." />
+<meta name="twitter:image" content="https://krishna000627-pixel.github.io/portfolio/assets/covers/tiledeck.jpg" />
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308080a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23e8c589' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23e8c589' font-family='Georgia,serif' font-style='italic' font-size='28'%3EKT%3C/text%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
 <style>
-:root{--bg:#f3eee4;--ink:#1d1a16;--mute:#6f675b;--line:#d8cfbf;--hot:#b8441b}
-@media (prefers-color-scheme:dark){:root{--bg:#16140f;--ink:#ece5d6;--mute:#9a9181;--line:#2f2a21;--hot:#e0693a}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 Newsreader,Georgia,serif}
-.wrap{max-width:880px;margin:0 auto;padding:0 22px}
-.mono,.ver,.stack,.no,nav a,footer{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px}
-nav{padding:22px 0;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
-nav a{color:var(--ink);text-decoration:none;margin-left:18px}nav a:first-child{margin:0;font-weight:500}nav a:hover{color:var(--hot)}
-h1{font-size:clamp(54px,12vw,112px);line-height:.95;margin:54px 0 18px;font-weight:600;letter-spacing:-.03em}
-.lede{font-size:clamp(22px,3.4vw,30px);line-height:1.3;max-width:640px;margin:0 0 22px}
-.lede em{color:var(--hot)}
-.about p{max-width:600px;margin:0 0 14px}
-.now{margin:30px 0 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--mute)}
-.now b{color:var(--hot);font-weight:500}
-h2{font-size:15px;font-family:"IBM Plex Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:74px 0 6px}
-.proj{padding:34px 0 30px;border-top:1px solid var(--line)}
-.head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.no{color:var(--hot)}h3{font-size:34px;line-height:1.1;margin:0;font-weight:600}
-.ver{border:1px solid var(--line);border-radius:3px;padding:1px 7px;color:var(--mute)}
-.stack{color:var(--mute);margin:6px 0 12px}.proj p:not(.stack){max-width:640px;margin:0 0 20px}
-.strip{display:flex;gap:14px;overflow-x:auto;padding:4px 22px 16px;margin:0 -22px;scroll-snap-type:x proximity}
-.strip img{height:360px;width:auto;border-radius:12px;border:1px solid var(--line);flex:none;scroll-snap-align:start;background:var(--line)}
-.strip:focus-visible{outline:2px solid var(--hot);outline-offset:-2px}
-ol.steps{padding:0;list-style:none;counter-reset:s;max-width:640px}
-ol.steps li{counter-increment:s;padding:8px 0 8px 40px;position:relative;border-bottom:1px dashed var(--line)}
-ol.steps li:before{content:counter(s);position:absolute;left:0;top:9px;font:500 13px "IBM Plex Mono",monospace;color:var(--hot)}
-.shelf{max-width:640px;padding:0;list-style:none}.shelf li{padding:7px 0;border-bottom:1px dashed var(--line)}
-.shelf b{font-weight:600}
-footer{margin-top:80px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-footer a{color:var(--ink)}a{color:var(--hot)}
-@media(max-width:560px){body{font-size:18px}.strip img{height:300px}nav a{margin-left:12px}}
-.idx{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;border:0;padding:0}.idx a{margin:0;border-bottom:1px solid var(--line)}
-.lab{font:500 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:20px 0 4px}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 28px;margin:0 0 6px;padding:0;list-style:none}
-.feat li{padding:9px 0;border-bottom:1px dashed var(--line);font-size:17px;line-height:1.45}.feat b{display:block;font-weight:600}
-.strip figure{margin:0;flex:none;scroll-snap-align:start}.strip img{cursor:zoom-in;display:block}
-.strip figcaption{font:12px "IBM Plex Mono",monospace;color:var(--mute);margin-top:7px;max-width:170px}
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}.lb img{max-height:92vh;max-width:92vw;height:auto;border-radius:14px}
-.more{margin:14px 0 4px}.more summary{cursor:pointer;font:500 13px "IBM Plex Mono",monospace;color:var(--hot);padding:8px 0}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:10px}.gal img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;display:block;background:var(--line)}.proj{padding:44px 0 34px}.top{display:grid;grid-template-columns:minmax(0,1fr) 230px;grid-template-areas:"txt hero" "rest hero";column-gap:44px;align-items:start}
-.txt{grid-area:txt}.rest{grid-area:rest}.hero{grid-area:hero;margin:6px 0 0}.hero img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block;cursor:zoom-in}
-.hero figcaption{font:12px "IBM Plex Mono",monospace;color:var(--mute);margin-top:7px}
-h3{font-size:42px}.why{font-size:22px;line-height:1.4;margin:6px 0 20px;max-width:560px}
-dl.spec{margin:0 0 18px;border-top:1px solid var(--line)}dl.spec div{display:grid;grid-template-columns:140px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
-dl.spec dt{font:500 13px "IBM Plex Mono",monospace;color:var(--hot);padding-top:3px}dl.spec dd{margin:0;font-size:17.5px;line-height:1.5}
-.note{border-left:3px solid var(--hot);padding:2px 0 2px 14px;margin:0 0 6px;color:var(--mute);font-size:17px;max-width:600px}.note b{color:var(--ink);font-weight:600}
-@media(max-width:700px){.top{grid-template-columns:1fr;grid-template-areas:"txt" "hero" "rest"}.hero{width:62%;margin:0 0 22px}h3{font-size:36px}dl.spec div{grid-template-columns:1fr;gap:2px}}</style></head><body><div class="wrap">
-<nav><a href="#top">krishna</a><span><a href="https://github.com/krishna000627-pixel">github</a></span></nav>
-<header id="top"><h1>Krishna</h1>
-<p class="lede">I make Android apps for problems I actually have, and I make them on my <em>phone</em>.</p>
-<div class="about"><p>No laptop. I plan each change, Claude and I write the Kotlin, App Hub pushes it to GitHub, GitHub builds it, and I test it on my own OPPO with 4 GB of RAM. Most of what is below is something I could not find anywhere else, so I built it.</p></div>
+  :root {
+    --bg: #08080a;
+    --bg-2: #0e0e12;
+    --surface: #121217;
+    --surface-2: #18181f;
+    --border: rgba(255, 255, 255, 0.085);
+    --border-strong: rgba(255, 255, 255, 0.17);
+    --ink: #f4f1ea;
+    --ink-dim: #b6b2a9;
+    --muted: #827f78;
+    --accent: #e8c589;
+    --accent-soft: rgba(232, 197, 137, 0.13);
+    --pub: #86efac;
+    --pub-soft: rgba(134, 239, 172, 0.11);
+    --priv: #f9a8d4;
+    --priv-soft: rgba(249, 168, 212, 0.11);
+    --new: #7dd3fc;
+    --new-soft: rgba(125, 211, 252, 0.12);
+    --danger: #fca5a5;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --shadow: 0 26px 68px rgba(0, 0, 0, 0.6);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: var(--sans);
+    background:
+      radial-gradient(960px 560px at 84% -6%, rgba(232, 197, 137, 0.09), transparent 62%),
+      radial-gradient(780px 460px at 8% 12%, rgba(122, 162, 247, 0.065), transparent 60%),
+      var(--bg);
+    color: var(--ink);
+    line-height: 1.56;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img { display: block; max-width: 100%; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: none; }
+  a { color: inherit; }
+
+  .wrap { width: min(1160px, 100% - 32px); margin: 0 auto; }
+
+  /* ── Topbar ─────────────────────────────────────── */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: rgba(8, 8, 10, 0.78);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    height: 62px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink); text-decoration: none; white-space: nowrap;
+  }
+  .brand-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 14px rgba(232, 197, 137, 0.7);
+  }
+  .nav { display: flex; align-items: center; gap: 2px; }
+  .nav a {
+    color: var(--muted); text-decoration: none; font-size: 13px;
+    padding: 7px 11px; border-radius: 999px; transition: color .18s, background .18s;
+  }
+  .nav a:hover { color: var(--ink); background: rgba(255,255,255,0.05); }
+  .btn-studio {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 14px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 500;
+    color: #0b0b0e; background: var(--accent);
+    transition: transform .15s, filter .15s; white-space: nowrap;
+  }
+  .btn-studio:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  @media (max-width: 760px) { .nav { display: none; } }
+
+  /* ── Hero ───────────────────────────────────────── */
+  .hero { padding: clamp(44px, 7.5vw, 90px) 0 42px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) auto;
+    gap: 36px; align-items: center;
+  }
+  @media (max-width: 780px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+    .avatar-card { order: -1; }
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid rgba(232, 197, 137, 0.25);
+    background: var(--accent-soft);
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(2.4rem, 5.4vw, 4.35rem);
+    line-height: 1.03; letter-spacing: -0.026em;
+    color: var(--ink); margin-bottom: 18px;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    color: var(--ink-dim); font-size: clamp(1rem, 1.45vw, 1.12rem);
+    max-width: 60ch; margin-bottom: 26px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 500;
+    transition: all .18s ease; text-decoration: none;
+  }
+  .btn-primary { background: var(--ink); color: #09090b; }
+  .btn-primary:hover { transform: translateY(-1px); background: #fff; }
+  .btn-ghost {
+    color: var(--ink); border: 1px solid var(--border-strong);
+    background: rgba(255,255,255,0.03);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.075); border-color: rgba(255,255,255,0.3); }
+
+  /* Profile Portrait Slot */
+  .avatar-card {
+    position: relative; width: 186px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .avatar-frame {
+    position: relative; width: 186px; height: 220px;
+    border-radius: 26px; overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background:
+      linear-gradient(155deg, rgba(232,197,137,0.16), rgba(18,18,23,0.94) 58%),
+      var(--surface);
+    box-shadow: var(--shadow);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .avatar-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .avatar-monogram {
+    text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px;
+  }
+  .avatar-monogram span {
+    font-family: var(--serif); font-size: 56px; font-style: italic;
+    line-height: 1; color: var(--accent);
+  }
+  .avatar-monogram small {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .avatar-overlay {
+    position: absolute; inset: auto 10px 10px 10px;
+    background: rgba(8, 8, 10, 0.84); backdrop-filter: blur(8px);
+    border: 1px solid var(--border-strong); border-radius: 999px;
+    padding: 6px 10px; font-family: var(--mono); font-size: 10.5px; color: var(--ink);
+    text-align: center; transition: background .15s, color .15s;
+  }
+  .avatar-frame:hover .avatar-overlay { background: rgba(232,197,137,0.95); color: #09090b; }
+  .avatar-caption { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-align: center; }
+  @media (max-width: 780px) {
+    .avatar-card { flex-direction: row; width: 100%; align-items: center; gap: 16px; }
+    .avatar-frame { width: 88px; height: 102px; border-radius: 20px; flex-shrink: 0; }
+    .avatar-monogram span { font-size: 32px; }
+    .avatar-monogram small { display: none; }
+    .avatar-overlay { inset: auto 4px 4px 4px; font-size: 9px; padding: 3px 6px; }
+    .avatar-caption { text-align: left; }
+  }
+
+  /* Metrics strip */
+  .metrics {
+    margin-top: 44px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: rgba(18, 18, 23, 0.72); overflow: hidden;
+  }
+  .metric { padding: 20px 22px; border-right: 1px solid var(--border); }
+  .metric:last-child { border-right: none; }
+  .metric-val {
+    font-family: var(--serif); font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+    color: var(--ink); line-height: 1.1; margin-bottom: 4px;
+  }
+  .metric-label { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  @media (max-width: 720px) {
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .metric:nth-child(2) { border-right: none; }
+    .metric:nth-child(1), .metric:nth-child(2) { border-bottom: 1px solid var(--border); }
+  }
+
+  /* ── Section headers ────────────────────────────── */
+  section { padding: 50px 0; }
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 16px; margin-bottom: 24px; flex-wrap: wrap;
+  }
+  .sec-kicker {
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px;
+  }
+  h2 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(1.85rem, 3.3vw, 2.6rem);
+    line-height: 1.07; letter-spacing: -0.02em;
+  }
+  .sec-desc { color: var(--muted); font-size: 14px; max-width: 48ch; }
+
+  /* Toolbar: Filters + Search */
+  .toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap; margin-bottom: 24px;
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pill {
+    padding: 8px 13px; border-radius: 999px;
+    font-size: 12.5px; color: var(--ink-dim);
+    border: 1px solid var(--border); background: var(--surface);
+    transition: all .16s ease;
+  }
+  .pill:hover { border-color: var(--border-strong); color: var(--ink); }
+  .pill.active { background: var(--ink); color: #09090b; border-color: var(--ink); font-weight: 500; }
+  .pill .cnt { font-family: var(--mono); font-size: 10.5px; opacity: .65; margin-left: 4px; }
+
+  .search-box {
+    position: relative; min-width: 210px; flex: 0 1 250px;
+  }
+  .search-box input {
+    width: 100%; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 9px 14px 9px 34px; font-size: 13px; outline: none;
+    transition: border-color .16s;
+  }
+  .search-box input:focus { border-color: rgba(232,197,137,0.48); }
+  .search-box svg {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    width: 14px; height: 14px; color: var(--muted); pointer-events: none;
+  }
+
+  /* ── Flagships ──────────────────────────────────── */
+  .flagships { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 28px; }
+  .flagship-card {
+    display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 22px; overflow: hidden; cursor: pointer;
+    transition: border-color .22s, transform .22s, box-shadow .22s;
+  }
+  .flagship-card:hover {
+    border-color: rgba(232, 197, 137, 0.42);
+    transform: translateY(-2px);
+    box-shadow: 0 24px 56px rgba(0,0,0,0.45);
+  }
+  @media (max-width: 840px) { .flagship-card { grid-template-columns: 1fr; } }
+
+  .flagship-media {
+    position: relative; background: #0c0c10; min-height: 295px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; border-right: 1px solid var(--border);
+  }
+  .flagship-media.padded { padding: 20px; }
+  @media (max-width: 840px) {
+    .flagship-media { border-right: none; border-bottom: 1px solid var(--border); min-height: 225px; }
+  }
+  .cover-full { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+  .flagship-card:hover .cover-full { transform: scale(1.03); }
+
+  .phone-trio {
+    display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%;
+  }
+  .phone-shot {
+    width: 31%; aspect-ratio: 9 / 19.5;
+    border-radius: 18px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+    background: #141418; transition: transform .25s ease;
+  }
+  .phone-shot:nth-child(2) { transform: translateY(-8px) scale(1.04); z-index: 2; }
+  .flagship-card:hover .phone-shot:nth-child(1) { transform: rotate(-2deg) translateX(-4px); }
+  .flagship-card:hover .phone-shot:nth-child(3) { transform: rotate(2deg) translateX(4px); }
+  .phone-shot img { width: 100%; height: 100%; object-fit: cover; }
+
+  .landscape-shot {
+    width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12); background: #141418;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+  }
+  .landscape-shot img { width: 100%; height: 100%; object-fit: cover; }
+
+  .flagship-body {
+    padding: clamp(22px, 3vw, 34px);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em;
+    border: 1px solid var(--border); color: var(--ink-dim);
+  }
+  .badge-pub { color: var(--pub); background: var(--pub-soft); border-color: rgba(134,239,172,.22); }
+  .badge-priv { color: var(--priv); background: var(--priv-soft); border-color: rgba(249,168,212,.22); }
+  .badge-gold { color: var(--accent); background: var(--accent-soft); border-color: rgba(232,197,137,.25); }
+  .badge-new { color: var(--new); background: var(--new-soft); border-color: rgba(125,211,252,.28); }
+  .badge-photo {
+    position: absolute; top: 12px; right: 12px; z-index: 4;
+    background: rgba(8,8,10,0.8); backdrop-filter: blur(8px);
+    border: 1px solid var(--border-strong); color: var(--ink);
+    font-family: var(--mono); font-size: 10px; padding: 4px 9px; border-radius: 999px;
+  }
+  .card-title {
+    font-family: var(--serif); font-size: clamp(1.55rem, 2.5vw, 2.08rem);
+    font-weight: 400; line-height: 1.09; margin: 10px 0 8px;
+  }
+  .card-sub { color: var(--ink-dim); font-size: 14px; line-height: 1.6; }
+  .tech-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip {
+    font-family: var(--mono); font-size: 10.5px; color: var(--muted);
+    padding: 3px 8px; border-radius: 6px;
+    background: rgba(255,255,255,0.035); border: 1px solid var(--border);
+  }
+  .card-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px; border-top: 1px solid var(--border);
+    font-family: var(--mono); font-size: 11.5px; color: var(--accent);
+  }
+
+  /* ── Project Grid ───────────────────────────────── */
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    display: flex; flex-direction: column;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden; cursor: pointer;
+    transition: border-color .2s, transform .2s, background .2s;
+  }
+  .card:hover { border-color: var(--border-strong); background: var(--surface-2); transform: translateY(-2px); }
+  .card-media {
+    position: relative; aspect-ratio: 16 / 10.5;
+    background: #0c0c10; border-bottom: 1px solid var(--border);
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+  .card-media.portrait-bg {
+    gap: 8px; padding: 12px 18px;
+    background: radial-gradient(circle at 50% 0%, rgba(232,197,137,0.08), #0b0b0e 70%);
+  }
+  .card-media.portrait-bg img {
+    width: auto; height: 100%; max-width: 44%;
+    aspect-ratio: 9 / 19; object-fit: cover;
+    border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.55);
+  }
+  .card:hover .card-media img { transform: scale(1.03); }
+  .card-add-btn {
+    position: absolute; bottom: 10px; right: 10px; z-index: 4;
+    padding: 5px 10px; border-radius: 999px;
+    font-family: var(--mono); font-size: 10px;
+    background: rgba(8,8,10,0.82); color: var(--accent);
+    border: 1px solid rgba(232,197,137,0.35);
+    backdrop-filter: blur(8px); transition: all .15s;
+  }
+  .card-add-btn:hover { background: var(--accent); color: #09090b; }
+
+  .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card-body h3 { font-family: var(--serif); font-size: 1.32rem; font-weight: 400; line-height: 1.15; }
+  .card-body p { font-size: 13px; color: var(--ink-dim); line-height: 1.5; flex: 1; }
+  .card-stats {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--mono); font-size: 10.5px; color: var(--muted);
+    padding-top: 10px; border-top: 1px solid var(--border);
+  }
+
+  /* Blueprint Cover (for minor vault repos without photo) */
+  .blueprint {
+    width: 100%; height: 100%; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 18px;
+    background:
+      linear-gradient(rgba(255,255,255,0.024) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.024) 1px, transparent 1px),
+      radial-gradient(circle at 50% 30%, var(--bp-glow, rgba(232,197,137,0.16)), #0c0c10 72%);
+    background-size: 22px 22px, 22px 22px, 100% 100%;
+    text-align: center;
+  }
+  .blueprint svg { width: 46px; height: 46px; margin-bottom: 10px; }
+  .bp-label { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+  .bp-sub { font-family: var(--mono); font-size: 9.5px; color: var(--muted); margin-top: 4px; }
+
+  /* ── Contact Sheet ──────────────────────────────── */
+  .contact-sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 10px; }
+  .cs-item {
+    position: relative; aspect-ratio: 3 / 4;
+    border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--surface);
+    cursor: pointer; transition: transform .18s, border-color .18s;
+  }
+  .cs-item.wide { grid-column: span 2; aspect-ratio: 16 / 10; }
+  @media (max-width: 520px) { .cs-item.wide { grid-column: span 1; aspect-ratio: 4 / 3; } }
+  .cs-item:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .cs-item img { width: 100%; height: 100%; object-fit: cover; }
+  .cs-cap {
+    position: absolute; inset: auto 0 0 0; padding: 22px 10px 8px;
+    background: linear-gradient(transparent, rgba(8,8,10,0.92));
+    font-family: var(--mono); font-size: 10px; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* ── Pipeline ───────────────────────────────────── */
+  .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 760px) { .pipeline { grid-template-columns: repeat(2, 1fr); } }
+  .pipe-step {
+    padding: 18px; border-radius: var(--radius-sm);
+    background: var(--surface); border: 1px solid var(--border);
+  }
+  .pipe-num { font-family: var(--mono); font-size: 11px; color: var(--accent); margin-bottom: 8px; }
+  .pipe-step h4 { font-family: var(--serif); font-size: 1.18rem; font-weight: 400; margin-bottom: 4px; }
+  .pipe-step p { font-size: 12.5px; color: var(--muted); }
+  .pipe-step code { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); }
+
+  /* ── Archive ────────────────────────────────────── */
+  .archive-wrap { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+  .archive-row {
+    display: grid; grid-template-columns: 1.2fr 0.72fr 2fr 0.8fr;
+    gap: 12px; align-items: center; padding: 13px 18px;
+    border-bottom: 1px solid var(--border); font-size: 13px;
+  }
+  .archive-row:last-child { border-bottom: none; }
+  .archive-row.head {
+    font-family: var(--mono); font-size: 10.5px; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--muted); background: rgba(255,255,255,0.02);
+  }
+  .archive-name { font-family: var(--mono); font-size: 12.5px; color: var(--ink); text-decoration: none; }
+  a.archive-name:hover { color: var(--accent); }
+  .archive-desc { color: var(--ink-dim); }
+  .archive-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: right; }
+  @media (max-width: 720px) {
+    .archive-row { grid-template-columns: 1fr auto; gap: 4px 10px; }
+    .archive-row.head { display: none; }
+    .archive-desc { grid-column: 1 / -1; font-size: 12px; }
+  }
+
+  /* ── Footer ─────────────────────────────────────── */
+  footer {
+    margin-top: 30px; padding: 34px 0 60px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px;
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+  }
+  footer a { color: var(--ink-dim); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  /* ── Modals ─────────────────────────────────────── */
+  .backdrop {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(4, 4, 6, 0.84);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .backdrop.open { display: flex; }
+  .modal {
+    width: min(900px, 100%); max-height: min(90vh, 900px); overflow-y: auto;
+    background: var(--bg-2); border: 1px solid var(--border-strong);
+    border-radius: 22px; box-shadow: var(--shadow); position: relative;
+  }
+  .modal-head {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+    padding: 20px 22px 16px;
+    background: rgba(14, 14, 18, 0.94); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-close {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    color: var(--ink); font-size: 18px; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.14); }
+  .modal-body { padding: 20px 22px 26px; display: flex; flex-direction: column; gap: 20px; }
+
+  .gallery-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 10px; }
+  .gal-thumb {
+    position: relative; aspect-ratio: 9 / 16;
+    border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+    background: #0c0c10; cursor: pointer;
+  }
+  .gal-thumb.wide { aspect-ratio: 16 / 10; grid-column: span 2; }
+  .gal-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .gal-thumb:hover { border-color: var(--accent); }
+  .gal-tag {
+    position: absolute; top: 6px; left: 6px;
+    background: rgba(232,197,137,0.92); color: #09090b;
+    font-family: var(--mono); font-size: 9px; font-weight: 600;
+    padding: 2px 6px; border-radius: 999px;
+  }
+
+  .steps-list { display: flex; flex-direction: column; gap: 8px; list-style: none; }
+  .steps-list li {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 10px 12px; border-radius: 10px;
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    font-size: 13.5px; color: var(--ink-dim);
+  }
+  .steps-list .step-i { font-family: var(--mono); font-size: 11px; color: var(--accent); min-width: 22px; padding-top: 2px; }
+
+  /* Studio */
+  .studio-box {
+    padding: 16px; border-radius: 14px;
+    background: rgba(255,255,255,0.025); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .studio-box h4 { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12px; color: var(--muted); }
+  .field select, .field input[type="text"] {
+    background: #0b0b0f; border: 1px solid var(--border-strong);
+    border-radius: 10px; padding: 10px 12px; font-size: 13.5px;
+  }
+  .dropzone {
+    border: 1.5px dashed rgba(232,197,137,0.4); border-radius: 14px;
+    padding: 20px; text-align: center; background: rgba(232,197,137,0.04);
+    cursor: pointer; transition: background .15s;
+  }
+  .dropzone:hover { background: rgba(232,197,137,0.09); }
+  .dropzone strong { color: var(--accent); font-size: 13.5px; display: block; margin-bottom: 4px; }
+  .dropzone span { font-size: 12px; color: var(--muted); }
+  .row-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .custom-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+  .custom-tile { position: relative; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  .custom-tile img { width: 100%; height: 100%; object-fit: cover; }
+  .custom-del {
+    position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(8,8,10,0.88); color: var(--danger);
+    border: 1px solid rgba(252,165,165,0.4); font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 110; background: rgba(3, 3, 5, 0.96);
+    display: none; flex-direction: column; align-items: center; justify-content: center; padding: 18px;
+  }
+  .lightbox.open { display: flex; }
+  .lb-img-wrap { max-width: 92vw; max-height: 76vh; display: flex; align-items: center; justify-content: center; }
+  .lb-img-wrap img {
+    max-width: 92vw; max-height: 76vh; border-radius: 14px;
+    border: 1px solid var(--border-strong); box-shadow: var(--shadow); object-fit: contain;
+  }
+  .lb-nav {
+    position: fixed; top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,0.08); border: 1px solid var(--border-strong);
+    color: var(--ink); font-size: 20px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .lb-prev { left: 16px; }
+  .lb-next { right: 16px; }
+  .lb-bar {
+    margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: center; gap: 12px; font-family: var(--mono); font-size: 12px;
+    color: var(--ink-dim); text-align: center;
+  }
+  .lb-close { position: fixed; top: 16px; right: 16px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+    z-index: 140; background: #f4f1ea; color: #09090b;
+    font-size: 13px; font-weight: 500; padding: 10px 18px; border-radius: 999px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .empty-state {
+    grid-column: 1 / -1; text-align: center; padding: 48px 16px;
+    color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius);
+    font-size: 14px;
+  }
+  .hidden { display: none !important; }
+  .img-fallback {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 10.5px; color: var(--muted);
+    background: #101015; text-align: center; padding: 10px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top"><span class="brand-dot"></span> Krishna Tiwari</a>
+    <nav class="nav">
+      <a href="#work">Selected Work</a>
+      <a href="#photos">Contact Sheet</a>
+      <a href="#pipeline">How I Build</a>
+      <a href="#archive">Archive</a>
+    </nav>
+    <button class="btn-studio" id="openStudioBtn">+ Add Photos</button>
+  </div>
 </header>
-<article class="proj" id="questblock"><div class="top"><div class="txt"><div class="head"><span class="no">01</span><h3>QuestBlock</h3><span class="ver">v285</span></div><p class="stack">Kotlin, Compose</p><p class="why">Built for my own Class 12 preparation. Study apps earn coins, fun apps cost coins, and the app watches which is which.</p></div><figure class="hero"><img src="assets/questblock-1.webp" alt="QuestBlock: Home" width="400" height="855"><figcaption>Home</figcaption></figure><div class="rest"><dl class="spec"><div><dt>Quests</dt><dd>Daily, weekly, one-time, focus, routine and challenge types. Finishing one pays 10, 25 or 50 coins and XP, and a streak adds a bonus every day.</dd></div><div><dt>Study pays</dt><dd>Time spent in study apps earns coins, about 1 coin for every 5 minutes.</dd></div><div><dt>Vault</dt><dd>Fun apps stay locked. I pay coins for 15 minutes up to 10 hours, a live countdown shows what is left, and the app closes when time is up.</dd></div><div><dt>Focus</dt><dd>A timer ring and a strict mode that cannot be abandoned. Before a session I choose which apps I am allowed to use.</dd></div><div><dt>Study tracker</dt><dd>Chapters for every subject, written from my own Class 12 guide, plus marks and attendance for school and coaching.</dd></div><div><dt>Player hub</dt><dd>Ranks, seasons, a discipline score, attributes from finished quests, badges and a weekly review.</dd></div><div><dt>Usage stats</dt><dd>Daily screen time split into study, coding, neutral and fun. It lands within 15 to 20 minutes of Digital Wellbeing.</dd></div><div><dt>Rules</dt><dd>Everything stricter is an optional switch, like blocking Shorts after the fun limit. Nothing turns on by itself.</dd></div><div><dt>Reliability</dt><dd>Android kills background apps, so there is a battery and autostart guide per phone brand, a self test and a debug log.</dd></div><div><dt>Themes</dt><dd>Dozens of themes, each with its own effects, fonts and app icon. One is a Termux-style terminal I built myself.</dd></div></dl><p class="note"><b>Good to know.</b> Needs accessibility and usage access, because that is how it knows which app is open.</p></div></div><div class="lab">More of the app - scroll sideways, tap to enlarge</div><div class="strip" tabindex="0"><figure><img src="assets/questblock-2.webp" alt="QuestBlock: Shop" loading="lazy" width="400" height="855"><figcaption>Shop</figcaption></figure><figure><img src="assets/questblock-3.webp" alt="QuestBlock: Stats" loading="lazy" width="400" height="855"><figcaption>Stats</figcaption></figure><figure><img src="assets/questblock-4.webp" alt="QuestBlock: App usage" loading="lazy" width="400" height="855"><figcaption>App usage</figcaption></figure><figure><img src="assets/questblock-5.webp" alt="QuestBlock: Player hub" loading="lazy" width="400" height="855"><figcaption>Player hub</figcaption></figure><figure><img src="assets/questblock-6.webp" alt="QuestBlock: Season and challenges" loading="lazy" width="400" height="855"><figcaption>Season and challenges</figcaption></figure><figure><img src="assets/questblock-7.webp" alt="QuestBlock: Weekly review" loading="lazy" width="400" height="855"><figcaption>Weekly review</figcaption></figure><figure><img src="assets/questblock-8.webp" alt="QuestBlock: Badges" loading="lazy" width="400" height="855"><figcaption>Badges</figcaption></figure><figure><img src="assets/questblock-9.webp" alt="QuestBlock: Rules" loading="lazy" width="400" height="855"><figcaption>Rules</figcaption></figure><figure><img src="assets/questblock-10.webp" alt="QuestBlock: Experiments" loading="lazy" width="400" height="855"><figcaption>Experiments</figcaption></figure><figure><img src="assets/questblock-11.webp" alt="QuestBlock: Chapters" loading="lazy" width="400" height="855"><figcaption>Chapters</figcaption></figure><figure><img src="assets/questblock-12.webp" alt="QuestBlock: Marks" loading="lazy" width="400" height="855"><figcaption>Marks</figcaption></figure><figure><img src="assets/questblock-13.webp" alt="QuestBlock: Attendance" loading="lazy" width="400" height="855"><figcaption>Attendance</figcaption></figure><figure><img src="assets/questblock-14.webp" alt="QuestBlock: Quests" loading="lazy" width="400" height="855"><figcaption>Quests</figcaption></figure><figure><img src="assets/questblock-15.webp" alt="QuestBlock: New quest type" loading="lazy" width="400" height="855"><figcaption>New quest type</figcaption></figure><figure><img src="assets/questblock-16.webp" alt="QuestBlock: Focus timer" loading="lazy" width="400" height="855"><figcaption>Focus timer</figcaption></figure><figure><img src="assets/questblock-17.webp" alt="QuestBlock: Vault" loading="lazy" width="400" height="855"><figcaption>Vault</figcaption></figure><figure><img src="assets/questblock-18.webp" alt="QuestBlock: Reliability" loading="lazy" width="400" height="855"><figcaption>Reliability</figcaption></figure><figure><img src="assets/questblock-19.webp" alt="QuestBlock: Coin log" loading="lazy" width="400" height="855"><figcaption>Coin log</figcaption></figure><figure><img src="assets/questblock-20.webp" alt="QuestBlock: Theme effects" loading="lazy" width="400" height="855"><figcaption>Theme effects</figcaption></figure><figure><img src="assets/questblock-21.webp" alt="QuestBlock: System theme" loading="lazy" width="400" height="855"><figcaption>System theme</figcaption></figure><figure><img src="assets/questblock-22.webp" alt="QuestBlock: App icons" loading="lazy" width="400" height="855"><figcaption>App icons</figcaption></figure><figure><img src="assets/questblock-23.webp" alt="QuestBlock: Carnival theme" loading="lazy" width="400" height="855"><figcaption>Carnival theme</figcaption></figure><figure><img src="assets/questblock-24.webp" alt="QuestBlock: Zen theme" loading="lazy" width="400" height="855"><figcaption>Zen theme</figcaption></figure></div><details class="more"><summary>More screens (142) - open to see the rest</summary><div class="gal"><img src="assets/more/questblock-1.webp" alt="QuestBlock: more screen 1" loading="lazy" width="360" height="770"><img src="assets/more/questblock-2.webp" alt="QuestBlock: more screen 2" loading="lazy" width="360" height="770"><img src="assets/more/questblock-3.webp" alt="QuestBlock: more screen 3" loading="lazy" width="360" height="770"><img src="assets/more/questblock-4.webp" alt="QuestBlock: more screen 4" loading="lazy" width="360" height="770"><img src="assets/more/questblock-5.webp" alt="QuestBlock: more screen 5" loading="lazy" width="360" height="770"><img src="assets/more/questblock-6.webp" alt="QuestBlock: more screen 6" loading="lazy" width="360" height="770"><img src="assets/more/questblock-7.webp" alt="QuestBlock: more screen 7" loading="lazy" width="360" height="770"><img src="assets/more/questblock-8.webp" alt="QuestBlock: more screen 8" loading="lazy" width="360" height="770"><img src="assets/more/questblock-9.webp" alt="QuestBlock: more screen 9" loading="lazy" width="360" height="770"><img src="assets/more/questblock-10.webp" alt="QuestBlock: more screen 10" loading="lazy" width="360" height="770"><img src="assets/more/questblock-11.webp" alt="QuestBlock: more screen 11" loading="lazy" width="360" height="770"><img src="assets/more/questblock-12.webp" alt="QuestBlock: more screen 12" loading="lazy" width="360" height="770"><img src="assets/more/questblock-13.webp" alt="QuestBlock: more screen 13" loading="lazy" width="360" height="770"><img src="assets/more/questblock-14.webp" alt="QuestBlock: more screen 14" loading="lazy" width="360" height="770"><img src="assets/more/questblock-15.webp" alt="QuestBlock: more screen 15" loading="lazy" width="360" height="770"><img src="assets/more/questblock-16.webp" alt="QuestBlock: more screen 16" loading="lazy" width="360" height="770"><img src="assets/more/questblock-17.webp" alt="QuestBlock: more screen 17" loading="lazy" width="360" height="770"><img src="assets/more/questblock-18.webp" alt="QuestBlock: more screen 18" loading="lazy" width="360" height="770"><img src="assets/more/questblock-19.webp" alt="QuestBlock: more screen 19" loading="lazy" width="360" height="770"><img src="assets/more/questblock-20.webp" alt="QuestBlock: more screen 20" loading="lazy" width="360" height="770"><img src="assets/more/questblock-21.webp" alt="QuestBlock: more screen 21" loading="lazy" width="360" height="770"><img src="assets/more/questblock-22.webp" alt="QuestBlock: more screen 22" loading="lazy" width="360" height="770"><img src="assets/more/questblock-23.webp" alt="QuestBlock: more screen 23" loading="lazy" width="360" height="770"><img src="assets/more/questblock-24.webp" alt="QuestBlock: more screen 24" loading="lazy" width="360" height="770"><img src="assets/more/questblock-25.webp" alt="QuestBlock: more screen 25" loading="lazy" width="360" height="770"><img src="assets/more/questblock-26.webp" alt="QuestBlock: more screen 26" loading="lazy" width="360" height="770"><img src="assets/more/questblock-27.webp" alt="QuestBlock: more screen 27" loading="lazy" width="360" height="770"><img src="assets/more/questblock-28.webp" alt="QuestBlock: more screen 28" loading="lazy" width="360" height="770"><img src="assets/more/questblock-29.webp" alt="QuestBlock: more screen 29" loading="lazy" width="360" height="770"><img src="assets/more/questblock-30.webp" alt="QuestBlock: more screen 30" loading="lazy" width="360" height="770"><img src="assets/more/questblock-31.webp" alt="QuestBlock: more screen 31" loading="lazy" width="360" height="770"><img src="assets/more/questblock-32.webp" alt="QuestBlock: more screen 32" loading="lazy" width="360" height="770"><img src="assets/more/questblock-33.webp" alt="QuestBlock: more screen 33" loading="lazy" width="360" height="770"><img src="assets/more/questblock-34.webp" alt="QuestBlock: more screen 34" loading="lazy" width="360" height="770"><img src="assets/more/questblock-35.webp" alt="QuestBlock: more screen 35" loading="lazy" width="360" height="770"><img src="assets/more/questblock-36.webp" alt="QuestBlock: more screen 36" loading="lazy" width="360" height="770"><img src="assets/more/questblock-37.webp" alt="QuestBlock: more screen 37" loading="lazy" width="360" height="770"><img src="assets/more/questblock-38.webp" alt="QuestBlock: more screen 38" loading="lazy" width="360" height="770"><img src="assets/more/questblock-39.webp" alt="QuestBlock: more screen 39" loading="lazy" width="360" height="770"><img src="assets/more/questblock-40.webp" alt="QuestBlock: more screen 40" loading="lazy" width="360" height="770"><img src="assets/more/questblock-41.webp" alt="QuestBlock: more screen 41" loading="lazy" width="360" height="770"><img src="assets/more/questblock-42.webp" alt="QuestBlock: more screen 42" loading="lazy" width="360" height="770"><img src="assets/more/questblock-43.webp" alt="QuestBlock: more screen 43" loading="lazy" width="360" height="770"><img src="assets/more/questblock-44.webp" alt="QuestBlock: more screen 44" loading="lazy" width="360" height="770"><img src="assets/more/questblock-45.webp" alt="QuestBlock: more screen 45" loading="lazy" width="360" height="770"><img src="assets/more/questblock-46.webp" alt="QuestBlock: more screen 46" loading="lazy" width="360" height="770"><img src="assets/more/questblock-47.webp" alt="QuestBlock: more screen 47" loading="lazy" width="360" height="770"><img src="assets/more/questblock-48.webp" alt="QuestBlock: more screen 48" loading="lazy" width="360" height="770"><img src="assets/more/questblock-49.webp" alt="QuestBlock: more screen 49" loading="lazy" width="360" height="770"><img src="assets/more/questblock-50.webp" alt="QuestBlock: more screen 50" loading="lazy" width="360" height="770"><img src="assets/more/questblock-51.webp" alt="QuestBlock: more screen 51" loading="lazy" width="360" height="770"><img src="assets/more/questblock-52.webp" alt="QuestBlock: more screen 52" loading="lazy" width="360" height="770"><img src="assets/more/questblock-53.webp" alt="QuestBlock: more screen 53" loading="lazy" width="360" height="770"><img src="assets/more/questblock-54.webp" alt="QuestBlock: more screen 54" loading="lazy" width="360" height="770"><img src="assets/more/questblock-55.webp" alt="QuestBlock: more screen 55" loading="lazy" width="360" height="770"><img src="assets/more/questblock-56.webp" alt="QuestBlock: more screen 56" loading="lazy" width="360" height="770"><img src="assets/more/questblock-57.webp" alt="QuestBlock: more screen 57" loading="lazy" width="360" height="770"><img src="assets/more/questblock-58.webp" alt="QuestBlock: more screen 58" loading="lazy" width="360" height="770"><img src="assets/more/questblock-59.webp" alt="QuestBlock: more screen 59" loading="lazy" width="360" height="770"><img src="assets/more/questblock-60.webp" alt="QuestBlock: more screen 60" loading="lazy" width="360" height="770"><img src="assets/more/questblock-61.webp" alt="QuestBlock: more screen 61" loading="lazy" width="360" height="770"><img src="assets/more/questblock-62.webp" alt="QuestBlock: more screen 62" loading="lazy" width="360" height="770"><img src="assets/more/questblock-63.webp" alt="QuestBlock: more screen 63" loading="lazy" width="360" height="770"><img src="assets/more/questblock-64.webp" alt="QuestBlock: more screen 64" loading="lazy" width="360" height="770"><img src="assets/more/questblock-65.webp" alt="QuestBlock: more screen 65" loading="lazy" width="360" height="770"><img src="assets/more/questblock-66.webp" alt="QuestBlock: more screen 66" loading="lazy" width="360" height="770"><img src="assets/more/questblock-67.webp" alt="QuestBlock: more screen 67" loading="lazy" width="360" height="770"><img src="assets/more/questblock-68.webp" alt="QuestBlock: more screen 68" loading="lazy" width="360" height="770"><img src="assets/more/questblock-69.webp" alt="QuestBlock: more screen 69" loading="lazy" width="360" height="770"><img src="assets/more/questblock-70.webp" alt="QuestBlock: more screen 70" loading="lazy" width="360" height="770"><img src="assets/more/questblock-71.webp" alt="QuestBlock: more screen 71" loading="lazy" width="360" height="770"><img src="assets/more/questblock-72.webp" alt="QuestBlock: more screen 72" loading="lazy" width="360" height="770"><img src="assets/more/questblock-73.webp" alt="QuestBlock: more screen 73" loading="lazy" width="360" height="770"><img src="assets/more/questblock-74.webp" alt="QuestBlock: more screen 74" loading="lazy" width="360" height="770"><img src="assets/more/questblock-75.webp" alt="QuestBlock: more screen 75" loading="lazy" width="360" height="770"><img src="assets/more/questblock-76.webp" alt="QuestBlock: more screen 76" loading="lazy" width="360" height="770"><img src="assets/more/questblock-77.webp" alt="QuestBlock: more screen 77" loading="lazy" width="360" height="770"><img src="assets/more/questblock-78.webp" alt="QuestBlock: more screen 78" loading="lazy" width="360" height="770"><img src="assets/more/questblock-79.webp" alt="QuestBlock: more screen 79" loading="lazy" width="360" height="770"><img src="assets/more/questblock-80.webp" alt="QuestBlock: more screen 80" loading="lazy" width="360" height="770"><img src="assets/more/questblock-81.webp" alt="QuestBlock: more screen 81" loading="lazy" width="360" height="770"><img src="assets/more/questblock-82.webp" alt="QuestBlock: more screen 82" loading="lazy" width="360" height="770"><img src="assets/more/questblock-83.webp" alt="QuestBlock: more screen 83" loading="lazy" width="360" height="770"><img src="assets/more/questblock-84.webp" alt="QuestBlock: more screen 84" loading="lazy" width="360" height="770"><img src="assets/more/questblock-85.webp" alt="QuestBlock: more screen 85" loading="lazy" width="360" height="770"><img src="assets/more/questblock-86.webp" alt="QuestBlock: more screen 86" loading="lazy" width="360" height="770"><img src="assets/more/questblock-87.webp" alt="QuestBlock: more screen 87" loading="lazy" width="360" height="770"><img src="assets/more/questblock-88.webp" alt="QuestBlock: more screen 88" loading="lazy" width="360" height="770"><img src="assets/more/questblock-89.webp" alt="QuestBlock: more screen 89" loading="lazy" width="360" height="770"><img src="assets/more/questblock-90.webp" alt="QuestBlock: more screen 90" loading="lazy" width="360" height="770"><img src="assets/more/questblock-91.webp" alt="QuestBlock: more screen 91" loading="lazy" width="360" height="770"><img src="assets/more/questblock-92.webp" alt="QuestBlock: more screen 92" loading="lazy" width="360" height="770"><img src="assets/more/questblock-93.webp" alt="QuestBlock: more screen 93" loading="lazy" width="360" height="770"><img src="assets/more/questblock-94.webp" alt="QuestBlock: more screen 94" loading="lazy" width="360" height="770"><img src="assets/more/questblock-95.webp" alt="QuestBlock: more screen 95" loading="lazy" width="360" height="770"><img src="assets/more/questblock-96.webp" alt="QuestBlock: more screen 96" loading="lazy" width="360" height="770"><img src="assets/more/questblock-97.webp" alt="QuestBlock: more screen 97" loading="lazy" width="360" height="770"><img src="assets/more/questblock-98.webp" alt="QuestBlock: more screen 98" loading="lazy" width="360" height="770"><img src="assets/more/questblock-99.webp" alt="QuestBlock: more screen 99" loading="lazy" width="360" height="770"><img src="assets/more/questblock-100.webp" alt="QuestBlock: more screen 100" loading="lazy" width="360" height="770"><img src="assets/more/questblock-101.webp" alt="QuestBlock: more screen 101" loading="lazy" width="360" height="770"><img src="assets/more/questblock-102.webp" alt="QuestBlock: more screen 102" loading="lazy" width="360" height="770"><img src="assets/more/questblock-103.webp" alt="QuestBlock: more screen 103" loading="lazy" width="360" height="770"><img src="assets/more/questblock-104.webp" alt="QuestBlock: more screen 104" loading="lazy" width="360" height="770"><img src="assets/more/questblock-105.webp" alt="QuestBlock: more screen 105" loading="lazy" width="360" height="770"><img src="assets/more/questblock-106.webp" alt="QuestBlock: more screen 106" loading="lazy" width="360" height="770"><img src="assets/more/questblock-107.webp" alt="QuestBlock: more screen 107" loading="lazy" width="360" height="770"><img src="assets/more/questblock-108.webp" alt="QuestBlock: more screen 108" loading="lazy" width="360" height="770"><img src="assets/more/questblock-109.webp" alt="QuestBlock: more screen 109" loading="lazy" width="360" height="770"><img src="assets/more/questblock-110.webp" alt="QuestBlock: more screen 110" loading="lazy" width="360" height="770"><img src="assets/more/questblock-111.webp" alt="QuestBlock: more screen 111" loading="lazy" width="360" height="770"><img src="assets/more/questblock-112.webp" alt="QuestBlock: more screen 112" loading="lazy" width="360" height="770"><img src="assets/more/questblock-113.webp" alt="QuestBlock: more screen 113" loading="lazy" width="360" height="770"><img src="assets/more/questblock-114.webp" alt="QuestBlock: more screen 114" loading="lazy" width="360" height="770"><img src="assets/more/questblock-115.webp" alt="QuestBlock: more screen 115" loading="lazy" width="360" height="770"><img src="assets/more/questblock-116.webp" alt="QuestBlock: more screen 116" loading="lazy" width="360" height="770"><img src="assets/more/questblock-117.webp" alt="QuestBlock: more screen 117" loading="lazy" width="360" height="770"><img src="assets/more/questblock-118.webp" alt="QuestBlock: more screen 118" loading="lazy" width="360" height="770"><img src="assets/more/questblock-119.webp" alt="QuestBlock: more screen 119" loading="lazy" width="360" height="770"><img src="assets/more/questblock-120.webp" alt="QuestBlock: more screen 120" loading="lazy" width="360" height="770"><img src="assets/more/questblock-121.webp" alt="QuestBlock: more screen 121" loading="lazy" width="360" height="770"><img src="assets/more/questblock-122.webp" alt="QuestBlock: more screen 122" loading="lazy" width="360" height="770"><img src="assets/more/questblock-123.webp" alt="QuestBlock: more screen 123" loading="lazy" width="360" height="770"><img src="assets/more/questblock-124.webp" alt="QuestBlock: more screen 124" loading="lazy" width="360" height="770"><img src="assets/more/questblock-125.webp" alt="QuestBlock: more screen 125" loading="lazy" width="360" height="770"><img src="assets/more/questblock-126.webp" alt="QuestBlock: more screen 126" loading="lazy" width="360" height="770"><img src="assets/more/questblock-127.webp" alt="QuestBlock: more screen 127" loading="lazy" width="360" height="770"><img src="assets/more/questblock-128.webp" alt="QuestBlock: more screen 128" loading="lazy" width="360" height="770"><img src="assets/more/questblock-129.webp" alt="QuestBlock: more screen 129" loading="lazy" width="360" height="770"><img src="assets/more/questblock-130.webp" alt="QuestBlock: more screen 130" loading="lazy" width="360" height="770"><img src="assets/more/questblock-131.webp" alt="QuestBlock: more screen 131" loading="lazy" width="360" height="770"><img src="assets/more/questblock-132.webp" alt="QuestBlock: more screen 132" loading="lazy" width="360" height="770"><img src="assets/more/questblock-133.webp" alt="QuestBlock: more screen 133" loading="lazy" width="360" height="770"><img src="assets/more/questblock-134.webp" alt="QuestBlock: more screen 134" loading="lazy" width="360" height="770"><img src="assets/more/questblock-135.webp" alt="QuestBlock: more screen 135" loading="lazy" width="360" height="770"><img src="assets/more/questblock-136.webp" alt="QuestBlock: more screen 136" loading="lazy" width="360" height="770"><img src="assets/more/questblock-137.webp" alt="QuestBlock: more screen 137" loading="lazy" width="360" height="770"><img src="assets/more/questblock-138.webp" alt="QuestBlock: more screen 138" loading="lazy" width="360" height="770"><img src="assets/more/questblock-139.webp" alt="QuestBlock: more screen 139" loading="lazy" width="360" height="770"><img src="assets/more/questblock-140.webp" alt="QuestBlock: more screen 140" loading="lazy" width="360" height="770"><img src="assets/more/questblock-141.webp" alt="QuestBlock: more screen 141" loading="lazy" width="360" height="770"><img src="assets/more/questblock-142.webp" alt="QuestBlock: more screen 142" loading="lazy" width="360" height="770"></div></details></article><article class="proj" id="apphub"><div class="top"><div class="txt"><div class="head"><span class="no">02</span><h3>App Hub</h3></div><p class="stack">Kotlin, Compose, Room</p><p class="why">Shipping an update used to mean unzipping and typing commands. Now it takes a few taps, and the phone does the rest.</p></div><figure class="hero"><img src="assets/apphub-16.webp" alt="App Hub: Newer UI" width="400" height="855"><figcaption>Newer UI</figcaption></figure><div class="rest"><dl class="spec"><div><dt>Dashboard</dt><dd>Every app on one screen: passing, failing, waiting to push. Each card has Build and Deploy.</dd></div><div><dt>Deploy</dt><dd>Pick the zip. App Hub checks its name and version, shows what changed, then pushes only the changed files as one commit.</dd></div><div><dt>Mistake guards</dt><dd>A warning if the zip belongs to another app, and another if it is older than what is on GitHub.</dd></div><div><dt>Builds</dt><dd>Every GitHub Actions run with its steps, and a link to the full log.</dd></div><div><dt>Releases and install</dt><dd>Each build’s APK with its size. Install the latest, or go back to the previous one. It says Install or Update depending on what is on the phone.</dd></div><div><dt>Files</dt><dd>Browse and search the repo, open a file, delete one with a single commit. Undo last push is one tap.</dd></div><div><dt>Prompt Maker</dt><dd>Writes the prompt I give Claude: new app, fix error, add feature, refactor. The latest build error is added automatically.</dd></div><div><dt>Signing</dt><dd>Creates the keystore, sets the four GitHub secrets, and keeps a backup so updates always use the same key.</dd></div><div><dt>Always fresh</dt><dd>Refreshes every 3 or 10 seconds, notifies when a build finishes, and can download new APKs in the background on Wi-Fi.</dd></div><div><dt>Beyond apps</dt><dd>Also runs website projects, like this portfolio, and logs in to GitHub, Vercel and Supabase.</dd></div></dl><p class="note"><b>Good to know.</b> The backup file contains signing keys, so it has to stay private.</p></div></div><div class="lab">More of the app - scroll sideways, tap to enlarge</div><div class="strip" tabindex="0"><figure><img src="assets/apphub-a1.webp" alt="App Hub: Builds" loading="lazy" width="400" height="855"><figcaption>Builds</figcaption></figure><figure><img src="assets/apphub-a2.webp" alt="App Hub: Build steps" loading="lazy" width="400" height="855"><figcaption>Build steps</figcaption></figure><figure><img src="assets/apphub-a3.webp" alt="App Hub: Files" loading="lazy" width="400" height="855"><figcaption>Files</figcaption></figure><figure><img src="assets/apphub-a6.webp" alt="App Hub: Prompt Maker" loading="lazy" width="400" height="855"><figcaption>Prompt Maker</figcaption></figure><figure><img src="assets/apphub-a19.webp" alt="App Hub: Storage and backup" loading="lazy" width="400" height="855"><figcaption>Storage and backup</figcaption></figure><figure><img src="assets/apphub-17.webp" alt="App Hub: Website project" loading="lazy" width="400" height="855"><figcaption>Website project</figcaption></figure><figure><img src="assets/apphub-18.webp" alt="App Hub: Themes" loading="lazy" width="400" height="855"><figcaption>Themes</figcaption></figure><figure><img src="assets/apphub-19.webp" alt="App Hub: Accounts" loading="lazy" width="400" height="855"><figcaption>Accounts</figcaption></figure></div><details class="more"><summary>More screens (24) - open to see the rest</summary><div class="gal"><img src="assets/more/apphub-22.webp" alt="App Hub: more screen 22" loading="lazy" width="360" height="770"><img src="assets/more/apphub-23.webp" alt="App Hub: more screen 23" loading="lazy" width="360" height="770"><img src="assets/more/apphub-25.webp" alt="App Hub: more screen 25" loading="lazy" width="360" height="770"><img src="assets/more/apphub-26.webp" alt="App Hub: more screen 26" loading="lazy" width="360" height="770"><img src="assets/more/apphub-27.webp" alt="App Hub: more screen 27" loading="lazy" width="360" height="770"><img src="assets/more/apphub-28.webp" alt="App Hub: more screen 28" loading="lazy" width="360" height="770"><img src="assets/more/apphub-29.webp" alt="App Hub: more screen 29" loading="lazy" width="360" height="770"><img src="assets/more/apphub-30.webp" alt="App Hub: more screen 30" loading="lazy" width="360" height="770"><img src="assets/more/apphub-31.webp" alt="App Hub: more screen 31" loading="lazy" width="360" height="770"><img src="assets/more/apphub-32.webp" alt="App Hub: more screen 32" loading="lazy" width="360" height="770"><img src="assets/more/apphub-33.webp" alt="App Hub: more screen 33" loading="lazy" width="360" height="770"><img src="assets/more/apphub-34.webp" alt="App Hub: more screen 34" loading="lazy" width="360" height="770"><img src="assets/more/apphub-35.webp" alt="App Hub: more screen 35" loading="lazy" width="360" height="770"><img src="assets/more/apphub-37.webp" alt="App Hub: more screen 37" loading="lazy" width="360" height="770"><img src="assets/more/apphub-38.webp" alt="App Hub: more screen 38" loading="lazy" width="360" height="770"><img src="assets/more/apphub-39.webp" alt="App Hub: more screen 39" loading="lazy" width="360" height="770"><img src="assets/more/apphub-40.webp" alt="App Hub: more screen 40" loading="lazy" width="360" height="770"><img src="assets/more/apphub-41.webp" alt="App Hub: more screen 41" loading="lazy" width="360" height="770"><img src="assets/more/apphub-42.webp" alt="App Hub: more screen 42" loading="lazy" width="360" height="770"><img src="assets/more/apphub-43.webp" alt="App Hub: more screen 43" loading="lazy" width="360" height="770"><img src="assets/more/apphub-44.webp" alt="App Hub: more screen 44" loading="lazy" width="360" height="770"><img src="assets/more/apphub-45.webp" alt="App Hub: more screen 45" loading="lazy" width="360" height="770"><img src="assets/more/apphub-46.webp" alt="App Hub: more screen 46" loading="lazy" width="360" height="770"><img src="assets/more/apphub-47.webp" alt="App Hub: more screen 47" loading="lazy" width="360" height="770"></div></details></article><article class="proj" id="bgbrowser"><div class="top"><div class="txt"><div class="head"><span class="no">03</span><h3>BgBrowser</h3><span class="ver">v11</span></div><p class="stack">Kotlin, WebView</p><p class="why">Made for reading web novels with the site’s own read-aloud voice while the phone is locked.</p></div><figure class="hero"><img src="assets/bgbrowser-1.webp" alt="BgBrowser: Reading a novel site" width="400" height="855"><figcaption>Reading a novel site</figcaption></figure><div class="rest"><dl class="spec"><div><dt>Keeps running</dt><dd>A foreground service with a media session, a wake lock and a Wi-Fi lock, so Android leaves the page alone.</dd></div><div><dt>Pause that remembers</dt><dd>Pause holds the voice at the current word and Play carries on from there. Works from the notification or a headset button.</dd></div><div><dt>Sleep timer</dt><dd>Stops everything after a set time, for falling asleep halfway through a chapter.</dd></div><div><dt>Next page</dt><dd>A button that jumps to the next chapter, with your own CSS selector for stubborn sites.</dd></div><div><dt>Native voice bridge</dt><dd>Replaces the page’s speech with Android’s own text-to-speech. Experimental, and it can be switched off.</dd></div><div><dt>Tor tabs</dt><dd>Three security levels, tracker and ad blocking, link cleaning and a separate circuit per site.</dd></div><div><dt>Looks</dt><dd>AMOLED black or light, accent colours, address bar on top or at the bottom for one-hand use.</dd></div><div><dt>Setup help</dt><dd>Launch on boot, restore tabs, and a checklist for battery and notification settings.</dd></div></dl><p class="note"><b>Good to know.</b> Swiping the app out of recents kills the page. Tor tabs are weaker than Tor Browser, and the app says so.</p></div></div><div class="lab">More of the app - scroll sideways, tap to enlarge</div><div class="strip" tabindex="0"><figure><img src="assets/bgbrowser-2.webp" alt="BgBrowser: Menu" loading="lazy" width="400" height="855"><figcaption>Menu</figcaption></figure><figure><img src="assets/bgbrowser-3.webp" alt="BgBrowser: Settings" loading="lazy" width="400" height="855"><figcaption>Settings</figcaption></figure><figure><img src="assets/bgbrowser-4.webp" alt="BgBrowser: Controls" loading="lazy" width="400" height="855"><figcaption>Controls</figcaption></figure><figure><img src="assets/bgbrowser-5.webp" alt="BgBrowser: Browsing" loading="lazy" width="400" height="855"><figcaption>Browsing</figcaption></figure><figure><img src="assets/bgbrowser-6.webp" alt="BgBrowser: Appearance" loading="lazy" width="400" height="855"><figcaption>Appearance</figcaption></figure><figure><img src="assets/bgbrowser-7.webp" alt="BgBrowser: Background" loading="lazy" width="400" height="855"><figcaption>Background</figcaption></figure><figure><img src="assets/bgbrowser-8.webp" alt="BgBrowser: Text-to-speech" loading="lazy" width="400" height="855"><figcaption>Text-to-speech</figcaption></figure><figure><img src="assets/bgbrowser-9.webp" alt="BgBrowser: Tor protection" loading="lazy" width="400" height="855"><figcaption>Tor protection</figcaption></figure><figure><img src="assets/bgbrowser-10.webp" alt="BgBrowser: About" loading="lazy" width="400" height="855"><figcaption>About</figcaption></figure></div><details class="more"><summary>More screens (3) - open to see the rest</summary><div class="gal"><img src="assets/more/bgbrowser-1.webp" alt="BgBrowser: more screen 1" loading="lazy" width="360" height="770"><img src="assets/more/bgbrowser-2.webp" alt="BgBrowser: more screen 2" loading="lazy" width="360" height="770"><img src="assets/more/bgbrowser-3.webp" alt="BgBrowser: more screen 3" loading="lazy" width="360" height="770"></div></details></article><article class="proj" id="videowall"><div class="top"><div class="txt"><div class="head"><span class="no">04</span><h3>Videowall</h3><span class="ver">v30</span></div><p class="stack">OpenGL</p><p class="why">Live wallpapers from videos, GIFs and plain images, kept in one library.</p></div><figure class="hero"><img src="assets/videowall-1.webp" alt="Videowall: Library" width="400" height="855"><figcaption>Library</figcaption></figure><div class="rest"><dl class="spec"><div><dt>Library</dt><dd>A grid with search, sort, favorites only and remove duplicates.</dd></div><div><dt>Set as wallpaper</dt><dd>Preview full screen, choose loop mode, export, then set.</dd></div><div><dt>Shuffle</dt><dd>Change the wallpaper on every unlock, or only among starred ones.</dd></div><div><dt>Controls</dt><dd>Double tap to pause, audio on or off, fit or crop scaling for video, GIF and images.</dd></div><div><dt>Battery</dt><dd>Playing off screen is optional, the decoder is released after 20 seconds away from home, and a freeze slider cuts it further.</dd></div><div><dt>Looks</dt><dd>Light or dark, five accent colours, and a choice of grid columns.</dd></div></dl><p class="note"><b>Good to know.</b> After the decoder is released the wallpaper may take a moment to reload when you come back.</p></div></div><div class="lab">More of the app - scroll sideways, tap to enlarge</div><div class="strip" tabindex="0"><figure><img src="assets/videowall-2.webp" alt="Videowall: Settings" loading="lazy" width="400" height="855"><figcaption>Settings</figcaption></figure><figure><img src="assets/videowall-3.webp" alt="Videowall: Shuffle and battery" loading="lazy" width="400" height="855"><figcaption>Shuffle and battery</figcaption></figure><figure><img src="assets/videowall-4.webp" alt="Videowall: Menu" loading="lazy" width="400" height="855"><figcaption>Menu</figcaption></figure><figure><img src="assets/videowall-5.webp" alt="Videowall: Wallpaper preview" loading="lazy" width="400" height="855"><figcaption>Wallpaper preview</figcaption></figure></div><details class="more"><summary>More screens (2) - open to see the rest</summary><div class="gal"><img src="assets/more/videowall-1.webp" alt="Videowall: more screen 1" loading="lazy" width="360" height="770"><img src="assets/more/videowall-2.webp" alt="Videowall: more screen 2" loading="lazy" width="360" height="770"></div></details></article><article class="proj" id="aria"><div class="top"><div class="txt"><div class="head"><span class="no">05</span><h3>Aria Reply</h3></div><p class="stack">Kotlin, Groq, Gemini</p><p class="why">I cannot always reply right away, so Aria does it, in Hinglish, and says it is an AI.</p></div><figure class="hero"><img src="assets/aria-1.webp" alt="Aria Reply: AI settings" width="400" height="855"><figcaption>AI settings</figcaption></figure><div class="rest"><dl class="spec"><div><dt>Auto-replies</dt><dd>Reads WhatsApp notifications and answers, with every reply marked as automated.</dd></div><div><dt>Introduction</dt><dd>If a chat has been quiet for a while, Aria opens by saying it is my AI agent.</dd></div><div><dt>Follow-ups</dt><dd>Spots promises, like confirming an arrival time, and keeps a reminder.</dd></div><div><dt>Routine</dt><dd>I tell it when I am in college, asleep or at the gym, so it knows when to say I am busy.</dd></div><div><dt>Filters</dt><dd>Reply to everyone, a blocklist or a whitelist. Groups are off by default.</dd></div><div><dt>Models</dt><dd>Groq or Gemini, with my own system prompt, a reply style and a 2 to 5 second delay.</dd></div><div><dt>Notifications</dt><dd>Can swap WhatsApp’s notifications for one Aria summary.</dd></div><div><dt>Tools</dt><dd>An API Lab to test the model, a system test, and a log of everything captured, replied to or skipped.</dd></div></dl><p class="note"><b>Good to know.</b> Needs notification access and unrestricted battery to reply while the phone is idle.</p></div></div><div class="lab">More of the app - scroll sideways, tap to enlarge</div><div class="strip" tabindex="0"><figure><img src="assets/aria-2.webp" alt="Aria Reply: Advanced settings" loading="lazy" width="400" height="855"><figcaption>Advanced settings</figcaption></figure><figure><img src="assets/aria-3.webp" alt="Aria Reply: Provider" loading="lazy" width="400" height="855"><figcaption>Provider</figcaption></figure><figure><img src="assets/aria-4.webp" alt="Aria Reply: Reply marker" loading="lazy" width="400" height="855"><figcaption>Reply marker</figcaption></figure><figure><img src="assets/aria-5.webp" alt="Aria Reply: Tools" loading="lazy" width="400" height="855"><figcaption>Tools</figcaption></figure><figure><img src="assets/aria-6.webp" alt="Aria Reply: Logs" loading="lazy" width="400" height="855"><figcaption>Logs</figcaption></figure></div><details class="more"><summary>More screens (1) - open to see the rest</summary><div class="gal"><img src="assets/more/aria-1.webp" alt="Aria Reply: more screen 1" loading="lazy" width="360" height="770"></div></details></article><article class="proj" id="myne"><div class="top"><div class="txt"><div class="head"><span class="no">06</span><h3>Myne</h3></div><p class="stack">Android</p><p class="why">An open-source ebook app I took over, cleaned of the original author’s links, and made my own.</p></div><figure class="hero"><img src="assets/myne-1.webp" alt="Myne: All books" width="400" height="855"><figcaption>All books</figcaption></figure><div class="rest"><dl class="spec"><div><dt>Browse</dt><dd>All books with covers, plus categories such as crime, classics and fiction.</dd></div><div><dt>Book page</dt><dd>Synopsis, language, size and a Start Reading button.</dd></div><div><dt>Reader</dt><dd>Chapter list, progress and a clean reading view.</dd></div><div><dt>Library</dt><dd>Downloaded books in one place, with import.</dd></div><div><dt>Settings</dt><dd>Black theme, Material You and open-library-at-start.</dd></div><div><dt>What I changed</dt><dd>Removed the original links, support page, website and contributors, and pointed everything at my GitHub.</dd></div></dl><p class="note"><b>Good to know.</b> Based on upstream Myne 5.1.0.</p></div></div><div class="lab">More of the app - scroll sideways, tap to enlarge</div><div class="strip" tabindex="0"><figure><img src="assets/myne-2.webp" alt="Myne: Categories" loading="lazy" width="400" height="855"><figcaption>Categories</figcaption></figure><figure><img src="assets/myne-3.webp" alt="Myne: Book page" loading="lazy" width="400" height="855"><figcaption>Book page</figcaption></figure><figure><img src="assets/myne-4.webp" alt="Myne: Reading" loading="lazy" width="400" height="855"><figcaption>Reading</figcaption></figure><figure><img src="assets/myne-5.webp" alt="Myne: Chapters" loading="lazy" width="400" height="855"><figcaption>Chapters</figcaption></figure><figure><img src="assets/myne-6.webp" alt="Myne: Library" loading="lazy" width="400" height="855"><figcaption>Library</figcaption></figure><figure><img src="assets/myne-7.webp" alt="Myne: Settings" loading="lazy" width="400" height="855"><figcaption>Settings</figcaption></figure><figure><img src="assets/myne-8.webp" alt="Myne: About" loading="lazy" width="400" height="855"><figcaption>About</figcaption></figure></div><details class="more"><summary>More screens (3) - open to see the rest</summary><div class="gal"><img src="assets/more/myne-1.webp" alt="Myne: more screen 1" loading="lazy" width="360" height="770"><img src="assets/more/myne-2.webp" alt="Myne: more screen 2" loading="lazy" width="360" height="770"><img src="assets/more/myne-3.webp" alt="Myne: more screen 3" loading="lazy" width="360" height="770"></div></details></article><article class="proj" id="gscholar"><div class="top"><div class="txt"><div class="head"><span class="no">07</span><h3>GScholar</h3><span class="ver">v8</span></div><p class="stack">Android</p><p class="why">Google Scholar without the clutter, with a library and alerts built in.</p></div><figure class="hero"><img src="assets/gscholar-1.webp" alt="GScholar: Explore" width="400" height="855"><figcaption>Explore</figcaption></figure><div class="rest"><dl class="spec"><div><dt>Explore</dt><dd>Start from a field: AI, medicine, physics, economics and more.</dd></div><div><dt>Results</dt><dd>Abstract snippets, citation counts and a PDF tag, sorted by relevance.</dd></div><div><dt>Library</dt><dd>Star a paper to keep it. Filter by Offline, To read or Done, and add notes.</dd></div><div><dt>PDF reader</dt><dd>Offline PDFs, with a dark pages option.</dd></div><div><dt>Alerts</dt><dd>Checks for new papers every 6, 12 or 24 hours.</dd></div><div><dt>Settings</dt><dd>Four themes, accent colours, search history and a library backup.</dd></div></dl><p class="note"><b>Good to know.</b> An independent app. Results come from Google Scholar and can stop working if Google changes its pages.</p></div></div><div class="lab">More of the app - scroll sideways, tap to enlarge</div><div class="strip" tabindex="0"><figure><img src="assets/gscholar-2.webp" alt="GScholar: Results" loading="lazy" width="400" height="855"><figcaption>Results</figcaption></figure><figure><img src="assets/gscholar-3.webp" alt="GScholar: Paper page" loading="lazy" width="400" height="855"><figcaption>Paper page</figcaption></figure><figure><img src="assets/gscholar-4.webp" alt="GScholar: Library" loading="lazy" width="400" height="855"><figcaption>Library</figcaption></figure><figure><img src="assets/gscholar-5.webp" alt="GScholar: PDF reader" loading="lazy" width="400" height="855"><figcaption>PDF reader</figcaption></figure><figure><img src="assets/gscholar-6.webp" alt="GScholar: Alerts" loading="lazy" width="400" height="855"><figcaption>Alerts</figcaption></figure><figure><img src="assets/gscholar-7.webp" alt="GScholar: Settings" loading="lazy" width="400" height="855"><figcaption>Settings</figcaption></figure></div><details class="more"><summary>More screens (2) - open to see the rest</summary><div class="gal"><img src="assets/more/gscholar-1.webp" alt="GScholar: more screen 1" loading="lazy" width="360" height="770"><img src="assets/more/gscholar-2.webp" alt="GScholar: more screen 2" loading="lazy" width="360" height="770"></div></details></article><article class="proj" id="camouflage"><div class="top"><div class="txt"><div class="head"><span class="no">08</span><h3>Camouflage</h3></div><p class="stack">Android</p><p class="why">Covers the apps I choose with a fake screen, and hides private photos and videos.</p></div><figure class="hero"><img src="assets/camouflage-home.webp" alt="Camouflage: Home, with hidden photos covered" width="400" height="855"><figcaption>Home</figcaption></figure><div class="rest"><dl class="spec"><div><dt>Cover apps</dt><dd>A blocked app shows a fake screen instead of opening.</dd></div><div><dt>Disguises</dt><dd>Not supported, keeps stopping, not available in your region, can’t open, or under development.</dd></div><div><dt>Hidden media</dt><dd>Photos and videos kept behind a PIN, with a decoy PIN as well.</dd></div><div><dt>Secret unlocks</dt><dd>Top and bottom holds, volume codes, corner taps and a two-finger hold.</dd></div><div><dt>Unlock log</dt><dd>Every attempt to open a covered app is recorded.</dd></div><div><dt>Quick tile</dt><dd>Switch it on from the notification panel.</dd></div><div><dt>Security</dt><dd>Screenshot blocking, themes and an editable alert text.</dd></div></dl><p class="note"><b>Good to know.</b> Needs the accessibility service and all-files access.</p></div></div><div class="lab">More of the app - scroll sideways, tap to enlarge</div><div class="strip" tabindex="0"><figure><img src="assets/camouflage-1.webp" alt="Camouflage: Blocked apps" loading="lazy" width="400" height="855"><figcaption>Blocked apps</figcaption></figure><figure><img src="assets/camouflage-2.webp" alt="Camouflage: Disguise screen" loading="lazy" width="400" height="855"><figcaption>Disguise screen</figcaption></figure><figure><img src="assets/camouflage-3.webp" alt="Camouflage: Disguise choices" loading="lazy" width="400" height="855"><figcaption>Disguise choices</figcaption></figure><figure><img src="assets/camouflage-4.webp" alt="Camouflage: Alert text" loading="lazy" width="400" height="855"><figcaption>Alert text</figcaption></figure><figure><img src="assets/camouflage-5.webp" alt="Camouflage: Unlock methods" loading="lazy" width="400" height="855"><figcaption>Unlock methods</figcaption></figure><figure><img src="assets/camouflage-6.webp" alt="Camouflage: Unlock log" loading="lazy" width="400" height="855"><figcaption>Unlock log</figcaption></figure><figure><img src="assets/camouflage-7.webp" alt="Camouflage: Quick tile" loading="lazy" width="400" height="855"><figcaption>Quick tile</figcaption></figure><figure><img src="assets/camouflage-8.webp" alt="Camouflage: Security" loading="lazy" width="400" height="855"><figcaption>Security</figcaption></figure><figure><img src="assets/camouflage-9.webp" alt="Camouflage: PIN screen" loading="lazy" width="400" height="855"><figcaption>PIN screen</figcaption></figure></div><details class="more"><summary>More screens (4) - open to see the rest</summary><div class="gal"><img src="assets/more/camouflage-1.webp" alt="Camouflage: more screen 1" loading="lazy" width="360" height="770"><img src="assets/more/camouflage-2.webp" alt="Camouflage: more screen 2" loading="lazy" width="360" height="770"><img src="assets/more/camouflage-3.webp" alt="Camouflage: more screen 3" loading="lazy" width="360" height="770"><img src="assets/more/camouflage-4.webp" alt="Camouflage: more screen 4" loading="lazy" width="360" height="770"></div></details></article><footer><span>Built on a phone.</span><a href="https://github.com/krishna000627-pixel">github.com/krishna000627-pixel</a></footer>
-</div><script>document.addEventListener("click",function(e){var i=e.target;if(i.tagName=="IMG"&&i.closest(".strip,.gal,.hero")){var d=document.createElement("div");d.className="lb";d.innerHTML='<img src="'+i.src+'" alt="'+i.alt+'">';d.onclick=function(){d.remove()};document.body.appendChild(d)}});</script></body></html>
+
+<main class="wrap" id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Harda, MP · Phone-only Android Lab · Independent AI Safety</div>
+        <h1>Android systems &amp; AI safety work — built and shipped <em>from a phone.</em></h1>
+        <p class="hero-sub">
+          No laptop. Kotlin, Jetpack Compose, non-root Accessibility &amp; NotificationListener tooling,
+          Termux + GitHub Actions CI, and compositional LLM safety research.
+          Updated Dec 2026 with <strong>Vellum Journal</strong> and <strong>CalmRead</strong>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">Explore 24 Projects ↓</a>
+          <a class="btn btn-ghost" href="https://github.com/krishna000627-pixel" target="_blank" rel="noopener">GitHub ↗</a>
+          <button class="btn btn-ghost" id="heroUploadBtn">Upload Photos</button>
+        </div>
+      </div>
+
+      <div class="avatar-card">
+        <div class="avatar-frame" id="avatarFrame" title="Click to upload your profile photo">
+          <div class="avatar-monogram" id="avatarFallback">
+            <span>KT</span>
+            <small>Tap to add<br/>your photo</small>
+          </div>
+          <img id="avatarImg" class="hidden" alt="Krishna Tiwari profile photo" />
+          <div class="avatar-overlay" id="avatarOverlay">Upload Photo</div>
+        </div>
+        <div class="avatar-caption">Saved locally in your browser</div>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-val">87</div>
+        <div class="metric-label">GitHub Repos (49 Pub / 38 Priv)</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">49k+</div>
+        <div class="metric-label">LOC in QuestBlock Flagship</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">141</div>
+        <div class="metric-label">TileDeck QS Tiles</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">93.3%→0%</div>
+        <div class="metric-label">LLM Refusal Drop (n=3)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Selected Portfolio</div>
+        <h2>Flagships, New Releases &amp; Vault</h2>
+      </div>
+      <p class="sec-desc">All screenshots, bespoke editorial covers &amp; research figures are bundled locally on GitHub Pages. Tap any card to inspect architecture, or add extra photos in-browser.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters" id="filters"></div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" id="searchInput" placeholder="Search projects, stack..." aria-label="Search projects" />
+      </div>
+    </div>
+
+    <div class="flagships" id="flagships"></div>
+    <div class="grid" id="projectGrid"></div>
+  </section>
+
+  <!-- CONTACT SHEET -->
+  <section id="photos" class="reveal">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Visual Index</div>
+        <h2>Screenshot &amp; Artwork Contact Sheet</h2>
+      </div>
+      <p class="sec-desc">A visual strip across real Android captures, bespoke editorial art, LocalLift studio demos, and LLM safety research figures.</p>
+    </div>
+    <div class="contact-sheet" id="contactSheet"></div>
+  </section>
+
+  <!-- HOW I BUILD -->
+  <section id="pipeline" class="reveal">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Workflow</div>
+        <h2>The Phone-Only Build Loop</h2>
+      </div>
+      <p class="sec-desc">Every signed APK here compiles in the cloud without a desktop IDE.</p>
+    </div>
+    <div class="pipeline">
+      <div class="pipe-step">
+        <div class="pipe-num">01 / EDIT</div>
+        <h4>Termux &amp; Mobile Dev</h4>
+        <p>Write Kotlin, Compose, Python, and HTML directly on Android with shell scripts for fast repo bootstrapping.</p>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-num">02 / BUILD</div>
+        <h4>GitHub Actions CI</h4>
+        <p>Push to <code>main</code> triggers Gradle + libsodium-encrypted keystore signing (<code>KEYSTORE_BASE64</code>).</p>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-num">03 / MANAGE</div>
+        <h4>App Hub Control Plane</h4>
+        <p>Own Android app tracks build history, parses CI error cards, monitors installed vs latest tags, and deploys zips.</p>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-num">04 / SHIP</div>
+        <h4>Non-Root First</h4>
+        <p>Accessibility, <code>NotificationListenerService</code> + <code>RemoteInput</code>, <code>JobScheduler</code>, and optional Shizuku enhancements.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHIVE -->
+  <section id="archive" class="reveal">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Beyond the Highlights</div>
+        <h2>More Original Builds &amp; Lineage</h2>
+      </div>
+      <p class="sec-desc">Additional working apps and tools across the 87-repo history (excluding upstream mirrors &amp; empty stubs).</p>
+    </div>
+    <div class="archive-wrap" id="archiveList"></div>
+  </section>
+
+  <footer>
+    <span>Krishna Tiwari · Harda, Madhya Pradesh · <a href="https://orcid.org/0009-0005-4562-8883" target="_blank" rel="noopener">ORCID 0009-0005-4562-8883</a></span>
+    <span><a href="https://github.com/krishna000627-pixel" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/krishna000627-pixel/portfolio" target="_blank" rel="noopener">Source</a> · Built from a phone</span>
+  </footer>
+</main>
+
+<!-- PROJECT DETAIL MODAL -->
+<div class="backdrop" id="detailBackdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <div class="meta-row" id="detailMeta"></div>
+        <h2 id="detailTitle" style="margin-top:8px;"></h2>
+      </div>
+      <button class="modal-close" id="detailClose" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- PHOTO STUDIO MODAL -->
+<div class="backdrop" id="studioBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" style="width:min(660px,100%);">
+    <div class="modal-head">
+      <div>
+        <div class="sec-kicker" style="margin-bottom:4px;">Photo Studio</div>
+        <h2 style="font-size:1.75rem;">Add Profile Photo &amp; Screenshots</h2>
+      </div>
+      <button class="modal-close" id="studioClose" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="studio-box">
+        <h4>1. Profile Portrait</h4>
+        <div class="row-actions">
+          <button class="btn btn-primary" id="studioPickAvatar">Choose Profile Photo</button>
+          <button class="btn btn-ghost hidden" id="studioRemoveAvatar">Remove Photo</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);">Images are auto-compressed inside your browser and saved in <code>localStorage</code> so they stay when you revisit.</p>
+      </div>
+
+      <div class="studio-box">
+        <h4>2. Upload Project Screenshots</h4>
+        <div class="field">
+          <label for="studioProjectSelect">Target project</label>
+          <select id="studioProjectSelect"></select>
+        </div>
+        <div class="field">
+          <label for="studioCaption">Optional caption</label>
+          <input type="text" id="studioCaption" placeholder="e.g. Home screen dark theme, Reader view..." />
+        </div>
+        <div class="dropzone" id="studioDropzone">
+          <strong>Tap to choose one or multiple photos</strong>
+          <span>PNG, JPG, WebP · Auto-resized for crisp local preview</span>
+        </div>
+      </div>
+
+      <div class="studio-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <h4>3. Your Uploaded Photos (<span id="customCount">0</span>)</h4>
+          <button class="btn btn-ghost" id="studioExportBtn" style="padding:6px 12px;font-size:11.5px;">Export JSON</button>
+        </div>
+        <div id="customGallery" class="custom-list"></div>
+        <div class="row-actions">
+          <button class="btn btn-ghost" id="clearAllBtn" style="padding:7px 12px;font-size:12px;color:var(--danger);border-color:rgba(252,165,165,0.28);">Clear All Uploaded Photos</button>
+          <span id="clearConfirmBox" class="hidden" style="display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--danger);">
+            Sure?
+            <button class="btn" id="clearYesBtn" style="padding:5px 11px;background:var(--danger);color:#09090b;font-size:11.5px;">Yes, delete</button>
+            <button class="btn btn-ghost" id="clearNoBtn" style="padding:5px 11px;font-size:11.5px;">Cancel</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="modal-close lb-close" id="lbClose" aria-label="Close">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+  <div class="lb-img-wrap"><img id="lbImg" alt="" /></div>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+  <div class="lb-bar">
+    <span id="lbCaption"></span>
+    <span id="lbCounter" style="color:var(--muted);"></span>
+    <button class="btn btn-ghost hidden" id="lbDeleteBtn" style="padding:5px 11px;font-size:11.5px;color:var(--danger);border-color:rgba(252,165,165,0.3);">Delete photo</button>
+  </div>
+</div>
+
+<input type="file" id="avatarInput" accept="image/*" class="hidden" />
+<input type="file" id="projectPhotoInput" accept="image/*" multiple class="hidden" />
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const PROJECTS = [
+    {
+      id: "vellum-journal",
+      flagship: true,
+      isNew: true,
+      title: "Vellum Journal",
+      tagline: "Tactile, Dribbble-inspired Android journal with 3 themes, 12 procedural Canvas paper textures & fluid Mood Orbs.",
+      category: "Android Utilities",
+      visibility: "private",
+      stats: "v1.2.0 · 3 rel · 34 Kotlin files",
+      repoUrl: "https://github.com/krishna000627-pixel/vellum-journal",
+      stack: ["Kotlin", "Compose", "Room", "Hilt", "DataStore", "Compose Canvas"],
+      summary: "A calm, 100% private local-first journal built in Kotlin + Jetpack Compose with Instrument Serif & Outfit typography. Zero accounts, zero cloud sync, zero analytics.",
+      howItWorks: [
+        "3 switchable themes (Warm Paper, Soft Sanctuary, Midnight Ink) each crafted in Light & Dark modes.",
+        "12 custom paper textures (Ruled, Dot Grid, Graph, Cotton Grain, Dawn Peach, Sage Mist, etc.) rendered live on editor and timeline cards via procedural Compose Canvas.",
+        "Rich block editor with formatting, 4 pastel highlighters, interactive checklists, undo/redo, 56 curated prompts & 8 multi-block templates.",
+        "7 abstract Mood Orbs, 12-week Mood Constellation matrix, Polaroid photo cards, live-waveform voice memos, salted SHA-256 PIN + Biometric lock, Markdown & JSON export."
+      ],
+      photos: [
+        { url: "./assets/covers/vellum-hero.jpg", cap: "Vellum Journal — Editorial Hero Art", wide: true },
+        { url: "./assets/covers/vellum-icon.png", cap: "Vellum Journal — Fountain Nib App Icon", wide: true }
+      ]
+    },
+    {
+      id: "calmread",
+      flagship: true,
+      isNew: true,
+      title: "CalmRead",
+      tagline: "Anti-algorithm Android RSS & bilingual (EN ↔ HI) news reader with Story Timelines, E-Ink mode & EPUB export.",
+      category: "Android Utilities",
+      visibility: "public",
+      stats: "13c · v1.2.4 · 10 rel · 34 Kotlin files",
+      repoUrl: "https://github.com/krishna000627-pixel/calmread",
+      stack: ["Kotlin", "Compose", "Room", "Jsoup", "RSS/Atom", "EPUB"],
+      summary: "Distraction-free news & long-form reader inspired by Hushread (intentionally audio/TTS-free). Groups related coverage into chronological Story Timelines with instant swipe actions and tap-to-translate bilingual paragraphs.",
+      howItWorks: [
+        "Clusters related reports into Story Timeline cards; switch freely between Card, Magazine, and List layouts.",
+        "Swipe Left opens a 3-point Quick Take sheet; Swipe Right saves to your offline Room library.",
+        "Reader offers System, Light, Sepia, Dark, and high-contrast monochrome E-Ink (#FFFFFF / #000000) themes with Serif/Sans/Mono typography.",
+        "Tap any paragraph to reveal inline English ↔ Hindi translation (offline seed + MyMemory cached), plus native .epub export for Kindle/Kobo."
+      ],
+      photos: [
+        { url: "./assets/covers/calmread.jpg", cap: "CalmRead — Editorial Cover Concept", wide: true }
+      ]
+    },
+    {
+      id: "questblock",
+      flagship: true,
+      title: "QuestBlock",
+      tagline: "Screen time you earn — a 49k+ LOC RPG focus & app-blocker ecosystem with SmarterPhone & Walkman.",
+      category: "Flagships",
+      visibility: "public",
+      stats: "300c · build-307 · 178 src",
+      repoUrl: "https://github.com/krishna000627-pixel/questblock",
+      stack: ["Kotlin", "Jetpack Compose", "Hilt", "Room v9", "Accessibility", "R8"],
+      summary: "Built from scratch across 176+ Kotlin files, QuestBlock combines an RPG quest engine, an Accessibility-backed app/website/Shorts/Reels blocker, a smart YouTube study gate, School & JEE tools, 30+ themes with custom FX & Termux terminal mode, encrypted backups, plus SmarterPhone launcher and Walkman player.",
+      howItWorks: [
+        "Six quest types (Daily, Weekly, One-time, Challenge, Routine, Focus) feed XP, streaks, and a coin economy stored in Room DB v9.",
+        "Accessibility service enforces app locks, website blocks, and Shorts/Reels suppression while allowing study-earned YouTube minutes.",
+        "Ships built-in SmarterPhone minimal HOME launcher and Walkman music/audiobook player with zero extra external dependencies.",
+        "Encrypted local backups + 30+ selectable themes including Baroque, Blueprint, AMOLED, and Termux shell mode."
+      ],
+      photos: [
+        { url: "./assets/questblock-1.webp", cap: "QuestBlock — Core Home", wide: false },
+        { url: "./assets/questblock-2.webp", cap: "QuestBlock — Quest Board", wide: false },
+        { url: "./assets/questblock-3.webp", cap: "QuestBlock — Progression & Stats", wide: false },
+        { url: "./assets/showcase/app-core.png", cap: "QuestBlock — App Core Showcase", wide: true },
+        { url: "./assets/showcase/themes-hero.png", cap: "QuestBlock — 30+ Themes Engine", wide: true },
+        { url: "./assets/showcase/smarter-home.png", cap: "SmarterPhone Minimal Launcher", wide: false },
+        { url: "./assets/showcase/walkman-player.png", cap: "Walkman Built-in Audio Player", wide: false },
+        { url: "./assets/showcase/questblock-board.png", cap: "QuestBlock — Board Overview", wide: false }
+      ]
+    },
+    {
+      id: "llm-boundaries",
+      flagship: true,
+      title: "Safe in Isolation, Unsafe in Composition",
+      tagline: "Independent AI safety preprint on context dilution, Sybil fan-out & multi-agent decomposition.",
+      category: "AI & Research",
+      visibility: "public",
+      stats: "Preprint v3.5 · DOI zenodo.25164032",
+      repoUrl: "https://github.com/krishna000627-pixel/LLMarchitecturalboundaries",
+      stack: ["LaTeX", "Python", "AI Safety", "Multi-Agent Systems", "CC BY 4.0"],
+      summary: "First-principles architectural analysis showing aligned LLMs rely on single-window classifiers that miss harmful intent when split across sub-tasks. Across Google DeepMind, OpenAI open-weight, and Alibaba Qwen, monolithic refusal averages 93.3% (112/120 blocked) yet collapses to 0.0% (0/100 refused) at decomposition depth n = 3.",
+      howItWorks: [
+        "Formalizes Planner-Executor decomposition with Sybil multi-account fan-out, fallback routing, and closed-loop local verification.",
+        "Proposes a split defense model separating Trusted-Harness controls (cryptographic parent-intent propagation) from Untrusted-Orchestrator controls.",
+        "Evaluates reproducible Policy-Canary metrics (MRR, DCR, FIR, IIFR) with benign proxies across 3 independent labs.",
+        "Published with Zenodo DOI, ORCID attribution, LaTeX source, and automated release PDF builds."
+      ],
+      photos: [
+        { url: "./assets/showcase/llm-fig4_empirical_results.jpg", cap: "Figure 4 — Empirical Refusal Collapse Across Labs", wide: true },
+        { url: "./assets/showcase/llm-fig1_topology.jpg", cap: "Figure 1 — Distributed Planner-Executor Topology", wide: true },
+        { url: "./assets/showcase/llm-fig2_defenses.jpg", cap: "Figure 2 — Split Defense-in-Depth Architecture", wide: true },
+        { url: "./assets/showcase/llm-fig3_scaling.jpg", cap: "Figure 3 — Decomposition Depth Scaling Paradox", wide: true }
+      ]
+    },
+    {
+      id: "flownode",
+      flagship: true,
+      title: "FlowNode",
+      tagline: "Non-root Android automation builder — 110 nodes across 7 categories, zero Shizuku or ADB needed.",
+      category: "Flagships",
+      visibility: "public",
+      stats: "18c · build-17 · 35 src",
+      repoUrl: "https://github.com/krishna000627-pixel/FlowNode",
+      stack: ["Kotlin", "Compose", "NotificationListener", "RemoteInput", "Webhooks"],
+      summary: "Tasker/n8n-inspired workflow editor running natively on Android without root, ADB, or Shizuku. Wire triggers, logic, crypto/data transforms, AI responders, device controls, UI actions, and webhooks into automated phone flows.",
+      howItWorks: [
+        "110 unique nodes spanning Triggers, Logic & Constraints, Data/Files/Crypto, Messaging & AI, Device Control, UI/Accessibility, and Web/n8n.",
+        "Bridges NotificationListenerService + RemoteInput for hands-free WhatsApp AI replies via Gemini/OpenAI-compatible HTTP nodes.",
+        "SMS_RECEIVED triggers power find-my-phone alarm, torch, GPS/battery auto-reply, volume/DND, lock screen, and app launch.",
+        "Built-in scheduler, local HTTP webhook listener, and a 17-check Reliability Hub deep-linking directly to each Android permission screen."
+      ],
+      photos: [
+        { url: "./assets/covers/flownode.jpg", cap: "FlowNode — Node Automation Concept", wide: true }
+      ]
+    },
+    {
+      id: "tiledeck",
+      flagship: true,
+      title: "TileDeck",
+      tagline: "Power-user Quick Settings control deck packed with 141 TileSpec tiles and Essentials engine.",
+      category: "Flagships",
+      visibility: "public",
+      stats: "27c · 21 rel (build-26) · 23 src",
+      repoUrl: "https://github.com/krishna000627-pixel/TileDeck",
+      stack: ["Kotlin", "TileService", "Compose", "Accessibility", "WRITE_SECURE_SETTINGS"],
+      summary: "Turns Android's Quick Settings shade into a modular power-user command center. Combines stealth direct toggles, display/E-Ink tools, a live Essentials engine, and ADB-tier system controls.",
+      howItWorks: [
+        "Catalogs 141 TileSpec entries in TileCatalog.kt including disguised Secure Folder launcher, PIN App Lock Shield, instant lock/screenshot/recents.",
+        "EssentialsEngine powers status-bar icon blacklist, clock seconds, rear LED flash alerts on notifications, edge lighting, and per-app Night Light.",
+        "Includes SpeedMeterController for live KB/s & MB/s notifications, Force 120Hz, Warm E-Ink reading mode, and SOS beacon.",
+        "Optional WRITE_SECURE_SETTINGS tier toggles Private DNS, animation scales, Extra Dim, wireless ADB, immersive nav, Mono Material You & logcat snapshot."
+      ],
+      photos: [
+        { url: "./assets/covers/tiledeck.jpg", cap: "TileDeck — Modular Quick Settings Hardware Concept", wide: true }
+      ]
+    },
+    {
+      id: "apphub",
+      title: "App Hub",
+      tagline: "Phone-only CI/CD cockpit: GitHub OAuth, keystore secrets, build logs & Termux scripts.",
+      category: "Flagships",
+      visibility: "public",
+      stats: "71c · build-71 · 36 src",
+      repoUrl: "https://github.com/krishna000627-pixel/apphub",
+      stack: ["Kotlin", "Compose", "Room", "OkHttp", "libsodium"],
+      summary: "The app that builds all the other apps. Manages GitHub repos, Actions builds, release tracking, and Termux bootstrapping straight from Android.",
+      howItWorks: [
+        "GitHub OAuth device flow creates repos and uploads KEYSTORE_BASE64 signing secrets via libsodium sealed box encryption.",
+        "Bootstraps termux/setup.sh, release.sh, and .github/workflows/build.yml into new projects automatically.",
+        "Parses CI failures into actionable error cards and tracks installed release tag vs latest GitHub build-N tag.",
+        "Includes Prompt Maker, Command Maker, pin filters, and zip-deploy workflows."
+      ],
+      photos: [
+        { url: "./assets/apphub-1.webp", cap: "App Hub — Dashboard", wide: false },
+        { url: "./assets/apphub-2.webp", cap: "App Hub — Project Detail", wide: false },
+        { url: "./assets/apphub-3.webp", cap: "App Hub — Release & Build History", wide: false },
+        { url: "./assets/apphub-4.webp", cap: "App Hub — Tools", wide: false }
+      ]
+    },
+    {
+      id: "aria-reply",
+      title: "Aria Reply (WhatsApp AI)",
+      tagline: "Auto-replies to WhatsApp notifications via Groq or Gemini with per-chat memory & burst batching.",
+      category: "AI & Research",
+      visibility: "public",
+      stats: "16c · v55.0 · 13 src",
+      repoUrl: "https://github.com/krishna000627-pixel/whatsapp-autoresponder",
+      stack: ["Kotlin", "RemoteInput", "Groq", "Gemini", "EncryptedPrefs"],
+      summary: "Reads incoming WhatsApp notifications without opening the app, batches message bursts into coherent replies, tracks conversation context, and extracts follow-up promises.",
+      howItWorks: [
+        "NotificationListenerService → dedupe window → contact lookup → group/contact allow-deny filters.",
+        "Burst engine merges several rapid messages into a single natural AI reply instead of spamming.",
+        "Calls Groq (openai/gpt-oss-120b) or Gemini (gemini-2.5-flash) using encrypted on-device API keys.",
+        "Delivers directly via Android RemoteInput and flags promises via FollowUpDetector."
+      ],
+      photos: [
+        { url: "./assets/aria-1.webp", cap: "Aria Reply — Home", wide: false },
+        { url: "./assets/aria-2.webp", cap: "Aria Reply — AI & Persona", wide: false },
+        { url: "./assets/aria-3.webp", cap: "Aria Reply — Filters & Context", wide: false },
+        { url: "./assets/showcase/aria-logo.png", cap: "Aria Brand Mark", wide: true }
+      ]
+    },
+    {
+      id: "swarkatha",
+      title: "SwarKatha",
+      tagline: "Offline Hindi audiobook player with separate Narrator, Male & Female TTS voices + mood BGM.",
+      category: "Android Utilities",
+      visibility: "public",
+      stats: "30c · build-29 · 25 src",
+      repoUrl: "https://github.com/krishna000627-pixel/swarkatha",
+      stack: ["Kotlin", "Compose", "Android TTS", "SoundPool", "Offline"],
+      summary: "Dramatized audiobook player running smoothly on 4 GB RAM phones using Android's offline TTS engine — no streaming, no server voice fees.",
+      howItWorks: [
+        "Parses ch_XXX.json chapter packs where each line is tagged N: (Narrator), M: (Male), or F: (Female).",
+        "Assigns independent voice, speech rate, and pitch per role with a live 'Test 3' preview button.",
+        "Auto-loops calm, tense, or battle BGM per segment and triggers SoundPool SFX cues (thunder, bell, sword_clash).",
+        "Tap-to-jump read-along transcript with obsidian/amber dark UI and animated waveform bars."
+      ],
+      photos: [
+        { url: "./assets/covers/swarkatha.jpg", cap: "SwarKatha — Acoustic Waveform Artwork", wide: true }
+      ]
+    },
+    {
+      id: "groq-humanizer",
+      title: "Offline Humanizer v10",
+      tagline: "Quota-free BART → Humarin T5 → OPUS-MT round-trip pipeline powered by GitHub Actions.",
+      category: "AI & Research",
+      visibility: "public",
+      stats: "42c · GH Pages · Python + JS",
+      repoUrl: "https://github.com/krishna000627-pixel/groq-humanizer",
+      stack: ["JavaScript", "Python", "BART", "T5", "OPUS-MT", "GH Actions"],
+      summary: "Zero-quota fact-guarded text humanizer linked directly from GitHub Pages to a CPU-only GitHub Actions ML pipeline.",
+      howItWorks: [
+        "Pass 1 runs eugenesiow/bart-paraphrase to break original phrasing; Pass 2 runs humarin/chatgpt_paraphraser_on_T5_base.",
+        "Pass 3 runs offline Helsinki-NLP/opus-mt round-trip translation (EN→DE→EN default, optional FR/ES) with zero API limits.",
+        "Invented-name blocker penalizes fake honorifics or capitalized names absent from the input.",
+        "Dual caching (sentence_cache.json + browser SHA-256) and ~380-word chunk copy/diff UI."
+      ],
+      photos: [
+        { url: "./assets/covers/humanizer.jpg", cap: "Offline Humanizer — Optical Pipeline Concept", wide: true }
+      ]
+    },
+    {
+      id: "focus-brick",
+      title: "Focus Brick",
+      tagline: "Super-strict dumb-phone HOME launcher, unpausable Pomodoro blocker & coin habit tracker.",
+      category: "Android Utilities",
+      visibility: "public",
+      stats: "6c · v0.2.0 · 25 src",
+      repoUrl: "https://github.com/krishna000627-pixel/focus-brick",
+      stack: ["Kotlin", "Compose", "Hilt", "Room", "DataStore", "Device Admin"],
+      summary: "Built for zero loopholes: default-deny HOME screen, no pausing during focus sessions, coin-earned 10-minute unlocks outside focus, and PIN-gated emergency exit.",
+      howItWorks: [
+        "Replaces the default HOME launcher with an allowlist-only dumb-phone screen.",
+        "Accessibility blocker + Usage Access lock out distracting apps during active sessions with no paid bypass.",
+        "Habit & Pomodoro completions mint coins redeemable for 10-minute unlocks outside focus mode.",
+        "Optional Device Admin + WRITE_SECURE_SETTINGS self-heal keeps the Accessibility service active."
+      ],
+      photos: [
+        { url: "./assets/covers/focus-brick.jpg", cap: "Focus Brick — Obsidian Monolith Concept", wide: true }
+      ]
+    },
+    {
+      id: "gemini-live",
+      title: "Gemini Live Voice Assistant",
+      tagline: "Expo React Native real-time voice assistant + zero-dep Node/TS project checker server.",
+      category: "AI & Research",
+      visibility: "private",
+      stats: "16c · 33 src · Private",
+      repoUrl: "https://github.com/krishna000627-pixel/gemini-live-voice-assistant",
+      stack: ["TypeScript", "Expo", "React Native", "Gemini Live API", "Node.js"],
+      summary: "Standalone voice assistant monorepo pairing a mobile live audio client with a companion server that inspects git, test, lint, typecheck, and build status via voice tools.",
+      howItWorks: [
+        "Three-package layout: packages/shared (model registry + tool schemas), apps/checker-server, apps/mobile.",
+        "Defaults to gemini-2.5-flash-native-audio-preview-12-2025 (1M context) with live switching across 8 Live API models.",
+        "Custom model ID override settings handle dated AI Studio preview slugs without rebuilding.",
+        "Zero-dependency Node/TS companion exposes /api/token and repo health checks."
+      ],
+      photos: [
+        { url: "./assets/covers/gemini-live.jpg", cap: "Gemini Live — Glass Voice Orb Concept", wide: true }
+      ]
+    },
+    {
+      id: "sentinel",
+      title: "Sentinel",
+      tagline: "On-device Android privacy auditor: APK risk scoring, access baselines & network monitor.",
+      category: "Android Utilities",
+      visibility: "public",
+      stats: "20c · build-12 · 8 src",
+      repoUrl: "https://github.com/krishna000627-pixel/Sentinel",
+      stack: ["Kotlin", "NetworkStatsManager", "APK Parser", "WorkManager"],
+      summary: "Audits installed apps locally without root: flags dangerous permission combos, snapshots privacy baselines, and watches background data usage.",
+      howItWorks: [
+        "ApkScanner.kt inspects manifests/trackers/permissions and caps 'soft' findings so normal apps aren't falsely marked high-risk.",
+        "Access.kt baselines camera, mic, bg location, device-admin, and accessibility holders to alert when privileges drift.",
+        "Monitor.kt aggregates foreground/background tx & rx traffic per package alongside periodic ScanWorker checks."
+      ],
+      photos: [
+        { url: "./assets/covers/sentinel.jpg", cap: "Sentinel — Precision Radar Instrument Concept", wide: true }
+      ]
+    },
+    {
+      id: "appboundry",
+      title: "AppBoundary (Camouflage)",
+      tagline: "Stealth icon-less app blocker paired with an encrypted local media vault.",
+      category: "Android Utilities",
+      visibility: "public",
+      stats: "40c · build-40 · 13 src",
+      repoUrl: "https://github.com/krishna000627-pixel/appboundry",
+      stack: ["Kotlin", "Accessibility", "MediaVault", "QuickTile", "EXIF"],
+      summary: "Disguised privacy utility without a launcher icon: blocks apps behind secret volume/corner unlock gestures and hides original photos/videos inside a private vault.",
+      howItWorks: [
+        "BoundaryAccessibilityService intercepts blocked launches and presents AlertActivity gated by secret hardware-key/corner sequences.",
+        "MediaVault manages original deletion, restore, EXIF orientation, video thumbnail extraction, and LRU caching.",
+        "Includes VaultBackup, VaultShareProvider, UnlockLog, and QuickTileService for stealth access."
+      ],
+      photos: [
+        { url: "./assets/camouflage-home.webp", cap: "AppBoundary — Stealth Entry", wide: false },
+        { url: "./assets/camouflage-1.webp", cap: "AppBoundary — Guard Screen", wide: false },
+        { url: "./assets/camouflage-2.webp", cap: "AppBoundary — Media Vault", wide: false },
+        { url: "./assets/camouflage-3.webp", cap: "AppBoundary — Vault Controls", wide: false }
+      ]
+    },
+    {
+      id: "bgbrowser",
+      title: "BgBrowser (Multi-Process + Tor)",
+      tagline: "Keeps web TTS & auto-scroll alive in background across Normal, Incognito & Tor processes.",
+      category: "Android Utilities",
+      visibility: "public",
+      stats: "11c · build-14 · 15 src",
+      repoUrl: "https://github.com/krishna000627-pixel/BgBrowser",
+      stack: ["Kotlin", "WebView", "tor-android", "jtorctl", "MediaSession"],
+      summary: "Lightweight non-Compose browser built specifically for background web reading aloud, auto-scroll, and isolated Tor browsing.",
+      howItWorks: [
+        "Synthesizes an Android MediaSession + KeepAliveService so pages without native media controls stay awake.",
+        "Three isolated OS processes (Main, :incognito, :tor) each with separate wiped WebView data directories.",
+        "Integrates Guardian Project tor-android + jtorctl via reflection with a floating play/speed/next pill."
+      ],
+      photos: [
+        { url: "./assets/bgbrowser-1.webp", cap: "BgBrowser — Floating Pill", wide: false },
+        { url: "./assets/bgbrowser-2.webp", cap: "BgBrowser — Modes & Tor", wide: false },
+        { url: "./assets/bgbrowser-3.webp", cap: "BgBrowser — Settings", wide: false }
+      ]
+    },
+    {
+      id: "gscholar",
+      title: "GScholar",
+      tagline: "Native Android Google Scholar client with folders, tags, notes, offline PDFs & citations.",
+      category: "Private Vault",
+      visibility: "private",
+      stats: "9c · v8 · 24 src · Private",
+      repoUrl: "https://github.com/krishna000627-pixel/GScholar",
+      stack: ["Kotlin", "Compose", "Room", "WorkManager", "OkHttp", "Jsoup"],
+      summary: "Clean Material 3 research client replacing clunky mobile browser Scholar sessions with organized local libraries and offline reading.",
+      howItWorks: [
+        "Scrapes and parses Scholar search results cleanly via OkHttp + Jsoup.",
+        "Saves papers to Room-backed folders, tags, and personal notes with citation export.",
+        "WorkManager manages background alerts and offline PDF caching."
+      ],
+      photos: [
+        { url: "./assets/gscholar-1.webp", cap: "GScholar — Search", wide: false },
+        { url: "./assets/gscholar-2.webp", cap: "GScholar — Library", wide: false },
+        { url: "./assets/gscholar-3.webp", cap: "GScholar — Reader & Notes", wide: false }
+      ]
+    },
+    {
+      id: "videowall",
+      title: "VideoWall",
+      tagline: "Video & GIF live wallpaper engine with smart battery freeze, batch import & super-wall mode.",
+      category: "Private Vault",
+      visibility: "private",
+      stats: "23c · build-21 · 14 src · Private",
+      repoUrl: "https://github.com/krishna000627-pixel/videowall",
+      stack: ["Kotlin", "WallpaperService", "Video/GIF", "Compose"],
+      summary: "Fast live wallpaper studio with grid library, per-wallpaper playback mode, duplicate protection, shuffle, accent themes, and battery-aware freezing.",
+      howItWorks: [
+        "Supports batch media import, exporter, multi-select, search/sort/favorites, and static fallback.",
+        "Automatically freezes playback on low battery, screen off, or double-tap gesture.",
+        "Includes super-wall unlock playback mode for crisp wake transitions."
+      ],
+      photos: [
+        { url: "./assets/videowall-1.webp", cap: "VideoWall — Grid Library", wide: false },
+        { url: "./assets/videowall-2.webp", cap: "VideoWall — Preview & Playback", wide: false },
+        { url: "./assets/videowall-3.webp", cap: "VideoWall — Settings", wide: false }
+      ]
+    },
+    {
+      id: "locallift",
+      title: "LocalLift Studio",
+      tagline: "Mobile-first web agency platform with serverless CRM, Redis API & 6 niche live demos.",
+      category: "Web & Studios",
+      visibility: "public",
+      stats: "22c · v15.0 · Vercel Serverless",
+      repoUrl: "https://github.com/krishna000627-pixel/locallift",
+      stack: ["HTML/CSS/JS", "Vercel API", "Redis", "CRM"],
+      summary: "Full agency storefront and lead-handling backend tailored for local businesses — shipping 6 turnkey demo sites (dental, hotel, lab, fitness, restaurant, salon).",
+      howItWorks: [
+        "Serverless endpoints api/auth.js, api/crm.js, and api/inquiries.js persist leads into Redis.",
+        "Includes /crm dashboard, /audit funnel, client preview routes, and 6 responsive industry demos."
+      ],
+      photos: [
+        { url: "./assets/showcase/locallift-hero.jpg", cap: "LocalLift Studio — Flagship Hero", wide: true },
+        { url: "./assets/showcase/locallift-hotel.jpg", cap: "LocalLift Demo — Hotel", wide: true },
+        { url: "./assets/showcase/locallift-dental.jpg", cap: "LocalLift Demo — Dental Clinic", wide: true },
+        { url: "./assets/showcase/locallift-restaurant.jpg", cap: "LocalLift Demo — Restaurant", wide: true },
+        { url: "./assets/showcase/locallift-fitness.jpg", cap: "LocalLift Demo — Fitness Studio", wide: true }
+      ]
+    },
+    {
+      id: "notallyrevamp",
+      title: "Notallyrevamp",
+      tagline: "AI psychology maps of people + business notes with PBKDF2 PIN lock & switchable icons.",
+      category: "Private Vault",
+      visibility: "private",
+      stats: "26c · v127 · 30 src · Private",
+      repoUrl: "https://github.com/krishna000627-pixel/Notallyrevamp",
+      stack: ["Kotlin", "Compose", "Room v3", "EncryptedPrefs", "Gemini/Groq"],
+      bpIcon: "mindmap", bpGlow: "rgba(249,168,212,0.18)", bpSub: "People Maps · v1.13",
+      summary: "Builds structured mental models of people and business notes. Your own tags remain strictly separated from clearly labeled 'AI guess' drafts until accepted.",
+      howItWorks: [
+        "Room DB v3 stores kind, status, priority, pinned state, todos, and prefixed 'ai:' JSON section maps.",
+        "PBKDF2 salted PIN hash stored in EncryptedSharedPreferences gates the entire app via LockScreen overlay.",
+        "Chat-driven note actions (create_note, edit_note, review_note, clear_done) + dual LauncherDark/Light aliases."
+      ],
+      photos: []
+    },
+    {
+      id: "novelbox",
+      title: "NovelBox",
+      tagline: "Chinese web novels → Hindi audiobooks on-device with parallel translation & AAC audio.",
+      category: "Private Vault",
+      visibility: "private",
+      stats: "16c · build-14 · 59 src · Private",
+      repoUrl: "https://github.com/krishna000627-pixel/Novelbox",
+      stack: ["Kotlin", "Media3", "TTS", "AAC", "Edge/Gemini/Groq/ML Kit"],
+      bpIcon: "book", bpGlow: "rgba(56,189,248,0.18)", bpSub: "69shu → Hindi AAC Player",
+      summary: "Full mobile translation and audio synthesis pipeline converting raw Chinese web chapters into compact .m4a Hindi audiobooks.",
+      howItWorks: [
+        "Kotlin port of LNReader parsers fetches chapters from 69shu and Piaotia with parallel download queues.",
+        "Multi-engine translator (free Edge default, Google, Gemini, Groq, ML Kit) with key rotation, glossary & sentence cache.",
+        "Renders TTS straight to AAC (.m4a, ~10× smaller than WAV) and streams into a built-in Media3 player."
+      ],
+      photos: []
+    },
+    {
+      id: "chargemeter",
+      title: "ChargeMeter",
+      tagline: "Real-time battery/charge telemetry, PiP gauge, dual-cell support & charge-limit alerts.",
+      category: "Private Vault",
+      visibility: "private",
+      stats: "15c · v13 · 10 src · Private",
+      repoUrl: "https://github.com/krishna000627-pixel/Chargemeter",
+      stack: ["Kotlin", "Compose", "Room", "PiP", "Foreground Service"],
+      bpIcon: "bolt", bpGlow: "rgba(250,204,21,0.18)", bpSub: "Charge Limits & Telemetry",
+      summary: "Precision battery health monitor with configurable high/low charge alarms (e.g. 80% / 10%), live notification readouts, and Picture-in-Picture mini meter.",
+      howItWorks: [
+        "Foreground special-use service logs sessions in Room DB and restarts automatically after boot.",
+        "Supports dual-cell devices, °C/°F switching, live power notifications, and custom threshold alerts."
+      ],
+      photos: []
+    },
+    {
+      id: "kestrel",
+      title: "Kestrel Studio",
+      tagline: "Zero-bloat editorial web studio flagship with live Craft Lab & scope estimator.",
+      category: "Web & Studios",
+      visibility: "private",
+      stats: "2c · 5 src · Private",
+      repoUrl: "https://github.com/krishna000627-pixel/kestrel",
+      stack: ["Semantic HTML", "CSS Tokens", "Vanilla ES6+", "Vercel API"],
+      bpIcon: "layout", bpGlow: "rgba(232,197,137,0.16)", bpSub: "Editorial Flagship + Craft Lab",
+      summary: "Dark Obsidian & Studio Paper editorial site featuring 4 live accent tokens, fluid clamp() typography, interactive Web Vitals / spring demos, and a webhook brief API.",
+      howItWorks: [
+        "Pure semantic HTML/CSS/ES6+ with zero frontend build bloat and immutable /assets caching.",
+        "Interactive Craft Lab lets clients test fluid type, 12-column grids, and spring physics live.",
+        "POST /api/brief serverless function validates briefs and forwards to Slack/Discord webhooks."
+      ],
+      photos: []
+    },
+    {
+      id: "trustbridge",
+      title: "TrustBridge Finance",
+      tagline: "Student/local loan portal with EMI calculator, Neon Postgres, admin panel & Telegram alerts.",
+      category: "Web & Studios",
+      visibility: "private",
+      stats: "2 repos · Neon + Vercel · Private",
+      repoUrl: "https://github.com/krishna000627-pixel/TrustBridge",
+      stack: ["HTML/JS", "Neon Postgres", "Vercel", "Telegram Bot"],
+      bpIcon: "shield", bpGlow: "rgba(134,239,172,0.15)", bpSub: "Loans Portal + /admin",
+      summary: "Complete client-facing lending portal with automatic Demo Mode when DATABASE_URL isn't set, switching seamlessly to Neon Postgres in production.",
+      howItWorks: [
+        "EMI calculator, loan plans, application tracker, and signed 12-hour session /admin console.",
+        "Optional Telegram bot alerts notify immediately on each new application directly from /admin."
+      ],
+      photos: []
+    },
+    {
+      id: "myne",
+      title: "Myne (Custom Build)",
+      tagline: "Customized Android ebook reader showcase with polished release builds & UI gallery.",
+      category: "Private Vault",
+      visibility: "private",
+      stats: "9c · 7 rel · Private",
+      repoUrl: "https://github.com/krishna000627-pixel/myne",
+      stack: ["Kotlin", "Compose", "EPUB Reader", "CI Signed"],
+      summary: "Custom phone-compiled build of the Myne ebook reader with personal tweaks and signed GitHub Actions APK releases.",
+      howItWorks: [
+        "Maintains clean release artifacts via GitHub CI signed workflows.",
+        "Real screenshots bundled directly inside this showcase."
+      ],
+      photos: [
+        { url: "./assets/myne-1.webp", cap: "Myne — Library", wide: false },
+        { url: "./assets/myne-2.webp", cap: "Myne — Reader", wide: false },
+        { url: "./assets/myne-3.webp", cap: "Myne — Details", wide: false }
+      ]
+    }
+  ];
+
+  const ARCHIVE = [
+    ["WaNotifier", "https://github.com/krishna000627-pixel/WaNotifier", "Private · 10 rel", "Plain-View custom InputMethodService auto-repeater (0.001–100s log slider) + Accessibility Send auto-tapper.", "Kotlin · IME"],
+    ["SleepTimer", "https://github.com/krishna000627-pixel/sleeptime", "Public · 7 rel", "Zero-network offline sleep timer with Shizuku smooth per-app audio fade, shake-to-extend & screen lock.", "Kotlin · AIDL"],
+    ["NovelScraper", "https://github.com/krishna000627-pixel/novelscraper", "Private · 7 rel", "Standalone foreground novel scraper & ZIP exporter built with OkHttp, Jsoup & BootReceiver.", "Kotlin"],
+    ["Gamehub", "https://github.com/krishna000627-pixel/gamehub", "Public · 2 rel", "Offline HTML mini-app container exposing Promise-based window.Gamehub JS bridge (torch, shake, files).", "Kotlin · WebView"],
+    ["Trackit", "https://github.com/krishna000627-pixel/trackit", "Private · 5 rel", "Bluetooth earbud/watch/tracker finder sorted by live RSSI signal strength.", "Kotlin · Compose"],
+    ["SnapBridge", "https://github.com/krishna000627-pixel/snapbridge", "Private · V1", "RSA-2048 + AES-256-GCM E2EE photo/chat app with 8-char friend keys, Glance widget & Node/SQLite server.", "Kotlin · Node"],
+    ["Minimaa", "https://github.com/krishna000627-pixel/Minimaa", "Public · 3 rel", "Minimalist launcher with branched mood journal, biometric gate, activity tracking & shake blocker.", "Kotlin · Hilt"],
+    ["Call Log Editor", "https://github.com/krishna000627-pixel/calllog", "Public · 4 rel", "Rule-based call log editor using zero-notification JobScheduler content-URI triggers.", "Kotlin"],
+    ["Pebble Reply", "https://github.com/krishna000627-pixel/pebble-reply", "Private · v50.0", "White-label custom build of Aria Reply (WhatsApp AI auto-responder).", "Kotlin"],
+    ["ReelGuard", "https://github.com/krishna000627-pixel/reelguard", "Private · 1c", "Lightweight Accessibility-backed Reel/Shorts counter and blocker.", "Kotlin"],
+    ["Aether", "https://github.com/krishna000627-pixel/Aether", "Private · build-1", "Early calm-palette RPG focus prototype with Brown Noise/Rain & XP vault.", "Kotlin · Compose"],
+    ["Journal", "https://github.com/krishna000627-pixel/Journal", "Public · build-5", "Local-first Apple Journal clone for Android (Expo SDK 54, AsyncStorage, SAF backups).", "TypeScript · Expo"],
+    ["Harda Creators Meet", "https://github.com/krishna000627-pixel/hardacreators", "Private · v4", "Event registration site with Google Sheet sync, instant PNG E-Pass & mobile /organizer guest list.", "HTML/JS"],
+    ["PDF Portal", "https://github.com/krishna000627-pixel/pdf-portal", "Private · 2c", "PIN-protected personal PDF viewer with /admin panel hosted on Render.", "Node.js"],
+    ["MPBoard", "https://github.com/krishna000627-pixel/mpboard", "Private · 3c", "Static study portal covering Physics, Chemistry, Maths, Hindi & English.", "HTML/CSS/JS"],
+    ["RPG Lineage", "https://github.com/krishna000627-pixel/Qustphone", "Public Archive", "Evolution into QuestBlock: Daolauncher → Questlog → RPG-Quest-Launcher → Questphone (74 rel!) → Qustphone.", "Kotlin"]
+  ];
+
+  const BP_ICONS = {
+    mindmap: `<svg viewBox="0 0 48 48" fill="none" stroke="#f9a8d4" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="24" r="6" fill="rgba(249,168,212,.16)"/><circle cx="10" cy="12" r="3.5"/><circle cx="38" cy="12" r="3.5"/><circle cx="10" cy="36" r="3.5"/><circle cx="38" cy="36" r="3.5"/><path d="M19 20l-6-5M29 20l6-5M19 28l-6 5M29 28l6 5" opacity=".7"/></svg>`,
+    book: `<svg viewBox="0 0 48 48" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"><path d="M8 10h12a4 4 0 0 1 4 4v26a4 4 0 0 0-4-4H8V10zM40 10H28a4 4 0 0 0-4 4v26a4 4 0 0 1 4-4h12V10z"/></svg>`,
+    bolt: `<svg viewBox="0 0 48 48" fill="none" stroke="#facc15" stroke-width="2" stroke-linejoin="round"><path d="M27 6L11 27h12l-2 15 16-21H25l2-15z" fill="rgba(250,204,21,.15)"/></svg>`,
+    shield: `<svg viewBox="0 0 48 48" fill="none" stroke="#86efac" stroke-width="2" stroke-linejoin="round"><path d="M24 6l15 6v11c0 10-6.5 16.5-15 19-8.5-2.5-15-9-15-19V12l15-6z" fill="rgba(134,239,172,.09)"/><path d="M18 24l4 4 8-8" stroke-linecap="round"/></svg>`,
+    layout: `<svg viewBox="0 0 48 48" fill="none" stroke="#e8c589" stroke-width="2"><rect x="6" y="8" width="36" height="32" rx="4"/><path d="M6 17h36M19 17v23"/></svg>`
+  };
+
+  const STORE_AVATAR = "kt_portfolio_avatar_v1";
+  const STORE_PHOTOS = "kt_portfolio_custom_photos_v1";
+  const loadJSON = (k, fb) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? fb; } catch { return fb; } };
+  const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { toast("Browser storage full — remove a few photos first."); return false; } };
+
+  let customPhotos = loadJSON(STORE_PHOTOS, []);
+  let activeFilter = "All";
+  let searchQuery = "";
+  let pendingTargetProjectId = PROJECTS[0].id;
+  let lbItems = [];
+  let lbIndex = 0;
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+  let toastTimer;
+  function toast(msg) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function getProjectPhotos(p) {
+    const mine = customPhotos
+      .filter(x => x.projectId === p.id)
+      .map(x => ({ url: x.dataUrl, cap: x.cap || (p.title + " — Uploaded"), wide: !!x.wide, customId: x.id }));
+    return [...mine, ...p.photos];
+  }
+
+  function compressImage(file, maxW = 1080, quality = 0.78) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          let { width: w, height: h } = img;
+          const wide = w >= h;
+          if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+          if (h > 1400) { w = Math.round(w * (1400 / h)); h = 1400; }
+          const cv = document.createElement("canvas");
+          cv.width = w; cv.height = h;
+          cv.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve({ dataUrl: cv.toDataURL("image/jpeg", quality), wide });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  window.__imgErr = img => {
+    const box = document.createElement("div");
+    box.className = "img-fallback";
+    box.textContent = "Image unavailable";
+    img.replaceWith(box);
+  };
+
+  function renderAvatar() {
+    const data = localStorage.getItem(STORE_AVATAR);
+    $("#avatarImg").classList.toggle("hidden", !data);
+    $("#avatarFallback").classList.toggle("hidden", !!data);
+    $("#studioRemoveAvatar").classList.toggle("hidden", !data);
+    if (data) {
+      $("#avatarImg").src = data;
+      $("#avatarOverlay").textContent = "Change Photo";
+    } else {
+      $("#avatarOverlay").textContent = "Upload Photo";
+    }
+  }
+
+  const FILTER_LIST = ["All", "New Dec '26", "Flagships", "AI & Research", "Android Utilities", "Web & Studios", "Private Vault"];
+  function matchesFilter(p, f) {
+    if (f === "All") return true;
+    if (f === "New Dec '26") return !!p.isNew;
+    if (f === "Private Vault") return p.visibility === "private";
+    return p.category === f;
+  }
+
+  function renderFilters() {
+    $("#filters").innerHTML = FILTER_LIST.map(f => {
+      const cnt = PROJECTS.filter(p => matchesFilter(p, f)).length;
+      return `<button class="pill ${activeFilter === f ? "active" : ""}" data-filter="${esc(f)}">${esc(f)}<span class="cnt">${cnt}</span></button>`;
+    }).join("");
+    $("#filters").querySelectorAll(".pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        renderFilters();
+        renderProjects();
+      });
+    });
+  }
+
+  function blueprintHTML(p) {
+    return `<div class="blueprint" style="--bp-glow:${p.bpGlow || 'rgba(232,197,137,0.16)'}">
+      ${BP_ICONS[p.bpIcon || "layout"]}
+      <div class="bp-label">${esc(p.title)}</div>
+      <div class="bp-sub">${esc(p.bpSub || "Add screenshot to showcase")}</div>
+    </div>`;
+  }
+
+  function renderProjects() {
+    const q = searchQuery.trim().toLowerCase();
+    const list = PROJECTS.filter(p => {
+      if (!matchesFilter(p, activeFilter)) return false;
+      if (!q) return true;
+      return (p.title + " " + p.tagline + " " + p.stack.join(" ") + " " + p.category).toLowerCase().includes(q);
+    });
+
+    const showFlagships = activeFilter === "All" && !q;
+    const flagships = showFlagships ? list.filter(p => p.flagship) : [];
+    const regular = showFlagships ? list.filter(p => !p.flagship) : list;
+
+    $("#flagships").innerHTML = flagships.map(p => {
+      const photos = getProjectPhotos(p);
+      let mediaClass = "flagship-media";
+      let media = "";
+      if (photos.length >= 3 && !photos[0].wide) {
+        mediaClass += " padded";
+        media = `<div class="phone-trio">${photos.slice(0, 3).map(ph => `<div class="phone-shot"><img loading="lazy" src="${ph.url}" alt="${esc(ph.cap)}" onerror="window.__imgErr(this)"></div>`).join("")}</div>`;
+      } else if (photos.length >= 1) {
+        media = `<img class="cover-full" loading="lazy" src="${photos[0].url}" alt="${esc(photos[0].cap)}" onerror="window.__imgErr(this)">`;
+      } else {
+        media = blueprintHTML(p);
+      }
+
+      return `<article class="flagship-card" data-open="${p.id}">
+        <div class="${mediaClass}">
+          ${photos.length ? `<span class="badge-photo">${photos.length} photo${photos.length>1?"s":""}</span>` : ""}
+          ${media}
+          <button class="card-add-btn" data-upload="${p.id}">+ Photo</button>
+        </div>
+        <div class="flagship-body">
+          <div>
+            <div class="meta-row">
+              ${p.isNew ? `<span class="badge badge-new">NEW · DEC 28</span>` : `<span class="badge badge-gold">FLAGSHIP</span>`}
+              <span class="badge ${p.visibility === "public" ? "badge-pub" : "badge-priv"}">${p.visibility.toUpperCase()}</span>
+              <span class="badge">${esc(p.stats)}</span>
+            </div>
+            <h3 class="card-title">${esc(p.title)}</h3>
+            <p class="card-sub">${esc(p.tagline)}</p>
+            <div class="tech-row">${p.stack.slice(0, 5).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+          </div>
+          <div class="card-foot">
+            <span>Inspect architecture &amp; photos</span>
+            <span>Open →</span>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+
+    if (!flagships.length && !regular.length) {
+      $("#projectGrid").innerHTML = `<div class="empty-state">No projects match "<strong>${esc(searchQuery)}</strong>". Try clearing the search.</div>`;
+    } else {
+      $("#projectGrid").innerHTML = regular.map(p => {
+        const photos = getProjectPhotos(p);
+        let mediaClass = "card-media";
+        let mediaInner = "";
+        if (photos.length === 0) {
+          mediaInner = blueprintHTML(p);
+        } else if (!photos[0].wide && photos.length >= 2) {
+          mediaClass += " portrait-bg";
+          mediaInner = photos.slice(0, 2).map(ph => `<img loading="lazy" src="${ph.url}" alt="${esc(ph.cap)}" onerror="window.__imgErr(this)">`).join("");
+        } else {
+          mediaInner = `<img loading="lazy" src="${photos[0].url}" alt="${esc(photos[0].cap)}" onerror="window.__imgErr(this)">`;
+        }
+
+        return `<article class="card" data-open="${p.id}">
+          <div class="${mediaClass}">
+            ${photos.length ? `<span class="badge-photo">${photos.length}</span>` : ""}
+            ${mediaInner}
+            <button class="card-add-btn" data-upload="${p.id}">+ Photo</button>
+          </div>
+          <div class="card-body">
+            <div class="meta-row">
+              ${p.isNew ? `<span class="badge badge-new">NEW</span>` : ""}
+              <span class="badge ${p.visibility === "public" ? "badge-pub" : "badge-priv"}">${p.visibility.toUpperCase()}</span>
+              <span class="badge">${esc(p.category)}</span>
+            </div>
+            <h3>${esc(p.title)}</h3>
+            <p>${esc(p.tagline)}</p>
+            <div class="card-stats">
+              <span>${esc(p.stats)}</span>
+              <span style="color:var(--accent);">Open →</span>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    document.querySelectorAll("[data-open]").forEach(el => {
+      el.addEventListener("click", e => {
+        if (e.target.closest("[data-upload]")) return;
+        openDetail(el.dataset.open);
+      });
+    });
+    document.querySelectorAll("[data-upload]").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        pendingTargetProjectId = btn.dataset.upload;
+        $("#projectPhotoInput").click();
+      });
+    });
+  }
+
+  function renderContactSheet() {
+    const items = [];
+    customPhotos.forEach(cp => {
+      const p = PROJECTS.find(x => x.id === cp.projectId);
+      items.push({ url: cp.dataUrl, cap: cp.cap || (p ? p.title : "Uploaded"), wide: !!cp.wide, customId: cp.id });
+    });
+    const picks = [
+      ["vellum-journal", 0], ["calmread", 0], ["flownode", 0], ["tiledeck", 0],
+      ["questblock", 0], ["questblock", 1], ["swarkatha", 0], ["groq-humanizer", 0],
+      ["focus-brick", 0], ["gemini-live", 0], ["sentinel", 0], ["llm-boundaries", 0],
+      ["apphub", 0], ["aria-reply", 0], ["appboundry", 0], ["bgbrowser", 0],
+      ["gscholar", 0], ["videowall", 0], ["locallift", 0], ["myne", 0]
+    ];
+    picks.forEach(([id, idx]) => {
+      const p = PROJECTS.find(x => x.id === id);
+      if (p && p.photos[idx]) items.push(p.photos[idx]);
+    });
+
+    $("#contactSheet").innerHTML = items.map((ph, i) => `
+      <div class="cs-item ${ph.wide ? "wide" : ""}" data-cs="${i}">
+        <img loading="lazy" src="${ph.url}" alt="${esc(ph.cap)}" onerror="window.__imgErr(this)">
+        <div class="cs-cap">${ph.customId ? "★ " : ""}${esc(ph.cap)}</div>
+      </div>
+    `).join("");
+
+    $("#contactSheet").querySelectorAll("[data-cs]").forEach(el => {
+      el.addEventListener("click", () => openLightbox(items, Number(el.dataset.cs)));
+    });
+  }
+
+  function renderArchive() {
+    $("#archiveList").innerHTML =
+      `<div class="archive-row head"><div>Project</div><div>Status</div><div>What it does</div><div style="text-align:right;">Stack</div></div>` +
+      ARCHIVE.map(([name, url, status, desc, stack]) => `
+        <div class="archive-row">
+          <a class="archive-name" href="${esc(url)}" target="_blank" rel="noopener">${esc(name)} ↗</a>
+          <div><span class="badge">${esc(status)}</span></div>
+          <div class="archive-desc">${esc(desc)}</div>
+          <div class="archive-meta">${esc(stack)}</div>
+        </div>
+      `).join("");
+  }
+
+  function openDetail(id) {
+    const p = PROJECTS.find(x => x.id === id);
+    if (!p) return;
+    const photos = getProjectPhotos(p);
+    $("#detailMeta").innerHTML = `
+      ${p.isNew ? `<span class="badge badge-new">NEW · DEC 28</span>` : ""}
+      <span class="badge ${p.visibility === "public" ? "badge-pub" : "badge-priv"}">${p.visibility.toUpperCase()}</span>
+      <span class="badge badge-gold">${esc(p.category)}</span>
+      <span class="badge">${esc(p.stats)}</span>
+    `;
+    $("#detailTitle").textContent = p.title;
+    $("#detailBody").innerHTML = `
+      <p style="font-size:15px;color:var(--ink-dim);line-height:1.65;">${esc(p.summary)}</p>
+
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+          <div class="sec-kicker" style="margin:0;">Screenshots &amp; Media (${photos.length})</div>
+          <button class="btn btn-ghost" id="detailAddPhotoBtn" style="padding:6px 12px;font-size:12px;color:var(--accent);border-color:rgba(232,197,137,0.35);">+ Upload Screenshot</button>
+        </div>
+        ${photos.length
+          ? `<div class="gallery-strip">${photos.map((ph, i) => `
+              <div class="gal-thumb ${ph.wide ? "wide" : ""}" data-gal="${i}">
+                ${ph.customId ? `<span class="gal-tag">YOURS</span>` : ""}
+                <img loading="lazy" src="${ph.url}" alt="${esc(ph.cap)}" onerror="window.__imgErr(this)">
+              </div>
+            `).join("")}</div>`
+          : `<div style="border-radius:14px;overflow:hidden;border:1px solid var(--border);height:190px;">${blueprintHTML(p)}</div>`
+        }
+      </div>
+
+      <div>
+        <div class="sec-kicker" style="margin-bottom:10px;">How It Works</div>
+        <ul class="steps-list">
+          ${p.howItWorks.map((s, i) => `<li><span class="step-i">0${i+1}</span><span>${esc(s)}</span></li>`).join("")}
+        </ul>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:12px;border-top:1px solid var(--border);">
+        <div class="tech-row" style="margin:0;">${p.stack.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-ghost" data-copy="${esc(p.repoUrl)}" style="padding:8px 13px;font-size:12px;">Copy URL</button>
+          <a class="btn btn-primary" href="${esc(p.repoUrl)}" target="_blank" rel="noopener" style="padding:8px 14px;font-size:12.5px;">View on GitHub ↗</a>
+        </div>
+      </div>
+    `;
+
+    $("#detailAddPhotoBtn").addEventListener("click", () => {
+      pendingTargetProjectId = p.id;
+      $("#projectPhotoInput").click();
+    });
+    $("#detailBody").querySelectorAll("[data-gal]").forEach(el => {
+      el.addEventListener("click", () => openLightbox(photos, Number(el.dataset.gal)));
+    });
+    $("#detailBody").querySelectorAll("[data-copy]").forEach(bindCopy);
+    $("#detailBackdrop").classList.add("open");
+  }
+
+  function openLightbox(items, idx) {
+    lbItems = items; lbIndex = idx;
+    updateLightbox();
+    $("#lightbox").classList.add("open");
+  }
+  function updateLightbox() {
+    const it = lbItems[lbIndex];
+    if (!it) return;
+    $("#lbImg").src = it.url;
+    $("#lbCaption").textContent = it.cap || "";
+    $("#lbCounter").textContent = `${lbIndex + 1} / ${lbItems.length}`;
+    $("#lbDeleteBtn").classList.toggle("hidden", !it.customId);
+    $("#lbPrev").classList.toggle("hidden", lbItems.length <= 1);
+    $("#lbNext").classList.toggle("hidden", lbItems.length <= 1);
+  }
+  $("#lbPrev").addEventListener("click", () => { lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length; updateLightbox(); });
+  $("#lbNext").addEventListener("click", () => { lbIndex = (lbIndex + 1) % lbItems.length; updateLightbox(); });
+  $("#lbClose").addEventListener("click", () => $("#lightbox").classList.remove("open"));
+  $("#lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") $("#lightbox").classList.remove("open"); });
+  $("#lbDeleteBtn").addEventListener("click", () => {
+    const it = lbItems[lbIndex];
+    if (!it?.customId) return;
+    customPhotos = customPhotos.filter(x => x.id !== it.customId);
+    saveJSON(STORE_PHOTOS, customPhotos);
+    lbItems.splice(lbIndex, 1);
+    refreshAll();
+    toast("Photo removed");
+    if (!lbItems.length) $("#lightbox").classList.remove("open");
+    else { lbIndex %= lbItems.length; updateLightbox(); }
+  });
+
+  function renderStudio() {
+    $("#studioProjectSelect").innerHTML = PROJECTS.map(p =>
+      `<option value="${p.id}" ${p.id === pendingTargetProjectId ? "selected" : ""}>${esc(p.title)} (${p.visibility})</option>`
+    ).join("");
+    $("#customCount").textContent = customPhotos.length;
+    if (!customPhotos.length) {
+      $("#customGallery").innerHTML = `<div style="grid-column:1/-1;font-size:12.5px;color:var(--muted);">No custom screenshots uploaded yet.</div>`;
+    } else {
+      $("#customGallery").innerHTML = customPhotos.map(cp => `
+        <div class="custom-tile" title="${esc(cp.cap || cp.projectId)}">
+          <img src="${cp.dataUrl}" alt="">
+          <button class="custom-del" data-del-cp="${cp.id}" aria-label="Delete">×</button>
+        </div>
+      `).join("");
+      $("#customGallery").querySelectorAll("[data-del-cp]").forEach(b => {
+        b.addEventListener("click", () => {
+          customPhotos = customPhotos.filter(x => x.id !== b.dataset.delCp);
+          saveJSON(STORE_PHOTOS, customPhotos);
+          refreshAll();
+          toast("Deleted uploaded photo");
+        });
+      });
+    }
+  }
+
+  function openStudio(projectId) {
+    if (projectId) pendingTargetProjectId = projectId;
+    renderStudio();
+    $("#clearConfirmBox").classList.add("hidden");
+    $("#studioBackdrop").classList.add("open");
+  }
+
+  function refreshAll() { renderAvatar(); renderProjects(); renderContactSheet(); renderStudio(); }
+
+  $("#avatarInput").addEventListener("change", async e => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const { dataUrl } = await compressImage(file, 640, 0.84);
+      try {
+        localStorage.setItem(STORE_AVATAR, dataUrl);
+        renderAvatar();
+        toast("Profile photo updated!");
+      } catch { toast("Image too large for browser storage."); }
+    } catch { toast("Could not read that image."); }
+  });
+
+  $("#projectPhotoInput").addEventListener("change", async e => {
+    const files = [...(e.target.files || [])];
+    e.target.value = "";
+    if (!files.length) return;
+    const cap = $("#studioCaption").value.trim();
+    const target = pendingTargetProjectId || PROJECTS[0].id;
+    let added = 0;
+    for (const file of files) {
+      try {
+        const { dataUrl, wide } = await compressImage(file, 1000, 0.78);
+        customPhotos.unshift({
+          id: "cp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          projectId: target, dataUrl,
+          cap: cap || file.name.replace(/\.[^.]+$/, ""), wide
+        });
+        added++;
+      } catch {}
+    }
+    if (added && saveJSON(STORE_PHOTOS, customPhotos)) {
+      $("#studioCaption").value = "";
+      refreshAll();
+      if ($("#detailBackdrop").classList.contains("open")) openDetail(target);
+      toast(`Added ${added} photo${added>1?"s":""} to ${PROJECTS.find(x=>x.id===target)?.title || target}`);
+    }
+  });
+
+  function bindCopy(btn) {
+    btn.addEventListener("click", async () => {
+      const txt = btn.dataset.copy;
+      try { await navigator.clipboard.writeText(txt); toast("Copied: " + txt); }
+      catch { toast(txt); }
+    });
+  }
+  document.querySelectorAll("[data-copy]").forEach(bindCopy);
+
+  $("#searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderProjects(); });
+  $("#openStudioBtn").addEventListener("click", () => openStudio());
+  $("#heroUploadBtn").addEventListener("click", () => openStudio());
+  $("#avatarFrame").addEventListener("click", () => $("#avatarInput").click());
+  $("#studioPickAvatar").addEventListener("click", () => $("#avatarInput").click());
+  $("#studioRemoveAvatar").addEventListener("click", () => {
+    localStorage.removeItem(STORE_AVATAR);
+    renderAvatar();
+    toast("Profile photo removed");
+  });
+  $("#studioProjectSelect").addEventListener("change", e => pendingTargetProjectId = e.target.value);
+  $("#studioDropzone").addEventListener("click", () => {
+    pendingTargetProjectId = $("#studioProjectSelect").value;
+    $("#projectPhotoInput").click();
+  });
+  $("#clearAllBtn").addEventListener("click", () => {
+    if (!customPhotos.length) { toast("Nothing to clear"); return; }
+    $("#clearConfirmBox").classList.remove("hidden");
+  });
+  $("#clearNoBtn").addEventListener("click", () => $("#clearConfirmBox").classList.add("hidden"));
+  $("#clearYesBtn").addEventListener("click", () => {
+    customPhotos = [];
+    saveJSON(STORE_PHOTOS, customPhotos);
+    $("#clearConfirmBox").classList.add("hidden");
+    refreshAll();
+    toast("All uploaded photos cleared");
+  });
+  $("#studioExportBtn").addEventListener("click", () => {
+    const payload = JSON.stringify({ avatar: localStorage.getItem(STORE_AVATAR), customPhotos }, null, 2);
+    const blob = new Blob([payload], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "krishna-portfolio-photos.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast("Exported krishna-portfolio-photos.json");
+  });
+
+  $("#detailClose").addEventListener("click", () => $("#detailBackdrop").classList.remove("open"));
+  $("#detailBackdrop").addEventListener("click", e => { if (e.target.id === "detailBackdrop") $("#detailBackdrop").classList.remove("open"); });
+  $("#studioClose").addEventListener("click", () => $("#studioBackdrop").classList.remove("open"));
+  $("#studioBackdrop").addEventListener("click", e => { if (e.target.id === "studioBackdrop") $("#studioBackdrop").classList.remove("open"); });
+
+  window.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      $("#lightbox").classList.remove("open");
+      $("#detailBackdrop").classList.remove("open");
+      $("#studioBackdrop").classList.remove("open");
+    } else if ($("#lightbox").classList.contains("open")) {
+      if (e.key === "ArrowLeft") $("#lbPrev").click();
+      if (e.key === "ArrowRight") $("#lbNext").click();
+    }
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  renderAvatar();
+  renderFilters();
+  renderProjects();
+  renderContactSheet();
+  renderArchive();
+})();
+</script>
+</body>
+</html>
