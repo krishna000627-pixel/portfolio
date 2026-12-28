@@ -866,526 +866,12 @@
 
 <script>
 (() => {
-  const PROJECTS = [
-    {
-      id: "vellum-journal",
-      flagship: true,
-      isNew: true,
-      title: "Vellum Journal",
-      tagline: "Tactile, Dribbble-inspired Android journal with 3 themes, 12 procedural Canvas paper textures & fluid Mood Orbs.",
-      category: "Android Utilities",
-      visibility: "private",
-      stats: "v1.2.0 · 3 rel · 34 Kotlin files",
-      repoUrl: "https://github.com/krishna000627-pixel/vellum-journal",
-      stack: ["Kotlin", "Compose", "Room", "Hilt", "DataStore", "Compose Canvas"],
-      summary: "A calm, 100% private local-first journal built in Kotlin + Jetpack Compose with Instrument Serif & Outfit typography. Zero accounts, zero cloud sync, zero analytics.",
-      howItWorks: [
-        "3 switchable themes (Warm Paper, Soft Sanctuary, Midnight Ink) each crafted in Light & Dark modes.",
-        "12 custom paper textures (Ruled, Dot Grid, Graph, Cotton Grain, Dawn Peach, Sage Mist, etc.) rendered live on editor and timeline cards via procedural Compose Canvas.",
-        "Rich block editor with formatting, 4 pastel highlighters, interactive checklists, undo/redo, 56 curated prompts & 8 multi-block templates.",
-        "7 abstract Mood Orbs, 12-week Mood Constellation matrix, Polaroid photo cards, live-waveform voice memos, salted SHA-256 PIN + Biometric lock, Markdown & JSON export."
-      ],
-      photos: [
-        { url: "./assets/covers/vellum-hero.jpg", cap: "Vellum Journal — Editorial Hero Art", wide: true },
-        { url: "./assets/covers/vellum-icon.png", cap: "Vellum Journal — Fountain Nib App Icon", wide: true }
-      ]
-    },
-    {
-      id: "calmread",
-      flagship: true,
-      isNew: true,
-      title: "CalmRead",
-      tagline: "Anti-algorithm Android RSS & bilingual (EN ↔ HI) news reader with Story Timelines, E-Ink mode & EPUB export.",
-      category: "Android Utilities",
-      visibility: "public",
-      stats: "13c · v1.2.4 · 10 rel · 34 Kotlin files",
-      repoUrl: "https://github.com/krishna000627-pixel/calmread",
-      stack: ["Kotlin", "Compose", "Room", "Jsoup", "RSS/Atom", "EPUB"],
-      summary: "Distraction-free news & long-form reader inspired by Hushread (intentionally audio/TTS-free). Groups related coverage into chronological Story Timelines with instant swipe actions and tap-to-translate bilingual paragraphs.",
-      howItWorks: [
-        "Clusters related reports into Story Timeline cards; switch freely between Card, Magazine, and List layouts.",
-        "Swipe Left opens a 3-point Quick Take sheet; Swipe Right saves to your offline Room library.",
-        "Reader offers System, Light, Sepia, Dark, and high-contrast monochrome E-Ink (#FFFFFF / #000000) themes with Serif/Sans/Mono typography.",
-        "Tap any paragraph to reveal inline English ↔ Hindi translation (offline seed + MyMemory cached), plus native .epub export for Kindle/Kobo."
-      ],
-      photos: [
-        { url: "./assets/covers/calmread.jpg", cap: "CalmRead — Editorial Cover Concept", wide: true }
-      ]
-    },
-    {
-      id: "questblock",
-      flagship: true,
-      title: "QuestBlock",
-      tagline: "Screen time you earn — a 49k+ LOC RPG focus & app-blocker ecosystem with SmarterPhone & Walkman.",
-      category: "Flagships",
-      visibility: "public",
-      stats: "300c · build-307 · 178 src",
-      repoUrl: "https://github.com/krishna000627-pixel/questblock",
-      stack: ["Kotlin", "Jetpack Compose", "Hilt", "Room v9", "Accessibility", "R8"],
-      summary: "Built from scratch across 176+ Kotlin files, QuestBlock combines an RPG quest engine, an Accessibility-backed app/website/Shorts/Reels blocker, a smart YouTube study gate, School & JEE tools, 30+ themes with custom FX & Termux terminal mode, encrypted backups, plus SmarterPhone launcher and Walkman player.",
-      howItWorks: [
-        "Six quest types (Daily, Weekly, One-time, Challenge, Routine, Focus) feed XP, streaks, and a coin economy stored in Room DB v9.",
-        "Accessibility service enforces app locks, website blocks, and Shorts/Reels suppression while allowing study-earned YouTube minutes.",
-        "Ships built-in SmarterPhone minimal HOME launcher and Walkman music/audiobook player with zero extra external dependencies.",
-        "Encrypted local backups + 30+ selectable themes including Baroque, Blueprint, AMOLED, and Termux shell mode."
-      ],
-      photos: [
-        { url: "./assets/questblock-1.webp", cap: "QuestBlock — Core Home", wide: false },
-        { url: "./assets/questblock-2.webp", cap: "QuestBlock — Quest Board", wide: false },
-        { url: "./assets/questblock-3.webp", cap: "QuestBlock — Progression & Stats", wide: false },
-        { url: "./assets/showcase/app-core.png", cap: "QuestBlock — App Core Showcase", wide: true },
-        { url: "./assets/showcase/themes-hero.png", cap: "QuestBlock — 30+ Themes Engine", wide: true },
-        { url: "./assets/showcase/smarter-home.png", cap: "SmarterPhone Minimal Launcher", wide: false },
-        { url: "./assets/showcase/walkman-player.png", cap: "Walkman Built-in Audio Player", wide: false },
-        { url: "./assets/showcase/questblock-board.png", cap: "QuestBlock — Board Overview", wide: false }
-      ]
-    },
-    {
-      id: "llm-boundaries",
-      flagship: true,
-      title: "Safe in Isolation, Unsafe in Composition",
-      tagline: "Independent AI safety preprint on context dilution, Sybil fan-out & multi-agent decomposition.",
-      category: "AI & Research",
-      visibility: "public",
-      stats: "Preprint v3.5 · DOI zenodo.25164032",
-      repoUrl: "https://github.com/krishna000627-pixel/LLMarchitecturalboundaries",
-      stack: ["LaTeX", "Python", "AI Safety", "Multi-Agent Systems", "CC BY 4.0"],
-      summary: "First-principles architectural analysis showing aligned LLMs rely on single-window classifiers that miss harmful intent when split across sub-tasks. Across Google DeepMind, OpenAI open-weight, and Alibaba Qwen, monolithic refusal averages 93.3% (112/120 blocked) yet collapses to 0.0% (0/100 refused) at decomposition depth n = 3.",
-      howItWorks: [
-        "Formalizes Planner-Executor decomposition with Sybil multi-account fan-out, fallback routing, and closed-loop local verification.",
-        "Proposes a split defense model separating Trusted-Harness controls (cryptographic parent-intent propagation) from Untrusted-Orchestrator controls.",
-        "Evaluates reproducible Policy-Canary metrics (MRR, DCR, FIR, IIFR) with benign proxies across 3 independent labs.",
-        "Published with Zenodo DOI, ORCID attribution, LaTeX source, and automated release PDF builds."
-      ],
-      photos: [
-        { url: "./assets/showcase/llm-fig4_empirical_results.jpg", cap: "Figure 4 — Empirical Refusal Collapse Across Labs", wide: true },
-        { url: "./assets/showcase/llm-fig1_topology.jpg", cap: "Figure 1 — Distributed Planner-Executor Topology", wide: true },
-        { url: "./assets/showcase/llm-fig2_defenses.jpg", cap: "Figure 2 — Split Defense-in-Depth Architecture", wide: true },
-        { url: "./assets/showcase/llm-fig3_scaling.jpg", cap: "Figure 3 — Decomposition Depth Scaling Paradox", wide: true }
-      ]
-    },
-    {
-      id: "flownode",
-      flagship: true,
-      title: "FlowNode",
-      tagline: "Non-root Android automation builder — 110 nodes across 7 categories, zero Shizuku or ADB needed.",
-      category: "Flagships",
-      visibility: "public",
-      stats: "18c · build-17 · 35 src",
-      repoUrl: "https://github.com/krishna000627-pixel/FlowNode",
-      stack: ["Kotlin", "Compose", "NotificationListener", "RemoteInput", "Webhooks"],
-      summary: "Tasker/n8n-inspired workflow editor running natively on Android without root, ADB, or Shizuku. Wire triggers, logic, crypto/data transforms, AI responders, device controls, UI actions, and webhooks into automated phone flows.",
-      howItWorks: [
-        "110 unique nodes spanning Triggers, Logic & Constraints, Data/Files/Crypto, Messaging & AI, Device Control, UI/Accessibility, and Web/n8n.",
-        "Bridges NotificationListenerService + RemoteInput for hands-free WhatsApp AI replies via Gemini/OpenAI-compatible HTTP nodes.",
-        "SMS_RECEIVED triggers power find-my-phone alarm, torch, GPS/battery auto-reply, volume/DND, lock screen, and app launch.",
-        "Built-in scheduler, local HTTP webhook listener, and a 17-check Reliability Hub deep-linking directly to each Android permission screen."
-      ],
-      photos: [
-        { url: "./assets/covers/flownode.jpg", cap: "FlowNode — Node Automation Concept", wide: true }
-      ]
-    },
-    {
-      id: "tiledeck",
-      flagship: true,
-      title: "TileDeck",
-      tagline: "Power-user Quick Settings control deck packed with 141 TileSpec tiles and Essentials engine.",
-      category: "Flagships",
-      visibility: "public",
-      stats: "27c · 21 rel (build-26) · 23 src",
-      repoUrl: "https://github.com/krishna000627-pixel/TileDeck",
-      stack: ["Kotlin", "TileService", "Compose", "Accessibility", "WRITE_SECURE_SETTINGS"],
-      summary: "Turns Android's Quick Settings shade into a modular power-user command center. Combines stealth direct toggles, display/E-Ink tools, a live Essentials engine, and ADB-tier system controls.",
-      howItWorks: [
-        "Catalogs 141 TileSpec entries in TileCatalog.kt including disguised Secure Folder launcher, PIN App Lock Shield, instant lock/screenshot/recents.",
-        "EssentialsEngine powers status-bar icon blacklist, clock seconds, rear LED flash alerts on notifications, edge lighting, and per-app Night Light.",
-        "Includes SpeedMeterController for live KB/s & MB/s notifications, Force 120Hz, Warm E-Ink reading mode, and SOS beacon.",
-        "Optional WRITE_SECURE_SETTINGS tier toggles Private DNS, animation scales, Extra Dim, wireless ADB, immersive nav, Mono Material You & logcat snapshot."
-      ],
-      photos: [
-        { url: "./assets/covers/tiledeck.jpg", cap: "TileDeck — Modular Quick Settings Hardware Concept", wide: true }
-      ]
-    },
-    {
-      id: "apphub",
-      title: "App Hub",
-      tagline: "Phone-only CI/CD cockpit: GitHub OAuth, keystore secrets, build logs & Termux scripts.",
-      category: "Flagships",
-      visibility: "public",
-      stats: "71c · build-71 · 36 src",
-      repoUrl: "https://github.com/krishna000627-pixel/apphub",
-      stack: ["Kotlin", "Compose", "Room", "OkHttp", "libsodium"],
-      summary: "The app that builds all the other apps. Manages GitHub repos, Actions builds, release tracking, and Termux bootstrapping straight from Android.",
-      howItWorks: [
-        "GitHub OAuth device flow creates repos and uploads KEYSTORE_BASE64 signing secrets via libsodium sealed box encryption.",
-        "Bootstraps termux/setup.sh, release.sh, and .github/workflows/build.yml into new projects automatically.",
-        "Parses CI failures into actionable error cards and tracks installed release tag vs latest GitHub build-N tag.",
-        "Includes Prompt Maker, Command Maker, pin filters, and zip-deploy workflows."
-      ],
-      photos: [
-        { url: "./assets/apphub-1.webp", cap: "App Hub — Dashboard", wide: false },
-        { url: "./assets/apphub-2.webp", cap: "App Hub — Project Detail", wide: false },
-        { url: "./assets/apphub-3.webp", cap: "App Hub — Release & Build History", wide: false },
-        { url: "./assets/apphub-4.webp", cap: "App Hub — Tools", wide: false }
-      ]
-    },
-    {
-      id: "aria-reply",
-      title: "Aria Reply (WhatsApp AI)",
-      tagline: "Auto-replies to WhatsApp notifications via Groq or Gemini with per-chat memory & burst batching.",
-      category: "AI & Research",
-      visibility: "public",
-      stats: "16c · v55.0 · 13 src",
-      repoUrl: "https://github.com/krishna000627-pixel/whatsapp-autoresponder",
-      stack: ["Kotlin", "RemoteInput", "Groq", "Gemini", "EncryptedPrefs"],
-      summary: "Reads incoming WhatsApp notifications without opening the app, batches message bursts into coherent replies, tracks conversation context, and extracts follow-up promises.",
-      howItWorks: [
-        "NotificationListenerService → dedupe window → contact lookup → group/contact allow-deny filters.",
-        "Burst engine merges several rapid messages into a single natural AI reply instead of spamming.",
-        "Calls Groq (openai/gpt-oss-120b) or Gemini (gemini-2.5-flash) using encrypted on-device API keys.",
-        "Delivers directly via Android RemoteInput and flags promises via FollowUpDetector."
-      ],
-      photos: [
-        { url: "./assets/aria-1.webp", cap: "Aria Reply — Home", wide: false },
-        { url: "./assets/aria-2.webp", cap: "Aria Reply — AI & Persona", wide: false },
-        { url: "./assets/aria-3.webp", cap: "Aria Reply — Filters & Context", wide: false },
-        { url: "./assets/showcase/aria-logo.png", cap: "Aria Brand Mark", wide: true }
-      ]
-    },
-    {
-      id: "swarkatha",
-      title: "SwarKatha",
-      tagline: "Offline Hindi audiobook player with separate Narrator, Male & Female TTS voices + mood BGM.",
-      category: "Android Utilities",
-      visibility: "public",
-      stats: "30c · build-29 · 25 src",
-      repoUrl: "https://github.com/krishna000627-pixel/swarkatha",
-      stack: ["Kotlin", "Compose", "Android TTS", "SoundPool", "Offline"],
-      summary: "Dramatized audiobook player running smoothly on 4 GB RAM phones using Android's offline TTS engine — no streaming, no server voice fees.",
-      howItWorks: [
-        "Parses ch_XXX.json chapter packs where each line is tagged N: (Narrator), M: (Male), or F: (Female).",
-        "Assigns independent voice, speech rate, and pitch per role with a live 'Test 3' preview button.",
-        "Auto-loops calm, tense, or battle BGM per segment and triggers SoundPool SFX cues (thunder, bell, sword_clash).",
-        "Tap-to-jump read-along transcript with obsidian/amber dark UI and animated waveform bars."
-      ],
-      photos: [
-        { url: "./assets/covers/swarkatha.jpg", cap: "SwarKatha — Acoustic Waveform Artwork", wide: true }
-      ]
-    },
-    {
-      id: "groq-humanizer",
-      title: "Offline Humanizer v10",
-      tagline: "Quota-free BART → Humarin T5 → OPUS-MT round-trip pipeline powered by GitHub Actions.",
-      category: "AI & Research",
-      visibility: "public",
-      stats: "42c · GH Pages · Python + JS",
-      repoUrl: "https://github.com/krishna000627-pixel/groq-humanizer",
-      stack: ["JavaScript", "Python", "BART", "T5", "OPUS-MT", "GH Actions"],
-      summary: "Zero-quota fact-guarded text humanizer linked directly from GitHub Pages to a CPU-only GitHub Actions ML pipeline.",
-      howItWorks: [
-        "Pass 1 runs eugenesiow/bart-paraphrase to break original phrasing; Pass 2 runs humarin/chatgpt_paraphraser_on_T5_base.",
-        "Pass 3 runs offline Helsinki-NLP/opus-mt round-trip translation (EN→DE→EN default, optional FR/ES) with zero API limits.",
-        "Invented-name blocker penalizes fake honorifics or capitalized names absent from the input.",
-        "Dual caching (sentence_cache.json + browser SHA-256) and ~380-word chunk copy/diff UI."
-      ],
-      photos: [
-        { url: "./assets/covers/humanizer.jpg", cap: "Offline Humanizer — Optical Pipeline Concept", wide: true }
-      ]
-    },
-    {
-      id: "focus-brick",
-      title: "Focus Brick",
-      tagline: "Super-strict dumb-phone HOME launcher, unpausable Pomodoro blocker & coin habit tracker.",
-      category: "Android Utilities",
-      visibility: "public",
-      stats: "6c · v0.2.0 · 25 src",
-      repoUrl: "https://github.com/krishna000627-pixel/focus-brick",
-      stack: ["Kotlin", "Compose", "Hilt", "Room", "DataStore", "Device Admin"],
-      summary: "Built for zero loopholes: default-deny HOME screen, no pausing during focus sessions, coin-earned 10-minute unlocks outside focus, and PIN-gated emergency exit.",
-      howItWorks: [
-        "Replaces the default HOME launcher with an allowlist-only dumb-phone screen.",
-        "Accessibility blocker + Usage Access lock out distracting apps during active sessions with no paid bypass.",
-        "Habit & Pomodoro completions mint coins redeemable for 10-minute unlocks outside focus mode.",
-        "Optional Device Admin + WRITE_SECURE_SETTINGS self-heal keeps the Accessibility service active."
-      ],
-      photos: [
-        { url: "./assets/covers/focus-brick.jpg", cap: "Focus Brick — Obsidian Monolith Concept", wide: true }
-      ]
-    },
-    {
-      id: "gemini-live",
-      title: "Gemini Live Voice Assistant",
-      tagline: "Expo React Native real-time voice assistant + zero-dep Node/TS project checker server.",
-      category: "AI & Research",
-      visibility: "private",
-      stats: "16c · 33 src · Private",
-      repoUrl: "https://github.com/krishna000627-pixel/gemini-live-voice-assistant",
-      stack: ["TypeScript", "Expo", "React Native", "Gemini Live API", "Node.js"],
-      summary: "Standalone voice assistant monorepo pairing a mobile live audio client with a companion server that inspects git, test, lint, typecheck, and build status via voice tools.",
-      howItWorks: [
-        "Three-package layout: packages/shared (model registry + tool schemas), apps/checker-server, apps/mobile.",
-        "Defaults to gemini-2.5-flash-native-audio-preview-12-2025 (1M context) with live switching across 8 Live API models.",
-        "Custom model ID override settings handle dated AI Studio preview slugs without rebuilding.",
-        "Zero-dependency Node/TS companion exposes /api/token and repo health checks."
-      ],
-      photos: [
-        { url: "./assets/covers/gemini-live.jpg", cap: "Gemini Live — Glass Voice Orb Concept", wide: true }
-      ]
-    },
-    {
-      id: "sentinel",
-      title: "Sentinel",
-      tagline: "On-device Android privacy auditor: APK risk scoring, access baselines & network monitor.",
-      category: "Android Utilities",
-      visibility: "public",
-      stats: "20c · build-12 · 8 src",
-      repoUrl: "https://github.com/krishna000627-pixel/Sentinel",
-      stack: ["Kotlin", "NetworkStatsManager", "APK Parser", "WorkManager"],
-      summary: "Audits installed apps locally without root: flags dangerous permission combos, snapshots privacy baselines, and watches background data usage.",
-      howItWorks: [
-        "ApkScanner.kt inspects manifests/trackers/permissions and caps 'soft' findings so normal apps aren't falsely marked high-risk.",
-        "Access.kt baselines camera, mic, bg location, device-admin, and accessibility holders to alert when privileges drift.",
-        "Monitor.kt aggregates foreground/background tx & rx traffic per package alongside periodic ScanWorker checks."
-      ],
-      photos: [
-        { url: "./assets/covers/sentinel.jpg", cap: "Sentinel — Precision Radar Instrument Concept", wide: true }
-      ]
-    },
-    {
-      id: "appboundry",
-      title: "AppBoundary (Camouflage)",
-      tagline: "Stealth icon-less app blocker paired with an encrypted local media vault.",
-      category: "Android Utilities",
-      visibility: "public",
-      stats: "40c · build-40 · 13 src",
-      repoUrl: "https://github.com/krishna000627-pixel/appboundry",
-      stack: ["Kotlin", "Accessibility", "MediaVault", "QuickTile", "EXIF"],
-      summary: "Disguised privacy utility without a launcher icon: blocks apps behind secret volume/corner unlock gestures and hides original photos/videos inside a private vault.",
-      howItWorks: [
-        "BoundaryAccessibilityService intercepts blocked launches and presents AlertActivity gated by secret hardware-key/corner sequences.",
-        "MediaVault manages original deletion, restore, EXIF orientation, video thumbnail extraction, and LRU caching.",
-        "Includes VaultBackup, VaultShareProvider, UnlockLog, and QuickTileService for stealth access."
-      ],
-      photos: [
-        { url: "./assets/camouflage-home.webp", cap: "AppBoundary — Stealth Entry", wide: false },
-        { url: "./assets/camouflage-1.webp", cap: "AppBoundary — Guard Screen", wide: false },
-        { url: "./assets/camouflage-2.webp", cap: "AppBoundary — Media Vault", wide: false },
-        { url: "./assets/camouflage-3.webp", cap: "AppBoundary — Vault Controls", wide: false }
-      ]
-    },
-    {
-      id: "bgbrowser",
-      title: "BgBrowser (Multi-Process + Tor)",
-      tagline: "Keeps web TTS & auto-scroll alive in background across Normal, Incognito & Tor processes.",
-      category: "Android Utilities",
-      visibility: "public",
-      stats: "11c · build-14 · 15 src",
-      repoUrl: "https://github.com/krishna000627-pixel/BgBrowser",
-      stack: ["Kotlin", "WebView", "tor-android", "jtorctl", "MediaSession"],
-      summary: "Lightweight non-Compose browser built specifically for background web reading aloud, auto-scroll, and isolated Tor browsing.",
-      howItWorks: [
-        "Synthesizes an Android MediaSession + KeepAliveService so pages without native media controls stay awake.",
-        "Three isolated OS processes (Main, :incognito, :tor) each with separate wiped WebView data directories.",
-        "Integrates Guardian Project tor-android + jtorctl via reflection with a floating play/speed/next pill."
-      ],
-      photos: [
-        { url: "./assets/bgbrowser-1.webp", cap: "BgBrowser — Floating Pill", wide: false },
-        { url: "./assets/bgbrowser-2.webp", cap: "BgBrowser — Modes & Tor", wide: false },
-        { url: "./assets/bgbrowser-3.webp", cap: "BgBrowser — Settings", wide: false }
-      ]
-    },
-    {
-      id: "gscholar",
-      title: "GScholar",
-      tagline: "Native Android Google Scholar client with folders, tags, notes, offline PDFs & citations.",
-      category: "Private Vault",
-      visibility: "private",
-      stats: "9c · v8 · 24 src · Private",
-      repoUrl: "https://github.com/krishna000627-pixel/GScholar",
-      stack: ["Kotlin", "Compose", "Room", "WorkManager", "OkHttp", "Jsoup"],
-      summary: "Clean Material 3 research client replacing clunky mobile browser Scholar sessions with organized local libraries and offline reading.",
-      howItWorks: [
-        "Scrapes and parses Scholar search results cleanly via OkHttp + Jsoup.",
-        "Saves papers to Room-backed folders, tags, and personal notes with citation export.",
-        "WorkManager manages background alerts and offline PDF caching."
-      ],
-      photos: [
-        { url: "./assets/gscholar-1.webp", cap: "GScholar — Search", wide: false },
-        { url: "./assets/gscholar-2.webp", cap: "GScholar — Library", wide: false },
-        { url: "./assets/gscholar-3.webp", cap: "GScholar — Reader & Notes", wide: false }
-      ]
-    },
-    {
-      id: "videowall",
-      title: "VideoWall",
-      tagline: "Video & GIF live wallpaper engine with smart battery freeze, batch import & super-wall mode.",
-      category: "Private Vault",
-      visibility: "private",
-      stats: "23c · build-21 · 14 src · Private",
-      repoUrl: "https://github.com/krishna000627-pixel/videowall",
-      stack: ["Kotlin", "WallpaperService", "Video/GIF", "Compose"],
-      summary: "Fast live wallpaper studio with grid library, per-wallpaper playback mode, duplicate protection, shuffle, accent themes, and battery-aware freezing.",
-      howItWorks: [
-        "Supports batch media import, exporter, multi-select, search/sort/favorites, and static fallback.",
-        "Automatically freezes playback on low battery, screen off, or double-tap gesture.",
-        "Includes super-wall unlock playback mode for crisp wake transitions."
-      ],
-      photos: [
-        { url: "./assets/videowall-1.webp", cap: "VideoWall — Grid Library", wide: false },
-        { url: "./assets/videowall-2.webp", cap: "VideoWall — Preview & Playback", wide: false },
-        { url: "./assets/videowall-3.webp", cap: "VideoWall — Settings", wide: false }
-      ]
-    },
-    {
-      id: "locallift",
-      title: "LocalLift Studio",
-      tagline: "Mobile-first web agency platform with serverless CRM, Redis API & 6 niche live demos.",
-      category: "Web & Studios",
-      visibility: "public",
-      stats: "22c · v15.0 · Vercel Serverless",
-      repoUrl: "https://github.com/krishna000627-pixel/locallift",
-      stack: ["HTML/CSS/JS", "Vercel API", "Redis", "CRM"],
-      summary: "Full agency storefront and lead-handling backend tailored for local businesses — shipping 6 turnkey demo sites (dental, hotel, lab, fitness, restaurant, salon).",
-      howItWorks: [
-        "Serverless endpoints api/auth.js, api/crm.js, and api/inquiries.js persist leads into Redis.",
-        "Includes /crm dashboard, /audit funnel, client preview routes, and 6 responsive industry demos."
-      ],
-      photos: [
-        { url: "./assets/showcase/locallift-hero.jpg", cap: "LocalLift Studio — Flagship Hero", wide: true },
-        { url: "./assets/showcase/locallift-hotel.jpg", cap: "LocalLift Demo — Hotel", wide: true },
-        { url: "./assets/showcase/locallift-dental.jpg", cap: "LocalLift Demo — Dental Clinic", wide: true },
-        { url: "./assets/showcase/locallift-restaurant.jpg", cap: "LocalLift Demo — Restaurant", wide: true },
-        { url: "./assets/showcase/locallift-fitness.jpg", cap: "LocalLift Demo — Fitness Studio", wide: true }
-      ]
-    },
-    {
-      id: "notallyrevamp",
-      title: "Notallyrevamp",
-      tagline: "AI psychology maps of people + business notes with PBKDF2 PIN lock & switchable icons.",
-      category: "Private Vault",
-      visibility: "private",
-      stats: "26c · v127 · 30 src · Private",
-      repoUrl: "https://github.com/krishna000627-pixel/Notallyrevamp",
-      stack: ["Kotlin", "Compose", "Room v3", "EncryptedPrefs", "Gemini/Groq"],
-      bpIcon: "mindmap", bpGlow: "rgba(249,168,212,0.18)", bpSub: "People Maps · v1.13",
-      summary: "Builds structured mental models of people and business notes. Your own tags remain strictly separated from clearly labeled 'AI guess' drafts until accepted.",
-      howItWorks: [
-        "Room DB v3 stores kind, status, priority, pinned state, todos, and prefixed 'ai:' JSON section maps.",
-        "PBKDF2 salted PIN hash stored in EncryptedSharedPreferences gates the entire app via LockScreen overlay.",
-        "Chat-driven note actions (create_note, edit_note, review_note, clear_done) + dual LauncherDark/Light aliases."
-      ],
-      photos: []
-    },
-    {
-      id: "novelbox",
-      title: "NovelBox",
-      tagline: "Chinese web novels → Hindi audiobooks on-device with parallel translation & AAC audio.",
-      category: "Private Vault",
-      visibility: "private",
-      stats: "16c · build-14 · 59 src · Private",
-      repoUrl: "https://github.com/krishna000627-pixel/Novelbox",
-      stack: ["Kotlin", "Media3", "TTS", "AAC", "Edge/Gemini/Groq/ML Kit"],
-      bpIcon: "book", bpGlow: "rgba(56,189,248,0.18)", bpSub: "69shu → Hindi AAC Player",
-      summary: "Full mobile translation and audio synthesis pipeline converting raw Chinese web chapters into compact .m4a Hindi audiobooks.",
-      howItWorks: [
-        "Kotlin port of LNReader parsers fetches chapters from 69shu and Piaotia with parallel download queues.",
-        "Multi-engine translator (free Edge default, Google, Gemini, Groq, ML Kit) with key rotation, glossary & sentence cache.",
-        "Renders TTS straight to AAC (.m4a, ~10× smaller than WAV) and streams into a built-in Media3 player."
-      ],
-      photos: []
-    },
-    {
-      id: "chargemeter",
-      title: "ChargeMeter",
-      tagline: "Real-time battery/charge telemetry, PiP gauge, dual-cell support & charge-limit alerts.",
-      category: "Private Vault",
-      visibility: "private",
-      stats: "15c · v13 · 10 src · Private",
-      repoUrl: "https://github.com/krishna000627-pixel/Chargemeter",
-      stack: ["Kotlin", "Compose", "Room", "PiP", "Foreground Service"],
-      bpIcon: "bolt", bpGlow: "rgba(250,204,21,0.18)", bpSub: "Charge Limits & Telemetry",
-      summary: "Precision battery health monitor with configurable high/low charge alarms (e.g. 80% / 10%), live notification readouts, and Picture-in-Picture mini meter.",
-      howItWorks: [
-        "Foreground special-use service logs sessions in Room DB and restarts automatically after boot.",
-        "Supports dual-cell devices, °C/°F switching, live power notifications, and custom threshold alerts."
-      ],
-      photos: []
-    },
-    {
-      id: "kestrel",
-      title: "Kestrel Studio",
-      tagline: "Zero-bloat editorial web studio flagship with live Craft Lab & scope estimator.",
-      category: "Web & Studios",
-      visibility: "private",
-      stats: "2c · 5 src · Private",
-      repoUrl: "https://github.com/krishna000627-pixel/kestrel",
-      stack: ["Semantic HTML", "CSS Tokens", "Vanilla ES6+", "Vercel API"],
-      bpIcon: "layout", bpGlow: "rgba(232,197,137,0.16)", bpSub: "Editorial Flagship + Craft Lab",
-      summary: "Dark Obsidian & Studio Paper editorial site featuring 4 live accent tokens, fluid clamp() typography, interactive Web Vitals / spring demos, and a webhook brief API.",
-      howItWorks: [
-        "Pure semantic HTML/CSS/ES6+ with zero frontend build bloat and immutable /assets caching.",
-        "Interactive Craft Lab lets clients test fluid type, 12-column grids, and spring physics live.",
-        "POST /api/brief serverless function validates briefs and forwards to Slack/Discord webhooks."
-      ],
-      photos: []
-    },
-    {
-      id: "trustbridge",
-      title: "TrustBridge Finance",
-      tagline: "Student/local loan portal with EMI calculator, Neon Postgres, admin panel & Telegram alerts.",
-      category: "Web & Studios",
-      visibility: "private",
-      stats: "2 repos · Neon + Vercel · Private",
-      repoUrl: "https://github.com/krishna000627-pixel/TrustBridge",
-      stack: ["HTML/JS", "Neon Postgres", "Vercel", "Telegram Bot"],
-      bpIcon: "shield", bpGlow: "rgba(134,239,172,0.15)", bpSub: "Loans Portal + /admin",
-      summary: "Complete client-facing lending portal with automatic Demo Mode when DATABASE_URL isn't set, switching seamlessly to Neon Postgres in production.",
-      howItWorks: [
-        "EMI calculator, loan plans, application tracker, and signed 12-hour session /admin console.",
-        "Optional Telegram bot alerts notify immediately on each new application directly from /admin."
-      ],
-      photos: []
-    },
-    {
-      id: "myne",
-      title: "Myne (Custom Build)",
-      tagline: "Customized Android ebook reader showcase with polished release builds & UI gallery.",
-      category: "Private Vault",
-      visibility: "private",
-      stats: "9c · 7 rel · Private",
-      repoUrl: "https://github.com/krishna000627-pixel/myne",
-      stack: ["Kotlin", "Compose", "EPUB Reader", "CI Signed"],
-      summary: "Custom phone-compiled build of the Myne ebook reader with personal tweaks and signed GitHub Actions APK releases.",
-      howItWorks: [
-        "Maintains clean release artifacts via GitHub CI signed workflows.",
-        "Real screenshots bundled directly inside this showcase."
-      ],
-      photos: [
-        { url: "./assets/myne-1.webp", cap: "Myne — Library", wide: false },
-        { url: "./assets/myne-2.webp", cap: "Myne — Reader", wide: false },
-        { url: "./assets/myne-3.webp", cap: "Myne — Details", wide: false }
-      ]
-    }
-  ];
 
-  const ARCHIVE = [
-    ["WaNotifier", "https://github.com/krishna000627-pixel/WaNotifier", "Private · 10 rel", "Plain-View custom InputMethodService auto-repeater (0.001–100s log slider) + Accessibility Send auto-tapper.", "Kotlin · IME"],
-    ["SleepTimer", "https://github.com/krishna000627-pixel/sleeptime", "Public · 7 rel", "Zero-network offline sleep timer with Shizuku smooth per-app audio fade, shake-to-extend & screen lock.", "Kotlin · AIDL"],
-    ["NovelScraper", "https://github.com/krishna000627-pixel/novelscraper", "Private · 7 rel", "Standalone foreground novel scraper & ZIP exporter built with OkHttp, Jsoup & BootReceiver.", "Kotlin"],
-    ["Gamehub", "https://github.com/krishna000627-pixel/gamehub", "Public · 2 rel", "Offline HTML mini-app container exposing Promise-based window.Gamehub JS bridge (torch, shake, files).", "Kotlin · WebView"],
-    ["Trackit", "https://github.com/krishna000627-pixel/trackit", "Private · 5 rel", "Bluetooth earbud/watch/tracker finder sorted by live RSSI signal strength.", "Kotlin · Compose"],
-    ["SnapBridge", "https://github.com/krishna000627-pixel/snapbridge", "Private · V1", "RSA-2048 + AES-256-GCM E2EE photo/chat app with 8-char friend keys, Glance widget & Node/SQLite server.", "Kotlin · Node"],
-    ["Minimaa", "https://github.com/krishna000627-pixel/Minimaa", "Public · 3 rel", "Minimalist launcher with branched mood journal, biometric gate, activity tracking & shake blocker.", "Kotlin · Hilt"],
-    ["Call Log Editor", "https://github.com/krishna000627-pixel/calllog", "Public · 4 rel", "Rule-based call log editor using zero-notification JobScheduler content-URI triggers.", "Kotlin"],
-    ["Pebble Reply", "https://github.com/krishna000627-pixel/pebble-reply", "Private · v50.0", "White-label custom build of Aria Reply (WhatsApp AI auto-responder).", "Kotlin"],
-    ["ReelGuard", "https://github.com/krishna000627-pixel/reelguard", "Private · 1c", "Lightweight Accessibility-backed Reel/Shorts counter and blocker.", "Kotlin"],
-    ["Aether", "https://github.com/krishna000627-pixel/Aether", "Private · build-1", "Early calm-palette RPG focus prototype with Brown Noise/Rain & XP vault.", "Kotlin · Compose"],
-    ["Journal", "https://github.com/krishna000627-pixel/Journal", "Public · build-5", "Local-first Apple Journal clone for Android (Expo SDK 54, AsyncStorage, SAF backups).", "TypeScript · Expo"],
-    ["Harda Creators Meet", "https://github.com/krishna000627-pixel/hardacreators", "Private · v4", "Event registration site with Google Sheet sync, instant PNG E-Pass & mobile /organizer guest list.", "HTML/JS"],
-    ["PDF Portal", "https://github.com/krishna000627-pixel/pdf-portal", "Private · 2c", "PIN-protected personal PDF viewer with /admin panel hosted on Render.", "Node.js"],
-    ["MPBoard", "https://github.com/krishna000627-pixel/mpboard", "Private · 3c", "Static study portal covering Physics, Chemistry, Maths, Hindi & English.", "HTML/CSS/JS"],
-    ["RPG Lineage", "https://github.com/krishna000627-pixel/Qustphone", "Public Archive", "Evolution into QuestBlock: Daolauncher → Questlog → RPG-Quest-Launcher → Questphone (74 rel!) → Qustphone.", "Kotlin"]
-  ];
+
+  let PROJECTS = [];
+  let ARCHIVE = [];
+  let STORE_OWNER = "krishna000627-pixel";
+  let SITE_AVATAR_URL = "";
 
   const BP_ICONS = {
     mindmap: `<svg viewBox="0 0 48 48" fill="none" stroke="#f9a8d4" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="24" r="6" fill="rgba(249,168,212,.16)"/><circle cx="10" cy="12" r="3.5"/><circle cx="38" cy="12" r="3.5"/><circle cx="10" cy="36" r="3.5"/><circle cx="38" cy="36" r="3.5"/><path d="M19 20l-6-5M29 20l6-5M19 28l-6 5M29 28l6 5" opacity=".7"/></svg>`,
@@ -1457,10 +943,10 @@
   };
 
   function renderAvatar() {
-    const data = localStorage.getItem(STORE_AVATAR);
+    const data = localStorage.getItem(STORE_AVATAR) || SITE_AVATAR_URL;
     $("#avatarImg").classList.toggle("hidden", !data);
     $("#avatarFallback").classList.toggle("hidden", !!data);
-    $("#studioRemoveAvatar").classList.toggle("hidden", !data);
+    $("#studioRemoveAvatar").classList.toggle("hidden", !localStorage.getItem(STORE_AVATAR));
     if (data) {
       $("#avatarImg").src = data;
       $("#avatarOverlay").textContent = "Change Photo";
@@ -1636,14 +1122,19 @@
   function renderArchive() {
     $("#archiveList").innerHTML =
       `<div class="archive-row head"><div>Project</div><div>Status</div><div>What it does</div><div style="text-align:right;">Stack</div></div>` +
-      ARCHIVE.map(([name, url, status, desc, stack]) => `
+      ARCHIVE.map(item => {
+        const [name, url, status, desc, stack] = Array.isArray(item)
+          ? item
+          : [item.name, item.url, item.status, item.desc, item.stack];
+        return `
         <div class="archive-row">
           <a class="archive-name" href="${esc(url)}" target="_blank" rel="noopener">${esc(name)} ↗</a>
           <div><span class="badge">${esc(status)}</span></div>
           <div class="archive-desc">${esc(desc)}</div>
           <div class="archive-meta">${esc(stack)}</div>
         </div>
-      `).join("");
+      `;
+      }).join("");
   }
 
   function openDetail(id) {
@@ -1877,11 +1368,39 @@
   }, { threshold: 0.08 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-  renderAvatar();
-  renderFilters();
-  renderProjects();
-  renderContactSheet();
-  renderArchive();
+  function renderMetrics(metrics) {
+    if (!Array.isArray(metrics) || !metrics.length) return;
+    const box = document.querySelector(".metrics");
+    if (!box) return;
+    box.innerHTML = metrics.slice(0, 4).map(m => `
+      <div class="metric">
+        <div class="metric-val">${esc(m.value)}</div>
+        <div class="metric-label">${esc(m.label)}</div>
+      </div>
+    `).join("");
+  }
+
+  async function bootCatalog() {
+    try {
+      const res = await fetch("./data/apps.json?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      PROJECTS = Array.isArray(data.projects) ? data.projects : [];
+      ARCHIVE = Array.isArray(data.archive) ? data.archive : [];
+      SITE_AVATAR_URL = (data.profile && data.profile.avatarUrl) || "";
+      if (PROJECTS.length) pendingTargetProjectId = PROJECTS[0].id;
+      renderMetrics(data.metrics);
+    } catch (err) {
+      $("#projectGrid").innerHTML = `<div class="empty-state">Could not load <code>./data/apps.json</code> (${esc(err.message)}). Serve via HTTP/GitHub Pages or refresh.</div>`;
+    }
+    renderAvatar();
+    renderFilters();
+    renderProjects();
+    renderContactSheet();
+    renderArchive();
+  }
+
+  bootCatalog();
 })();
 </script>
 </body>
