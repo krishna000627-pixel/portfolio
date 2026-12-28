@@ -10,11 +10,11 @@
     "orcid": "0009-0005-4562-8883",
     "headline": "Android systems & AI safety work — built and shipped from a phone.",
     "bio": "No laptop. Kotlin, Jetpack Compose, non-root Accessibility & NotificationListener tooling, Termux + GitHub Actions CI, and compositional LLM safety research.",
-    "avatarUrl": ""
+    "avatarUrl": "./assets/hero-art.jpg"
   },
   "metrics": [
     {
-      "value": "20",
+      "value": "21",
       "label": "Apps"
     },
     {
@@ -31,6 +31,54 @@
     }
   ],
   "projects": [
+    {
+      "id": "atelier",
+      "flagship": true,
+      "isNew": true,
+      "title": "Atelier",
+      "tagline": "Editorial Dark Obsidian personal App Store + AI & ZIP publisher synced live with this portfolio.",
+      "category": "Flagships",
+      "visibility": "private",
+      "stats": "v1.2.0 · Kotlin · Atomic Git API",
+      "repoUrl": "https://github.com/krishna000627-pixel/krishna-store",
+      "stack": [
+        "Kotlin",
+        "Compose",
+        "Coil",
+        "OkHttp",
+        "Git Data API",
+        "Gemini/Groq"
+      ],
+      "summary": "Your personal Play-Store-style showcase and publishing studio for Android. Connects directly to public/data/apps.json so new projects, ZIP screenshot packs, and AI-generated listings push straight to GitHub Pages in one atomic commit.",
+      "howItWorks": [
+        "Discover home features a spotlight carousel, Fresh Releases shelf, ranked Top Builds list, and curated Collections.",
+        "App Detail pages pull live GitHub Releases to download/install APKs directly, with full-bleed swipeable screenshot Lightbox.",
+        "Studio tab imports any .zip of screenshots (+ optional app.json), compresses images cleanly, drafts listings via Gemini/Groq, and pushes blobs + apps.json atomically.",
+        "EncryptedSharedPreferences secures your GitHub PAT and optional AI API keys on-device."
+      ],
+      "photos": [
+        {
+          "url": "./assets/screens/atelier/01-discover.jpg",
+          "cap": "Atelier — Discover Home",
+          "wide": false
+        },
+        {
+          "url": "./assets/screens/atelier/02-apps.jpg",
+          "cap": "Atelier — App Store Catalog",
+          "wide": false
+        },
+        {
+          "url": "./assets/screens/atelier/03-studio.jpg",
+          "cap": "Atelier — ZIP & AI Publish Studio",
+          "wide": false
+        },
+        {
+          "url": "./assets/screens/atelier/04-settings.jpg",
+          "cap": "Atelier — GitHub & AI Settings",
+          "wide": false
+        }
+      ]
+    },
     {
       "id": "vellum-journal",
       "flagship": true,
@@ -58,11 +106,6 @@
       ],
       "photos": [
         {
-          "url": "./assets/covers/vellum-hero.jpg",
-          "cap": "Vellum Journal — Editorial Hero",
-          "wide": true
-        },
-        {
           "url": "./assets/screens/vellum/01-home.jpg",
           "cap": "Vellum — Home & Daily Spark",
           "wide": false
@@ -76,11 +119,6 @@
           "url": "./assets/screens/vellum/03-export.jpg",
           "cap": "Vellum v1.3.0 — Export & Backup",
           "wide": false
-        },
-        {
-          "url": "./assets/covers/vellum-icon.png",
-          "cap": "Vellum — Fountain Nib Icon",
-          "wide": true
         }
       ]
     },
@@ -110,11 +148,6 @@
         "Tap any paragraph to reveal inline English ↔ Hindi translation, plus native .epub export for Kindle/Kobo."
       ],
       "photos": [
-        {
-          "url": "./assets/covers/calmread.jpg",
-          "cap": "CalmRead — Editorial Cover",
-          "wide": true
-        },
         {
           "url": "./assets/screens/calmread/01-stories.jpg",
           "cap": "CalmRead — Story Timelines",
@@ -172,11 +205,6 @@
         "Built-in 838-term spoiler-safe Glossary popup covering characters, places, cultivation tiers, and items."
       ],
       "photos": [
-        {
-          "url": "./assets/covers/swarkatha.jpg",
-          "cap": "SwarKatha — Acoustic Artwork",
-          "wide": true
-        },
         {
           "url": "./assets/screens/swarkatha/01-home.jpg",
           "cap": "SwarKatha — Audio Library Home",
@@ -240,11 +268,6 @@
       ],
       "photos": [
         {
-          "url": "./assets/showcase/app-core.png",
-          "cap": "QuestBlock — App Core Showcase",
-          "wide": true
-        },
-        {
           "url": "./assets/questblock-1.webp",
           "cap": "QuestBlock — Core Home",
           "wide": false
@@ -258,11 +281,6 @@
           "url": "./assets/questblock-3.webp",
           "cap": "QuestBlock — Progression & Stats",
           "wide": false
-        },
-        {
-          "url": "./assets/showcase/themes-hero.png",
-          "cap": "QuestBlock — 30+ Themes Engine",
-          "wide": true
         },
         {
           "url": "./assets/showcase/smarter-home.png",
@@ -352,11 +370,6 @@
       ],
       "photos": [
         {
-          "url": "./assets/covers/flownode.jpg",
-          "cap": "FlowNode — Node Automation Concept",
-          "wide": true
-        },
-        {
           "url": "./assets/screens/flownode/01-canvas.jpg",
           "cap": "FlowNode — Live Node Graph Canvas",
           "wide": false
@@ -398,11 +411,6 @@
       ],
       "photos": [
         {
-          "url": "./assets/covers/tiledeck.jpg",
-          "cap": "TileDeck — Modular Hardware Concept",
-          "wide": true
-        },
-        {
           "url": "./assets/screens/tiledeck/01-deck.jpg",
           "cap": "TileDeck v36.0 — Live Deck & Speed Meter",
           "wide": false
@@ -443,11 +451,6 @@
         "Built-in Git & Checks tab auto-syncs public & private repos and answers live CI status voice queries."
       ],
       "photos": [
-        {
-          "url": "./assets/covers/gemini-live.jpg",
-          "cap": "Ashwa — Luminous Voice Orb",
-          "wide": true
-        },
         {
           "url": "./assets/screens/ashwa/01-voice.jpg",
           "cap": "Ashwa — Voice Assistant Home",
@@ -547,11 +550,6 @@
       ],
       "photos": [
         {
-          "url": "./assets/covers/sentinel.jpg",
-          "cap": "Sentinel — Radar Instrument Concept",
-          "wide": true
-        },
-        {
           "url": "./assets/screens/sentinel/01-home.jpg",
           "cap": "Sentinel — 42-App Risk Ring",
           "wide": false
@@ -605,11 +603,6 @@
           "url": "./assets/aria-3.webp",
           "cap": "Aria Reply — Filters & Context",
           "wide": false
-        },
-        {
-          "url": "./assets/showcase/aria-logo.png",
-          "cap": "Aria Brand Mark",
-          "wide": true
         }
       ]
     },

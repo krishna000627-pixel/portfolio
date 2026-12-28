@@ -8,18 +8,16 @@
 <meta name="theme-color" content="#08080a" />
 <link rel="canonical" href="https://krishna000627-pixel.github.io/portfolio/" />
 
-<!-- OpenGraph / Twitter -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://krishna000627-pixel.github.io/portfolio/" />
 <meta property="og:title" content="Krishna Tiwari — Android Systems &amp; AI Safety" />
-<meta property="og:description" content="87 GitHub repos, 49k+ LOC flagship QuestBlock, Vellum Journal, CalmRead, FlowNode, TileDeck, and LLM compositional safety research — built from a phone." />
-<meta property="og:image" content="https://krishna000627-pixel.github.io/portfolio/assets/covers/tiledeck.jpg" />
+<meta property="og:description" content="21 shipped Android &amp; AI safety projects — Atelier, Vellum Journal, CalmRead, SwarKatha, QuestBlock, FlowNode, TileDeck &amp; LLM compositional safety research." />
+<meta property="og:image" content="https://krishna000627-pixel.github.io/portfolio/assets/hero-art.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Krishna Tiwari — Android Systems &amp; AI Safety" />
 <meta name="twitter:description" content="Kotlin/Compose Android apps &amp; independent LLM safety research, built and shipped from a phone." />
-<meta name="twitter:image" content="https://krishna000627-pixel.github.io/portfolio/assets/covers/tiledeck.jpg" />
+<meta name="twitter:image" content="https://krishna000627-pixel.github.io/portfolio/assets/hero-art.jpg" />
 
-<!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308080a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23e8c589' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23e8c589' font-family='Georgia,serif' font-style='italic' font-size='28'%3EKT%3C/text%3E%3C/svg%3E" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,12 +38,11 @@
     --accent: #e8c589;
     --accent-soft: rgba(232, 197, 137, 0.13);
     --pub: #86efac;
-    --pub-soft: rgba(134, 239, 172, 0.11);
+    --pub-soft: rgba(134, 239, 172, 0.12);
     --priv: #f9a8d4;
-    --priv-soft: rgba(249, 168, 212, 0.11);
+    --priv-soft: rgba(249, 168, 212, 0.12);
     --new: #7dd3fc;
     --new-soft: rgba(125, 211, 252, 0.12);
-    --danger: #fca5a5;
     --radius: 18px;
     --radius-sm: 12px;
     --serif: 'Newsreader', Georgia, serif;
@@ -60,7 +57,7 @@
     font-family: var(--sans);
     background:
       radial-gradient(960px 560px at 84% -6%, rgba(232, 197, 137, 0.09), transparent 62%),
-      radial-gradient(780px 460px at 8% 12%, rgba(122, 162, 247, 0.065), transparent 60%),
+      radial-gradient(780px 460px at 8% 12%, rgba(122, 162, 247, 0.06), transparent 60%),
       var(--bg);
     color: var(--ink);
     line-height: 1.56;
@@ -69,7 +66,7 @@
   }
 
   img { display: block; max-width: 100%; }
-  button, input, select { font: inherit; color: inherit; }
+  button, input { font: inherit; color: inherit; }
   button { cursor: pointer; background: none; border: none; }
   a { color: inherit; }
 
@@ -80,7 +77,7 @@
     position: sticky; top: 0; z-index: 40;
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    background: rgba(8, 8, 10, 0.78);
+    background: rgba(8, 8, 10, 0.8);
     border-bottom: 1px solid var(--border);
   }
   .topbar-inner {
@@ -97,32 +94,32 @@
     background: var(--accent);
     box-shadow: 0 0 14px rgba(232, 197, 137, 0.7);
   }
-  .nav { display: flex; align-items: center; gap: 2px; }
+  .nav { display: flex; align-items: center; gap: 4px; }
   .nav a {
     color: var(--muted); text-decoration: none; font-size: 13px;
-    padding: 7px 11px; border-radius: 999px; transition: color .18s, background .18s;
+    padding: 7px 12px; border-radius: 999px; transition: color .18s, background .18s;
   }
   .nav a:hover { color: var(--ink); background: rgba(255,255,255,0.05); }
-  .btn-studio {
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 8px 14px; border-radius: 999px;
-    font-size: 12.5px; font-weight: 500;
-    color: #0b0b0e; background: var(--accent);
+  .btn-top {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 15px; border-radius: 999px;
+    font-family: var(--mono); font-size: 11.5px; font-weight: 500;
+    color: #0b0b0e; background: var(--accent); text-decoration: none;
     transition: transform .15s, filter .15s; white-space: nowrap;
   }
-  .btn-studio:hover { filter: brightness(1.06); transform: translateY(-1px); }
-  @media (max-width: 760px) { .nav { display: none; } }
+  .btn-top:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  @media (max-width: 720px) { .nav { display: none; } }
 
   /* ── Hero ───────────────────────────────────────── */
-  .hero { padding: clamp(44px, 7.5vw, 90px) 0 42px; }
+  .hero { padding: clamp(44px, 7.5vw, 88px) 0 42px; }
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.38fr) auto;
-    gap: 36px; align-items: center;
+    grid-template-columns: minmax(0, 1.32fr) minmax(240px, 310px);
+    gap: clamp(28px, 4vw, 56px); align-items: center;
   }
-  @media (max-width: 780px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 24px; }
-    .avatar-card { order: -1; }
+  @media (max-width: 800px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+    .hero-art-wrap { max-width: 260px; margin: 0 auto; }
   }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
@@ -135,19 +132,19 @@
   }
   h1 {
     font-family: var(--serif); font-weight: 400;
-    font-size: clamp(2.4rem, 5.4vw, 4.35rem);
+    font-size: clamp(2.45rem, 5.4vw, 4.35rem);
     line-height: 1.03; letter-spacing: -0.026em;
     color: var(--ink); margin-bottom: 18px;
   }
   h1 em { font-style: italic; color: var(--accent); }
   .hero-sub {
     color: var(--ink-dim); font-size: clamp(1rem, 1.45vw, 1.12rem);
-    max-width: 60ch; margin-bottom: 26px;
+    max-width: 58ch; margin-bottom: 28px;
   }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
-    padding: 11px 18px; border-radius: 999px;
+    padding: 11px 19px; border-radius: 999px;
     font-size: 13.5px; font-weight: 500;
     transition: all .18s ease; text-decoration: none;
   }
@@ -159,54 +156,21 @@
   }
   .btn-ghost:hover { background: rgba(255,255,255,0.075); border-color: rgba(255,255,255,0.3); }
 
-  /* Profile Portrait Slot */
-  .avatar-card {
-    position: relative; width: 186px;
-    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  /* Fine Art Sculpture Frame */
+  .hero-art-wrap {
+    position: relative; width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid rgba(232, 197, 137, 0.22);
+    background: #0c0c0f;
+    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.65), 0 0 80px rgba(232, 197, 137, 0.06);
   }
-  .avatar-frame {
-    position: relative; width: 186px; height: 220px;
-    border-radius: 26px; overflow: hidden;
-    border: 1px solid var(--border-strong);
-    background:
-      linear-gradient(155deg, rgba(232,197,137,0.16), rgba(18,18,23,0.94) 58%),
-      var(--surface);
-    box-shadow: var(--shadow);
-    display: flex; align-items: center; justify-content: center; cursor: pointer;
-  }
-  .avatar-frame img { width: 100%; height: 100%; object-fit: cover; }
-  .avatar-monogram {
-    text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px;
-  }
-  .avatar-monogram span {
-    font-family: var(--serif); font-size: 56px; font-style: italic;
-    line-height: 1; color: var(--accent);
-  }
-  .avatar-monogram small {
-    font-family: var(--mono); font-size: 10px; letter-spacing: .12em;
-    text-transform: uppercase; color: var(--muted);
-  }
-  .avatar-overlay {
-    position: absolute; inset: auto 10px 10px 10px;
-    background: rgba(8, 8, 10, 0.84); backdrop-filter: blur(8px);
-    border: 1px solid var(--border-strong); border-radius: 999px;
-    padding: 6px 10px; font-family: var(--mono); font-size: 10.5px; color: var(--ink);
-    text-align: center; transition: background .15s, color .15s;
-  }
-  .avatar-frame:hover .avatar-overlay { background: rgba(232,197,137,0.95); color: #09090b; }
-  .avatar-caption { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-align: center; }
-  @media (max-width: 780px) {
-    .avatar-card { flex-direction: row; width: 100%; align-items: center; gap: 16px; }
-    .avatar-frame { width: 88px; height: 102px; border-radius: 20px; flex-shrink: 0; }
-    .avatar-monogram span { font-size: 32px; }
-    .avatar-monogram small { display: none; }
-    .avatar-overlay { inset: auto 4px 4px 4px; font-size: 9px; padding: 3px 6px; }
-    .avatar-caption { text-align: left; }
-  }
+  .hero-art-wrap img { width: 100%; height: 100%; object-fit: cover; }
 
   /* Metrics strip */
   .metrics {
-    margin-top: 44px;
+    margin-top: 46px;
     display: grid; grid-template-columns: repeat(4, 1fr);
     border: 1px solid var(--border); border-radius: var(--radius);
     background: rgba(18, 18, 23, 0.72); overflow: hidden;
@@ -214,10 +178,10 @@
   .metric { padding: 20px 22px; border-right: 1px solid var(--border); }
   .metric:last-child { border-right: none; }
   .metric-val {
-    font-family: var(--serif); font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+    font-family: var(--serif); font-size: clamp(1.6rem, 2.8vw, 2.2rem);
     color: var(--ink); line-height: 1.1; margin-bottom: 4px;
   }
-  .metric-label { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .metric-label { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
   @media (max-width: 720px) {
     .metrics { grid-template-columns: repeat(2, 1fr); }
     .metric:nth-child(2) { border-right: none; }
@@ -225,7 +189,7 @@
   }
 
   /* ── Section headers ────────────────────────────── */
-  section { padding: 50px 0; }
+  section { padding: 52px 0; }
   .sec-head {
     display: flex; align-items: flex-end; justify-content: space-between;
     gap: 16px; margin-bottom: 24px; flex-wrap: wrap;
@@ -241,7 +205,7 @@
   }
   .sec-desc { color: var(--muted); font-size: 14px; max-width: 48ch; }
 
-  /* Toolbar: Filters + Search */
+  /* Toolbar */
   .toolbar {
     display: flex; align-items: center; justify-content: space-between;
     gap: 14px; flex-wrap: wrap; margin-bottom: 24px;
@@ -257,9 +221,7 @@
   .pill.active { background: var(--ink); color: #09090b; border-color: var(--ink); font-weight: 500; }
   .pill .cnt { font-family: var(--mono); font-size: 10.5px; opacity: .65; margin-left: 4px; }
 
-  .search-box {
-    position: relative; min-width: 210px; flex: 0 1 250px;
-  }
+  .search-box { position: relative; min-width: 210px; flex: 0 1 250px; }
   .search-box input {
     width: 100%; background: var(--surface);
     border: 1px solid var(--border); border-radius: 999px;
@@ -288,38 +250,33 @@
   @media (max-width: 840px) { .flagship-card { grid-template-columns: 1fr; } }
 
   .flagship-media {
-    position: relative; background: #0c0c10; min-height: 295px;
+    position: relative; background: radial-gradient(circle at 50% 0%, rgba(232,197,137,0.07), #0b0b0f 75%);
+    min-height: 310px; padding: 22px 18px;
     display: flex; align-items: center; justify-content: center;
     overflow: hidden; border-right: 1px solid var(--border);
   }
-  .flagship-media.padded { padding: 20px; }
+  .flagship-media.edge { padding: 0; }
   @media (max-width: 840px) {
-    .flagship-media { border-right: none; border-bottom: 1px solid var(--border); min-height: 225px; }
+    .flagship-media { border-right: none; border-bottom: 1px solid var(--border); min-height: 250px; }
   }
   .cover-full { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
   .flagship-card:hover .cover-full { transform: scale(1.03); }
 
   .phone-trio {
-    display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%;
   }
   .phone-shot {
-    width: 31%; aspect-ratio: 9 / 19.5;
+    width: 30%; max-width: 150px; aspect-ratio: 9 / 19.5;
     border-radius: 18px; overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.14);
-    box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.16);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.65);
     background: #141418; transition: transform .25s ease;
   }
+  .phone-shot.solo { width: 44%; max-width: 180px; }
   .phone-shot:nth-child(2) { transform: translateY(-8px) scale(1.04); z-index: 2; }
-  .flagship-card:hover .phone-shot:nth-child(1) { transform: rotate(-2deg) translateX(-4px); }
-  .flagship-card:hover .phone-shot:nth-child(3) { transform: rotate(2deg) translateX(4px); }
-  .phone-shot img { width: 100%; height: 100%; object-fit: cover; }
-
-  .landscape-shot {
-    width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.12); background: #141418;
-    box-shadow: 0 18px 40px rgba(0,0,0,0.55);
-  }
-  .landscape-shot img { width: 100%; height: 100%; object-fit: cover; }
+  .flagship-card:hover .phone-shot:nth-child(1) { transform: rotate(-1.5deg) translateX(-3px); }
+  .flagship-card:hover .phone-shot:nth-child(3) { transform: rotate(1.5deg) translateX(3px); }
+  .phone-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
   .flagship-body {
     padding: clamp(22px, 3vw, 34px);
@@ -332,18 +289,18 @@
     font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em;
     border: 1px solid var(--border); color: var(--ink-dim);
   }
-  .badge-pub { color: var(--pub); background: var(--pub-soft); border-color: rgba(134,239,172,.22); }
-  .badge-priv { color: var(--priv); background: var(--priv-soft); border-color: rgba(249,168,212,.22); }
-  .badge-gold { color: var(--accent); background: var(--accent-soft); border-color: rgba(232,197,137,.25); }
-  .badge-new { color: var(--new); background: var(--new-soft); border-color: rgba(125,211,252,.28); }
+  .badge-pub { color: var(--pub); background: var(--pub-soft); border-color: rgba(134,239,172,.25); }
+  .badge-priv { color: var(--priv); background: var(--priv-soft); border-color: rgba(249,168,212,.25); }
+  .badge-gold { color: var(--accent); background: var(--accent-soft); border-color: rgba(232,197,137,.28); }
+  .badge-new { color: var(--new); background: var(--new-soft); border-color: rgba(125,211,252,.3); }
   .badge-photo {
     position: absolute; top: 12px; right: 12px; z-index: 4;
-    background: rgba(8,8,10,0.8); backdrop-filter: blur(8px);
+    background: rgba(8,8,10,0.86); backdrop-filter: blur(8px);
     border: 1px solid var(--border-strong); color: var(--ink);
     font-family: var(--mono); font-size: 10px; padding: 4px 9px; border-radius: 999px;
   }
   .card-title {
-    font-family: var(--serif); font-size: clamp(1.55rem, 2.5vw, 2.08rem);
+    font-family: var(--serif); font-size: clamp(1.55rem, 2.5vw, 2.1rem);
     font-weight: 400; line-height: 1.09; margin: 10px 0 8px;
   }
   .card-sub { color: var(--ink-dim); font-size: 14px; line-height: 1.6; }
@@ -372,31 +329,22 @@
   }
   .card:hover { border-color: var(--border-strong); background: var(--surface-2); transform: translateY(-2px); }
   .card-media {
-    position: relative; aspect-ratio: 16 / 10.5;
+    position: relative; aspect-ratio: 16 / 11;
     background: #0c0c10; border-bottom: 1px solid var(--border);
     overflow: hidden; display: flex; align-items: center; justify-content: center;
   }
   .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
   .card-media.portrait-bg {
-    gap: 8px; padding: 12px 18px;
-    background: radial-gradient(circle at 50% 0%, rgba(232,197,137,0.08), #0b0b0e 70%);
+    gap: 10px; padding: 14px 18px;
+    background: radial-gradient(circle at 50% 0%, rgba(232,197,137,0.08), #0b0b0f 75%);
   }
   .card-media.portrait-bg img {
     width: auto; height: 100%; max-width: 44%;
-    aspect-ratio: 9 / 19; object-fit: cover;
-    border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
-    box-shadow: 0 12px 26px rgba(0,0,0,0.55);
+    aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top;
+    border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.6);
   }
   .card:hover .card-media img { transform: scale(1.03); }
-  .card-add-btn {
-    position: absolute; bottom: 10px; right: 10px; z-index: 4;
-    padding: 5px 10px; border-radius: 999px;
-    font-family: var(--mono); font-size: 10px;
-    background: rgba(8,8,10,0.82); color: var(--accent);
-    border: 1px solid rgba(232,197,137,0.35);
-    backdrop-filter: blur(8px); transition: all .15s;
-  }
-  .card-add-btn:hover { background: var(--accent); color: #09090b; }
 
   .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .card-body h3 { font-family: var(--serif); font-size: 1.32rem; font-weight: 400; line-height: 1.15; }
@@ -407,26 +355,10 @@
     padding-top: 10px; border-top: 1px solid var(--border);
   }
 
-  /* Blueprint Cover (for minor vault repos without photo) */
-  .blueprint {
-    width: 100%; height: 100%; position: relative;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 18px;
-    background:
-      linear-gradient(rgba(255,255,255,0.024) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.024) 1px, transparent 1px),
-      radial-gradient(circle at 50% 30%, var(--bp-glow, rgba(232,197,137,0.16)), #0c0c10 72%);
-    background-size: 22px 22px, 22px 22px, 100% 100%;
-    text-align: center;
-  }
-  .blueprint svg { width: 46px; height: 46px; margin-bottom: 10px; }
-  .bp-label { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
-  .bp-sub { font-family: var(--mono); font-size: 9.5px; color: var(--muted); margin-top: 4px; }
-
   /* ── Contact Sheet ──────────────────────────────── */
-  .contact-sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 10px; }
+  .contact-sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
   .cs-item {
-    position: relative; aspect-ratio: 3 / 4;
+    position: relative; aspect-ratio: 9 / 17;
     border-radius: 14px; overflow: hidden;
     border: 1px solid var(--border); background: var(--surface);
     cursor: pointer; transition: transform .18s, border-color .18s;
@@ -434,9 +366,9 @@
   .cs-item.wide { grid-column: span 2; aspect-ratio: 16 / 10; }
   @media (max-width: 520px) { .cs-item.wide { grid-column: span 1; aspect-ratio: 4 / 3; } }
   .cs-item:hover { transform: translateY(-2px); border-color: var(--accent); }
-  .cs-item img { width: 100%; height: 100%; object-fit: cover; }
+  .cs-item img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .cs-cap {
-    position: absolute; inset: auto 0 0 0; padding: 22px 10px 8px;
+    position: absolute; inset: auto 0 0 0; padding: 24px 10px 8px;
     background: linear-gradient(transparent, rgba(8,8,10,0.92));
     font-family: var(--mono); font-size: 10px; color: var(--ink);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -454,28 +386,6 @@
   .pipe-step p { font-size: 12.5px; color: var(--muted); }
   .pipe-step code { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); }
 
-  /* ── Archive ────────────────────────────────────── */
-  .archive-wrap { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
-  .archive-row {
-    display: grid; grid-template-columns: 1.2fr 0.72fr 2fr 0.8fr;
-    gap: 12px; align-items: center; padding: 13px 18px;
-    border-bottom: 1px solid var(--border); font-size: 13px;
-  }
-  .archive-row:last-child { border-bottom: none; }
-  .archive-row.head {
-    font-family: var(--mono); font-size: 10.5px; text-transform: uppercase;
-    letter-spacing: .08em; color: var(--muted); background: rgba(255,255,255,0.02);
-  }
-  .archive-name { font-family: var(--mono); font-size: 12.5px; color: var(--ink); text-decoration: none; }
-  a.archive-name:hover { color: var(--accent); }
-  .archive-desc { color: var(--ink-dim); }
-  .archive-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: right; }
-  @media (max-width: 720px) {
-    .archive-row { grid-template-columns: 1fr auto; gap: 4px 10px; }
-    .archive-row.head { display: none; }
-    .archive-desc { grid-column: 1 / -1; font-size: 12px; }
-  }
-
   /* ── Footer ─────────────────────────────────────── */
   footer {
     margin-top: 30px; padding: 34px 0 60px;
@@ -487,16 +397,16 @@
   footer a { color: var(--ink-dim); text-decoration: none; }
   footer a:hover { color: var(--accent); }
 
-  /* ── Modals ─────────────────────────────────────── */
+  /* ── Detail Modal ───────────────────────────────── */
   .backdrop {
     position: fixed; inset: 0; z-index: 80;
-    background: rgba(4, 4, 6, 0.84);
+    background: rgba(4, 4, 6, 0.86);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     display: none; align-items: center; justify-content: center; padding: 16px;
   }
   .backdrop.open { display: flex; }
   .modal {
-    width: min(900px, 100%); max-height: min(90vh, 900px); overflow-y: auto;
+    width: min(920px, 100%); max-height: min(90vh, 900px); overflow-y: auto;
     background: var(--bg-2); border: 1px solid var(--border-strong);
     border-radius: 22px; box-shadow: var(--shadow); position: relative;
   }
@@ -504,102 +414,81 @@
     position: sticky; top: 0; z-index: 5;
     display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
     padding: 20px 22px 16px;
-    background: rgba(14, 14, 18, 0.94); backdrop-filter: blur(10px);
+    background: rgba(14, 14, 18, 0.96); backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
   }
   .modal-close {
-    width: 34px; height: 34px; border-radius: 50%;
-    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
-    color: var(--ink); font-size: 18px; line-height: 1;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.08); border: 1px solid var(--border-strong);
+    color: var(--ink); font-size: 19px; line-height: 1;
     display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
-  .modal-close:hover { background: rgba(255,255,255,0.14); }
-  .modal-body { padding: 20px 22px 26px; display: flex; flex-direction: column; gap: 20px; }
+  .modal-close:hover { background: rgba(255,255,255,0.16); }
+  .modal-body { padding: 20px 22px 26px; display: flex; flex-direction: column; gap: 22px; }
 
   .gallery-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 10px; }
   .gal-thumb {
-    position: relative; aspect-ratio: 9 / 16;
-    border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
-    background: #0c0c10; cursor: pointer;
+    aspect-ratio: 9 / 19; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border); background: #0c0c10; cursor: pointer;
+    transition: border-color .16s;
   }
   .gal-thumb.wide { aspect-ratio: 16 / 10; grid-column: span 2; }
-  .gal-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .gal-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .gal-thumb:hover { border-color: var(--accent); }
-  .gal-tag {
-    position: absolute; top: 6px; left: 6px;
-    background: rgba(232,197,137,0.92); color: #09090b;
-    font-family: var(--mono); font-size: 9px; font-weight: 600;
-    padding: 2px 6px; border-radius: 999px;
-  }
 
   .steps-list { display: flex; flex-direction: column; gap: 8px; list-style: none; }
   .steps-list li {
     display: flex; gap: 10px; align-items: flex-start;
-    padding: 10px 12px; border-radius: 10px;
+    padding: 11px 13px; border-radius: 10px;
     background: rgba(255,255,255,0.03); border: 1px solid var(--border);
     font-size: 13.5px; color: var(--ink-dim);
   }
   .steps-list .step-i { font-family: var(--mono); font-size: 11px; color: var(--accent); min-width: 22px; padding-top: 2px; }
 
-  /* Studio */
-  .studio-box {
-    padding: 16px; border-radius: 14px;
-    background: rgba(255,255,255,0.025); border: 1px solid var(--border);
-    display: flex; flex-direction: column; gap: 12px;
-  }
-  .studio-box h4 { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-  .field { display: flex; flex-direction: column; gap: 6px; }
-  .field label { font-size: 12px; color: var(--muted); }
-  .field select, .field input[type="text"] {
-    background: #0b0b0f; border: 1px solid var(--border-strong);
-    border-radius: 10px; padding: 10px 12px; font-size: 13.5px;
-  }
-  .dropzone {
-    border: 1.5px dashed rgba(232,197,137,0.4); border-radius: 14px;
-    padding: 20px; text-align: center; background: rgba(232,197,137,0.04);
-    cursor: pointer; transition: background .15s;
-  }
-  .dropzone:hover { background: rgba(232,197,137,0.09); }
-  .dropzone strong { color: var(--accent); font-size: 13.5px; display: block; margin-bottom: 4px; }
-  .dropzone span { font-size: 12px; color: var(--muted); }
-  .row-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .custom-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
-  .custom-tile { position: relative; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
-  .custom-tile img { width: 100%; height: 100%; object-fit: cover; }
-  .custom-del {
-    position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; border-radius: 50%;
-    background: rgba(8,8,10,0.88); color: var(--danger);
-    border: 1px solid rgba(252,165,165,0.4); font-size: 13px;
-    display: flex; align-items: center; justify-content: center;
-  }
-
-  /* Lightbox */
+  /* Full-bleed Lightbox (clean top/bottom bars, zero overlap!) */
   .lightbox {
-    position: fixed; inset: 0; z-index: 110; background: rgba(3, 3, 5, 0.96);
-    display: none; flex-direction: column; align-items: center; justify-content: center; padding: 18px;
+    position: fixed; inset: 0; z-index: 120;
+    background: #050507;
+    display: none; flex-direction: column;
   }
   .lightbox.open { display: flex; }
-  .lb-img-wrap { max-width: 92vw; max-height: 76vh; display: flex; align-items: center; justify-content: center; }
-  .lb-img-wrap img {
-    max-width: 92vw; max-height: 76vh; border-radius: 14px;
-    border: 1px solid var(--border-strong); box-shadow: var(--shadow); object-fit: contain;
+  .lb-top {
+    height: 60px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .lb-counter { font-family: var(--mono); font-size: 12px; color: var(--ink-dim); }
+  .lb-stage {
+    flex: 1; min-height: 0;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px 56px;
+  }
+  @media (max-width: 600px) { .lb-stage { padding: 12px 14px; } }
+  .lb-stage img {
+    max-width: 100%; max-height: 100%;
+    border-radius: 12px; border: 1px solid var(--border-strong);
+    object-fit: contain;
   }
   .lb-nav {
-    position: fixed; top: 50%; transform: translateY(-50%);
-    width: 44px; height: 44px; border-radius: 50%;
-    background: rgba(255,255,255,0.08); border: 1px solid var(--border-strong);
-    color: var(--ink); font-size: 20px; display: inline-flex; align-items: center; justify-content: center;
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(20,20,26,0.9); border: 1px solid var(--border-strong);
+    color: var(--ink); font-size: 20px;
+    display: inline-flex; align-items: center; justify-content: center;
   }
-  .lb-prev { left: 16px; }
-  .lb-next { right: 16px; }
-  .lb-bar {
-    margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center;
-    justify-content: center; gap: 12px; font-family: var(--mono); font-size: 12px;
-    color: var(--ink-dim); text-align: center;
+  .lb-prev { left: 12px; }
+  .lb-next { right: 12px; }
+  .lb-bottom {
+    min-height: 54px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 10px 20px;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono); font-size: 12px; color: var(--ink-dim);
+    text-align: center;
   }
-  .lb-close { position: fixed; top: 16px; right: 16px; }
 
-  /* Toast */
   .toast {
     position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
     z-index: 140; background: #f4f1ea; color: #09090b;
@@ -609,20 +498,12 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* Reveal */
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
   .reveal.in { opacity: 1; transform: none; }
-
   .empty-state {
     grid-column: 1 / -1; text-align: center; padding: 48px 16px;
     color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius);
     font-size: 14px;
-  }
-  .hidden { display: none !important; }
-  .img-fallback {
-    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-    font-family: var(--mono); font-size: 10.5px; color: var(--muted);
-    background: #101015; text-align: center; padding: 10px;
   }
 </style>
 </head>
@@ -633,16 +514,14 @@
     <a class="brand" href="#top"><span class="brand-dot"></span> Krishna Tiwari</a>
     <nav class="nav">
       <a href="#work">Selected Work</a>
-      <a href="#photos">Contact Sheet</a>
+      <a href="#photos">Gallery</a>
       <a href="#pipeline">How I Build</a>
-      <a href="#archive">Archive</a>
     </nav>
-    <button class="btn-studio" id="openStudioBtn">+ Add Photos</button>
+    <a class="btn-top" href="https://github.com/krishna000627-pixel" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </header>
 
 <main class="wrap" id="top">
-  <!-- HERO -->
   <section class="hero">
     <div class="hero-grid">
       <div>
@@ -650,64 +529,43 @@
         <h1>Android systems &amp; AI safety work — built and shipped <em>from a phone.</em></h1>
         <p class="hero-sub">
           No laptop. Kotlin, Jetpack Compose, non-root Accessibility &amp; NotificationListener tooling,
-          Termux + GitHub Actions CI, and compositional LLM safety research — managed live from <strong>Atelier</strong>.
-          Every project below is shipped and backed by real screenshots.
+          Termux + GitHub Actions CI, and compositional LLM safety research — published live from <strong>Atelier</strong>.
+          Every showcase entry below uses real screenshots from the shipped app.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#work">Explore 20 Shipped Apps ↓</a>
-          <a class="btn btn-ghost" href="https://github.com/krishna000627-pixel" target="_blank" rel="noopener">GitHub ↗</a>
-          <button class="btn btn-ghost" id="heroUploadBtn">Upload Photos</button>
+          <a class="btn btn-primary" href="#work">Explore 21 Shipped Apps ↓</a>
+          <a class="btn btn-ghost" href="https://orcid.org/0009-0005-4562-8883" target="_blank" rel="noopener">ORCID Research ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/krishna000627-pixel" target="_blank" rel="noopener">GitHub Profile ↗</a>
         </div>
       </div>
 
-      <div class="avatar-card">
-        <div class="avatar-frame" id="avatarFrame" title="Click to upload your profile photo">
-          <div class="avatar-monogram" id="avatarFallback">
-            <span>KT</span>
-            <small>Tap to add<br/>your photo</small>
-          </div>
-          <img id="avatarImg" class="hidden" alt="Krishna Tiwari profile photo" />
-          <div class="avatar-overlay" id="avatarOverlay">Upload Photo</div>
-        </div>
-        <div class="avatar-caption">Saved locally in your browser</div>
+      <div class="hero-art-wrap">
+        <img src="./assets/hero-art.jpg" alt="Obsidian astrolabe sculpture" />
       </div>
     </div>
 
-    <div class="metrics">
-      <div class="metric">
-        <div class="metric-val">20</div>
-        <div class="metric-label">Shipped Apps</div>
-      </div>
-      <div class="metric">
-        <div class="metric-val">49k+</div>
-        <div class="metric-label">LOC in QuestBlock Flagship</div>
-      </div>
-      <div class="metric">
-        <div class="metric-val">141</div>
-        <div class="metric-label">TileDeck QS Tiles</div>
-      </div>
-      <div class="metric">
-        <div class="metric-val">93.3%→0%</div>
-        <div class="metric-label">LLM Refusal Drop (n=3)</div>
-      </div>
+    <div class="metrics" id="metricsStrip">
+      <div class="metric"><div class="metric-val">21</div><div class="metric-label">Apps</div></div>
+      <div class="metric"><div class="metric-val">49k+</div><div class="metric-label">LOC</div></div>
+      <div class="metric"><div class="metric-val">141</div><div class="metric-label">QS Tiles</div></div>
+      <div class="metric"><div class="metric-val">93→0%</div><div class="metric-label">Refusal Drop</div></div>
     </div>
   </section>
 
-  <!-- WORK -->
   <section id="work">
     <div class="sec-head">
       <div>
         <div class="sec-kicker">Selected Portfolio</div>
-        <h2>Flagships, New Releases &amp; Vault</h2>
+        <h2>Shipped Apps &amp; Research</h2>
       </div>
-      <p class="sec-desc">All screenshots, bespoke editorial covers &amp; research figures are bundled locally on GitHub Pages. Tap any card to inspect architecture, or add extra photos in-browser.</p>
+      <p class="sec-desc">Real captures across every active build — tap any card to inspect architecture, stack, and full-screen screenshots.</p>
     </div>
 
     <div class="toolbar">
       <div class="filters" id="filters"></div>
       <div class="search-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input type="search" id="searchInput" placeholder="Search projects, stack..." aria-label="Search projects" />
+        <input type="search" id="searchInput" placeholder="Search apps, stack..." aria-label="Search projects" />
       </div>
     </div>
 
@@ -715,19 +573,17 @@
     <div class="grid" id="projectGrid"></div>
   </section>
 
-  <!-- CONTACT SHEET -->
   <section id="photos" class="reveal">
     <div class="sec-head">
       <div>
         <div class="sec-kicker">Visual Index</div>
-        <h2>Screenshot &amp; Artwork Contact Sheet</h2>
+        <h2>Screenshot Gallery</h2>
       </div>
-      <p class="sec-desc">A visual strip across real Android captures, bespoke editorial art, LocalLift studio demos, and LLM safety research figures.</p>
+      <p class="sec-desc">Real mobile UI captures and research figures — tap any frame to inspect fullscreen.</p>
     </div>
     <div class="contact-sheet" id="contactSheet"></div>
   </section>
 
-  <!-- HOW I BUILD -->
   <section id="pipeline" class="reveal">
     <div class="sec-head">
       <div>
@@ -745,12 +601,12 @@
       <div class="pipe-step">
         <div class="pipe-num">02 / BUILD</div>
         <h4>GitHub Actions CI</h4>
-        <p>Push to <code>main</code> triggers Gradle + libsodium-encrypted keystore signing (<code>KEYSTORE_BASE64</code>).</p>
+        <p>Push to <code>main</code> triggers Gradle + encrypted keystore signing (<code>KEYSTORE_BASE64</code>).</p>
       </div>
       <div class="pipe-step">
-        <div class="pipe-num">03 / MANAGE</div>
-        <h4>App Hub Control Plane</h4>
-        <p>Own Android app tracks build history, parses CI error cards, monitors installed vs latest tags, and deploys zips.</p>
+        <div class="pipe-num">03 / PUBLISH</div>
+        <h4>Atelier &amp; App Hub</h4>
+        <p>Manage CI builds, silent Android 12+ updates, and ZIP screenshot pushes live into <code>apps.json</code>.</p>
       </div>
       <div class="pipe-step">
         <div class="pipe-num">04 / SHIP</div>
@@ -760,25 +616,13 @@
     </div>
   </section>
 
-  <!-- ARCHIVE -->
-  <section id="archive" class="reveal">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">Beyond the Highlights</div>
-        <h2>More Original Builds &amp; Lineage</h2>
-      </div>
-      <p class="sec-desc">Additional working apps and tools across the 87-repo history (excluding upstream mirrors &amp; empty stubs).</p>
-    </div>
-    <div class="archive-wrap" id="archiveList"></div>
-  </section>
-
   <footer>
     <span>Krishna Tiwari · Harda, Madhya Pradesh · <a href="https://orcid.org/0009-0005-4562-8883" target="_blank" rel="noopener">ORCID 0009-0005-4562-8883</a></span>
-    <span><a href="https://github.com/krishna000627-pixel" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/krishna000627-pixel/portfolio" target="_blank" rel="noopener">Source</a> · Built from a phone</span>
+    <span><a href="https://github.com/krishna000627-pixel" target="_blank" rel="noopener">GitHub</a> · Powered by <code>apps.json</code> &amp; Atelier</span>
   </footer>
 </main>
 
-<!-- PROJECT DETAIL MODAL -->
+<!-- DETAIL MODAL -->
 <div class="backdrop" id="detailBackdrop">
   <div class="modal" role="dialog" aria-modal="true">
     <div class="modal-head">
@@ -792,104 +636,27 @@
   </div>
 </div>
 
-<!-- PHOTO STUDIO MODAL -->
-<div class="backdrop" id="studioBackdrop">
-  <div class="modal" role="dialog" aria-modal="true" style="width:min(660px,100%);">
-    <div class="modal-head">
-      <div>
-        <div class="sec-kicker" style="margin-bottom:4px;">Photo Studio</div>
-        <h2 style="font-size:1.75rem;">Add Profile Photo &amp; Screenshots</h2>
-      </div>
-      <button class="modal-close" id="studioClose" aria-label="Close">×</button>
-    </div>
-    <div class="modal-body">
-      <div class="studio-box">
-        <h4>1. Profile Portrait</h4>
-        <div class="row-actions">
-          <button class="btn btn-primary" id="studioPickAvatar">Choose Profile Photo</button>
-          <button class="btn btn-ghost hidden" id="studioRemoveAvatar">Remove Photo</button>
-        </div>
-        <p style="font-size:12px;color:var(--muted);">Images are auto-compressed inside your browser and saved in <code>localStorage</code> so they stay when you revisit.</p>
-      </div>
-
-      <div class="studio-box">
-        <h4>2. Upload Project Screenshots</h4>
-        <div class="field">
-          <label for="studioProjectSelect">Target project</label>
-          <select id="studioProjectSelect"></select>
-        </div>
-        <div class="field">
-          <label for="studioCaption">Optional caption</label>
-          <input type="text" id="studioCaption" placeholder="e.g. Home screen dark theme, Reader view..." />
-        </div>
-        <div class="dropzone" id="studioDropzone">
-          <strong>Tap to choose one or multiple photos</strong>
-          <span>PNG, JPG, WebP · Auto-resized for crisp local preview</span>
-        </div>
-      </div>
-
-      <div class="studio-box">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-          <h4>3. Your Uploaded Photos (<span id="customCount">0</span>)</h4>
-          <button class="btn btn-ghost" id="studioExportBtn" style="padding:6px 12px;font-size:11.5px;">Export JSON</button>
-        </div>
-        <div id="customGallery" class="custom-list"></div>
-        <div class="row-actions">
-          <button class="btn btn-ghost" id="clearAllBtn" style="padding:7px 12px;font-size:12px;color:var(--danger);border-color:rgba(252,165,165,0.28);">Clear All Uploaded Photos</button>
-          <span id="clearConfirmBox" class="hidden" style="display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--danger);">
-            Sure?
-            <button class="btn" id="clearYesBtn" style="padding:5px 11px;background:var(--danger);color:#09090b;font-size:11.5px;">Yes, delete</button>
-            <button class="btn btn-ghost" id="clearNoBtn" style="padding:5px 11px;font-size:11.5px;">Cancel</button>
-          </span>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- LIGHTBOX -->
+<!-- CLEAN FULL-BLEED LIGHTBOX -->
 <div class="lightbox" id="lightbox">
-  <button class="modal-close lb-close" id="lbClose" aria-label="Close">×</button>
-  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
-  <div class="lb-img-wrap"><img id="lbImg" alt="" /></div>
-  <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
-  <div class="lb-bar">
-    <span id="lbCaption"></span>
-    <span id="lbCounter" style="color:var(--muted);"></span>
-    <button class="btn btn-ghost hidden" id="lbDeleteBtn" style="padding:5px 11px;font-size:11.5px;color:var(--danger);border-color:rgba(252,165,165,0.3);">Delete photo</button>
+  <div class="lb-top">
+    <span class="lb-counter" id="lbCounter">1 / 1</span>
+    <button class="modal-close" id="lbClose" aria-label="Close">×</button>
   </div>
+  <div class="lb-stage">
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <img id="lbImg" alt="" />
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+  </div>
+  <div class="lb-bottom" id="lbCaption"></div>
 </div>
 
-<input type="file" id="avatarInput" accept="image/*" class="hidden" />
-<input type="file" id="projectPhotoInput" accept="image/*" multiple class="hidden" />
 <div class="toast" id="toast"></div>
 
 <script>
 (() => {
-
-
   let PROJECTS = [];
-  let ARCHIVE = [];
-  let STORE_OWNER = "krishna000627-pixel";
-  let SITE_AVATAR_URL = "";
-
-  const BP_ICONS = {
-    mindmap: `<svg viewBox="0 0 48 48" fill="none" stroke="#f9a8d4" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="24" r="6" fill="rgba(249,168,212,.16)"/><circle cx="10" cy="12" r="3.5"/><circle cx="38" cy="12" r="3.5"/><circle cx="10" cy="36" r="3.5"/><circle cx="38" cy="36" r="3.5"/><path d="M19 20l-6-5M29 20l6-5M19 28l-6 5M29 28l6 5" opacity=".7"/></svg>`,
-    book: `<svg viewBox="0 0 48 48" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"><path d="M8 10h12a4 4 0 0 1 4 4v26a4 4 0 0 0-4-4H8V10zM40 10H28a4 4 0 0 0-4 4v26a4 4 0 0 1 4-4h12V10z"/></svg>`,
-    bolt: `<svg viewBox="0 0 48 48" fill="none" stroke="#facc15" stroke-width="2" stroke-linejoin="round"><path d="M27 6L11 27h12l-2 15 16-21H25l2-15z" fill="rgba(250,204,21,.15)"/></svg>`,
-    shield: `<svg viewBox="0 0 48 48" fill="none" stroke="#86efac" stroke-width="2" stroke-linejoin="round"><path d="M24 6l15 6v11c0 10-6.5 16.5-15 19-8.5-2.5-15-9-15-19V12l15-6z" fill="rgba(134,239,172,.09)"/><path d="M18 24l4 4 8-8" stroke-linecap="round"/></svg>`,
-    layout: `<svg viewBox="0 0 48 48" fill="none" stroke="#e8c589" stroke-width="2"><rect x="6" y="8" width="36" height="32" rx="4"/><path d="M6 17h36M19 17v23"/></svg>`
-  };
-
-  const STORE_AVATAR = "kt_portfolio_avatar_v1";
-  const STORE_PHOTOS = "kt_portfolio_custom_photos_v1";
-  const loadJSON = (k, fb) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? fb; } catch { return fb; } };
-  const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { toast("Browser storage full — remove a few photos first."); return false; } };
-
-  let customPhotos = loadJSON(STORE_PHOTOS, []);
   let activeFilter = "All";
   let searchQuery = "";
-  let pendingTargetProjectId = PROJECTS[0].id;
   let lbItems = [];
   let lbIndex = 0;
 
@@ -902,57 +669,7 @@
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
-  }
-
-  function getProjectPhotos(p) {
-    const mine = customPhotos
-      .filter(x => x.projectId === p.id)
-      .map(x => ({ url: x.dataUrl, cap: x.cap || (p.title + " — Uploaded"), wide: !!x.wide, customId: x.id }));
-    return [...mine, ...p.photos];
-  }
-
-  function compressImage(file, maxW = 1080, quality = 0.78) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onerror = reject;
-      reader.onload = () => {
-        const img = new Image();
-        img.onerror = reject;
-        img.onload = () => {
-          let { width: w, height: h } = img;
-          const wide = w >= h;
-          if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
-          if (h > 1400) { w = Math.round(w * (1400 / h)); h = 1400; }
-          const cv = document.createElement("canvas");
-          cv.width = w; cv.height = h;
-          cv.getContext("2d").drawImage(img, 0, 0, w, h);
-          resolve({ dataUrl: cv.toDataURL("image/jpeg", quality), wide });
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  window.__imgErr = img => {
-    const box = document.createElement("div");
-    box.className = "img-fallback";
-    box.textContent = "Image unavailable";
-    img.replaceWith(box);
-  };
-
-  function renderAvatar() {
-    const data = localStorage.getItem(STORE_AVATAR) || SITE_AVATAR_URL;
-    $("#avatarImg").classList.toggle("hidden", !data);
-    $("#avatarFallback").classList.toggle("hidden", !!data);
-    $("#studioRemoveAvatar").classList.toggle("hidden", !localStorage.getItem(STORE_AVATAR));
-    if (data) {
-      $("#avatarImg").src = data;
-      $("#avatarOverlay").textContent = "Change Photo";
-    } else {
-      $("#avatarOverlay").textContent = "Upload Photo";
-    }
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
   }
 
   const FILTER_LIST = ["All", "New Dec '26", "Flagships", "AI & Research", "Android Utilities", "Web & Studios", "Private Vault"];
@@ -966,6 +683,7 @@
   function renderFilters() {
     $("#filters").innerHTML = FILTER_LIST.map(f => {
       const cnt = PROJECTS.filter(p => matchesFilter(p, f)).length;
+      if (f !== "All" && cnt === 0) return "";
       return `<button class="pill ${activeFilter === f ? "active" : ""}" data-filter="${esc(f)}">${esc(f)}<span class="cnt">${cnt}</span></button>`;
     }).join("");
     $("#filters").querySelectorAll(".pill").forEach(btn => {
@@ -977,20 +695,12 @@
     });
   }
 
-  function blueprintHTML(p) {
-    return `<div class="blueprint" style="--bp-glow:${p.bpGlow || 'rgba(232,197,137,0.16)'}">
-      ${BP_ICONS[p.bpIcon || "layout"]}
-      <div class="bp-label">${esc(p.title)}</div>
-      <div class="bp-sub">${esc(p.bpSub || "Add screenshot to showcase")}</div>
-    </div>`;
-  }
-
   function renderProjects() {
     const q = searchQuery.trim().toLowerCase();
     const list = PROJECTS.filter(p => {
       if (!matchesFilter(p, activeFilter)) return false;
       if (!q) return true;
-      return (p.title + " " + p.tagline + " " + p.stack.join(" ") + " " + p.category).toLowerCase().includes(q);
+      return (p.title + " " + p.tagline + " " + (p.stack || []).join(" ") + " " + p.category).toLowerCase().includes(q);
     });
 
     const showFlagships = activeFilter === "All" && !q;
@@ -998,23 +708,23 @@
     const regular = showFlagships ? list.filter(p => !p.flagship) : list;
 
     $("#flagships").innerHTML = flagships.map(p => {
-      const photos = getProjectPhotos(p);
+      const photos = p.photos || [];
+      const firstWide = photos[0] && photos[0].wide;
       let mediaClass = "flagship-media";
       let media = "";
-      if (photos.length >= 3 && !photos[0].wide) {
-        mediaClass += " padded";
-        media = `<div class="phone-trio">${photos.slice(0, 3).map(ph => `<div class="phone-shot"><img loading="lazy" src="${ph.url}" alt="${esc(ph.cap)}" onerror="window.__imgErr(this)"></div>`).join("")}</div>`;
+      if (firstWide) {
+        mediaClass += " edge";
+        media = `<img class="cover-full" loading="lazy" src="${photos[0].url}" alt="${esc(photos[0].cap)}">`;
+      } else if (photos.length >= 3) {
+        media = `<div class="phone-trio">${photos.slice(0, 3).map(ph => `<div class="phone-shot"><img loading="lazy" src="${ph.url}" alt="${esc(ph.cap)}"></div>`).join("")}</div>`;
       } else if (photos.length >= 1) {
-        media = `<img class="cover-full" loading="lazy" src="${photos[0].url}" alt="${esc(photos[0].cap)}" onerror="window.__imgErr(this)">`;
-      } else {
-        media = blueprintHTML(p);
+        media = `<div class="phone-trio">${photos.slice(0, 2).map(ph => `<div class="phone-shot ${photos.length === 1 ? 'solo' : ''}"><img loading="lazy" src="${ph.url}" alt="${esc(ph.cap)}"></div>`).join("")}</div>`;
       }
 
       return `<article class="flagship-card" data-open="${p.id}">
         <div class="${mediaClass}">
-          ${photos.length ? `<span class="badge-photo">${photos.length} photo${photos.length>1?"s":""}</span>` : ""}
+          ${photos.length ? `<span class="badge-photo">${photos.length} screenshot${photos.length > 1 ? "s" : ""}</span>` : ""}
           ${media}
-          <button class="card-add-btn" data-upload="${p.id}">+ Photo</button>
         </div>
         <div class="flagship-body">
           <div>
@@ -1025,10 +735,10 @@
             </div>
             <h3 class="card-title">${esc(p.title)}</h3>
             <p class="card-sub">${esc(p.tagline)}</p>
-            <div class="tech-row">${p.stack.slice(0, 5).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+            <div class="tech-row">${(p.stack || []).slice(0, 5).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
           </div>
           <div class="card-foot">
-            <span>Inspect architecture &amp; photos</span>
+            <span>Inspect architecture &amp; screenshots</span>
             <span>Open →</span>
           </div>
         </div>
@@ -1036,26 +746,20 @@
     }).join("");
 
     if (!flagships.length && !regular.length) {
-      $("#projectGrid").innerHTML = `<div class="empty-state">No projects match "<strong>${esc(searchQuery)}</strong>". Try clearing the search.</div>`;
+      $("#projectGrid").innerHTML = `<div class="empty-state">No apps match "<strong>${esc(searchQuery)}</strong>".</div>`;
     } else {
       $("#projectGrid").innerHTML = regular.map(p => {
-        const photos = getProjectPhotos(p);
-        let mediaClass = "card-media";
-        let mediaInner = "";
-        if (photos.length === 0) {
-          mediaInner = blueprintHTML(p);
-        } else if (!photos[0].wide && photos.length >= 2) {
-          mediaClass += " portrait-bg";
-          mediaInner = photos.slice(0, 2).map(ph => `<img loading="lazy" src="${ph.url}" alt="${esc(ph.cap)}" onerror="window.__imgErr(this)">`).join("");
-        } else {
-          mediaInner = `<img loading="lazy" src="${photos[0].url}" alt="${esc(photos[0].cap)}" onerror="window.__imgErr(this)">`;
-        }
+        const photos = p.photos || [];
+        const firstWide = photos[0] && photos[0].wide;
+        const mediaClass = firstWide ? "card-media" : "card-media portrait-bg";
+        const mediaInner = firstWide
+          ? `<img loading="lazy" src="${photos[0].url}" alt="${esc(photos[0].cap)}">`
+          : photos.slice(0, 2).map(ph => `<img loading="lazy" src="${ph.url}" alt="${esc(ph.cap)}">`).join("");
 
         return `<article class="card" data-open="${p.id}">
           <div class="${mediaClass}">
             ${photos.length ? `<span class="badge-photo">${photos.length}</span>` : ""}
             ${mediaInner}
-            <button class="card-add-btn" data-upload="${p.id}">+ Photo</button>
           </div>
           <div class="card-body">
             <div class="meta-row">
@@ -1075,81 +779,31 @@
     }
 
     document.querySelectorAll("[data-open]").forEach(el => {
-      el.addEventListener("click", e => {
-        if (e.target.closest("[data-upload]")) return;
-        openDetail(el.dataset.open);
-      });
-    });
-    document.querySelectorAll("[data-upload]").forEach(btn => {
-      btn.addEventListener("click", e => {
-        e.stopPropagation();
-        pendingTargetProjectId = btn.dataset.upload;
-        $("#projectPhotoInput").click();
-      });
+      el.addEventListener("click", () => openDetail(el.dataset.open));
     });
   }
 
   function renderContactSheet() {
     const items = [];
-    customPhotos.forEach(cp => {
-      const p = PROJECTS.find(x => x.id === cp.projectId);
-      items.push({ url: cp.dataUrl, cap: cp.cap || (p ? p.title : "Uploaded"), wide: !!cp.wide, customId: cp.id });
+    PROJECTS.forEach(p => {
+      if (p.photos && p.photos[0]) items.push(p.photos[0]);
+      if (p.photos && p.photos[1] && p.flagship) items.push(p.photos[1]);
     });
-    const picks = [
-      ["vellum-journal", 1], ["calmread", 3], ["swarkatha", 1], ["swarkatha", 3],
-      ["flownode", 1], ["tiledeck", 1], ["ashwa", 1], ["ashwa", 2],
-      ["sentinel", 1], ["sleeptimer", 0], ["trackit", 0], ["novelscraper", 0],
-      ["apphub", 0], ["questblock", 0], ["llm-boundaries", 0], ["aria-reply", 0],
-      ["appboundry", 0], ["bgbrowser", 0], ["gscholar", 0], ["locallift", 0], ["myne", 0]
-    ];
-    picks.forEach(([id, idx]) => {
-      const p = PROJECTS.find(x => x.id === id);
-      if (p && p.photos[idx]) items.push(p.photos[idx]);
-    });
-
     $("#contactSheet").innerHTML = items.map((ph, i) => `
       <div class="cs-item ${ph.wide ? "wide" : ""}" data-cs="${i}">
-        <img loading="lazy" src="${ph.url}" alt="${esc(ph.cap)}" onerror="window.__imgErr(this)">
-        <div class="cs-cap">${ph.customId ? "★ " : ""}${esc(ph.cap)}</div>
+        <img loading="lazy" src="${ph.url}" alt="${esc(ph.cap)}">
+        <div class="cs-cap">${esc(ph.cap)}</div>
       </div>
     `).join("");
-
     $("#contactSheet").querySelectorAll("[data-cs]").forEach(el => {
       el.addEventListener("click", () => openLightbox(items, Number(el.dataset.cs)));
     });
   }
 
-  function renderArchive() {
-    const sec = document.getElementById("archive");
-    const navLink = document.querySelector('a[href="#archive"]');
-    if (!ARCHIVE.length) {
-      if (sec) sec.classList.add("hidden");
-      if (navLink) navLink.classList.add("hidden");
-      return;
-    }
-    if (sec) sec.classList.remove("hidden");
-    if (navLink) navLink.classList.remove("hidden");
-    $("#archiveList").innerHTML =
-      `<div class="archive-row head"><div>Project</div><div>Status</div><div>What it does</div><div style="text-align:right;">Stack</div></div>` +
-      ARCHIVE.map(item => {
-        const [name, url, status, desc, stack] = Array.isArray(item)
-          ? item
-          : [item.name, item.url, item.status, item.desc, item.stack];
-        return `
-        <div class="archive-row">
-          <a class="archive-name" href="${esc(url)}" target="_blank" rel="noopener">${esc(name)} ↗</a>
-          <div><span class="badge">${esc(status)}</span></div>
-          <div class="archive-desc">${esc(desc)}</div>
-          <div class="archive-meta">${esc(stack)}</div>
-        </div>
-      `;
-      }).join("");
-  }
-
   function openDetail(id) {
     const p = PROJECTS.find(x => x.id === id);
     if (!p) return;
-    const photos = getProjectPhotos(p);
+    const photos = p.photos || [];
     $("#detailMeta").innerHTML = `
       ${p.isNew ? `<span class="badge badge-new">NEW · DEC 28</span>` : ""}
       <span class="badge ${p.visibility === "public" ? "badge-pub" : "badge-priv"}">${p.visibility.toUpperCase()}</span>
@@ -1159,47 +813,37 @@
     $("#detailTitle").textContent = p.title;
     $("#detailBody").innerHTML = `
       <p style="font-size:15px;color:var(--ink-dim);line-height:1.65;">${esc(p.summary)}</p>
-
       <div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
-          <div class="sec-kicker" style="margin:0;">Screenshots &amp; Media (${photos.length})</div>
-          <button class="btn btn-ghost" id="detailAddPhotoBtn" style="padding:6px 12px;font-size:12px;color:var(--accent);border-color:rgba(232,197,137,0.35);">+ Upload Screenshot</button>
-        </div>
-        ${photos.length
-          ? `<div class="gallery-strip">${photos.map((ph, i) => `
-              <div class="gal-thumb ${ph.wide ? "wide" : ""}" data-gal="${i}">
-                ${ph.customId ? `<span class="gal-tag">YOURS</span>` : ""}
-                <img loading="lazy" src="${ph.url}" alt="${esc(ph.cap)}" onerror="window.__imgErr(this)">
-              </div>
-            `).join("")}</div>`
-          : `<div style="border-radius:14px;overflow:hidden;border:1px solid var(--border);height:190px;">${blueprintHTML(p)}</div>`
-        }
+        <div class="sec-kicker" style="margin-bottom:10px;">Screenshots (${photos.length})</div>
+        <div class="gallery-strip">${photos.map((ph, i) => `
+          <div class="gal-thumb ${ph.wide ? "wide" : ""}" data-gal="${i}">
+            <img loading="lazy" src="${ph.url}" alt="${esc(ph.cap)}">
+          </div>
+        `).join("")}</div>
       </div>
-
       <div>
         <div class="sec-kicker" style="margin-bottom:10px;">How It Works</div>
         <ul class="steps-list">
-          ${p.howItWorks.map((s, i) => `<li><span class="step-i">0${i+1}</span><span>${esc(s)}</span></li>`).join("")}
+          ${(p.howItWorks || []).map((s, i) => `<li><span class="step-i">0${i+1}</span><span>${esc(s)}</span></li>`).join("")}
         </ul>
       </div>
-
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:12px;border-top:1px solid var(--border);">
-        <div class="tech-row" style="margin:0;">${p.stack.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+        <div class="tech-row" style="margin:0;">${(p.stack || []).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-ghost" data-copy="${esc(p.repoUrl)}" style="padding:8px 13px;font-size:12px;">Copy URL</button>
           <a class="btn btn-primary" href="${esc(p.repoUrl)}" target="_blank" rel="noopener" style="padding:8px 14px;font-size:12.5px;">View on GitHub ↗</a>
         </div>
       </div>
     `;
-
-    $("#detailAddPhotoBtn").addEventListener("click", () => {
-      pendingTargetProjectId = p.id;
-      $("#projectPhotoInput").click();
-    });
     $("#detailBody").querySelectorAll("[data-gal]").forEach(el => {
       el.addEventListener("click", () => openLightbox(photos, Number(el.dataset.gal)));
     });
-    $("#detailBody").querySelectorAll("[data-copy]").forEach(bindCopy);
+    $("#detailBody").querySelectorAll("[data-copy]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(btn.dataset.copy); toast("Copied URL"); }
+        catch { toast(btn.dataset.copy); }
+      });
+    });
     $("#detailBackdrop").classList.add("open");
   }
 
@@ -1214,202 +858,50 @@
     $("#lbImg").src = it.url;
     $("#lbCaption").textContent = it.cap || "";
     $("#lbCounter").textContent = `${lbIndex + 1} / ${lbItems.length}`;
-    $("#lbDeleteBtn").classList.toggle("hidden", !it.customId);
-    $("#lbPrev").classList.toggle("hidden", lbItems.length <= 1);
-    $("#lbNext").classList.toggle("hidden", lbItems.length <= 1);
+    $("#lbPrev").style.display = lbItems.length <= 1 ? "none" : "inline-flex";
+    $("#lbNext").style.display = lbItems.length <= 1 ? "none" : "inline-flex";
   }
   $("#lbPrev").addEventListener("click", () => { lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length; updateLightbox(); });
   $("#lbNext").addEventListener("click", () => { lbIndex = (lbIndex + 1) % lbItems.length; updateLightbox(); });
   $("#lbClose").addEventListener("click", () => $("#lightbox").classList.remove("open"));
-  $("#lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") $("#lightbox").classList.remove("open"); });
-  $("#lbDeleteBtn").addEventListener("click", () => {
-    const it = lbItems[lbIndex];
-    if (!it?.customId) return;
-    customPhotos = customPhotos.filter(x => x.id !== it.customId);
-    saveJSON(STORE_PHOTOS, customPhotos);
-    lbItems.splice(lbIndex, 1);
-    refreshAll();
-    toast("Photo removed");
-    if (!lbItems.length) $("#lightbox").classList.remove("open");
-    else { lbIndex %= lbItems.length; updateLightbox(); }
-  });
-
-  function renderStudio() {
-    $("#studioProjectSelect").innerHTML = PROJECTS.map(p =>
-      `<option value="${p.id}" ${p.id === pendingTargetProjectId ? "selected" : ""}>${esc(p.title)} (${p.visibility})</option>`
-    ).join("");
-    $("#customCount").textContent = customPhotos.length;
-    if (!customPhotos.length) {
-      $("#customGallery").innerHTML = `<div style="grid-column:1/-1;font-size:12.5px;color:var(--muted);">No custom screenshots uploaded yet.</div>`;
-    } else {
-      $("#customGallery").innerHTML = customPhotos.map(cp => `
-        <div class="custom-tile" title="${esc(cp.cap || cp.projectId)}">
-          <img src="${cp.dataUrl}" alt="">
-          <button class="custom-del" data-del-cp="${cp.id}" aria-label="Delete">×</button>
-        </div>
-      `).join("");
-      $("#customGallery").querySelectorAll("[data-del-cp]").forEach(b => {
-        b.addEventListener("click", () => {
-          customPhotos = customPhotos.filter(x => x.id !== b.dataset.delCp);
-          saveJSON(STORE_PHOTOS, customPhotos);
-          refreshAll();
-          toast("Deleted uploaded photo");
-        });
-      });
-    }
-  }
-
-  function openStudio(projectId) {
-    if (projectId) pendingTargetProjectId = projectId;
-    renderStudio();
-    $("#clearConfirmBox").classList.add("hidden");
-    $("#studioBackdrop").classList.add("open");
-  }
-
-  function refreshAll() { renderAvatar(); renderProjects(); renderContactSheet(); renderStudio(); }
-
-  $("#avatarInput").addEventListener("change", async e => {
-    const file = e.target.files?.[0];
-    e.target.value = "";
-    if (!file) return;
-    try {
-      const { dataUrl } = await compressImage(file, 640, 0.84);
-      try {
-        localStorage.setItem(STORE_AVATAR, dataUrl);
-        renderAvatar();
-        toast("Profile photo updated!");
-      } catch { toast("Image too large for browser storage."); }
-    } catch { toast("Could not read that image."); }
-  });
-
-  $("#projectPhotoInput").addEventListener("change", async e => {
-    const files = [...(e.target.files || [])];
-    e.target.value = "";
-    if (!files.length) return;
-    const cap = $("#studioCaption").value.trim();
-    const target = pendingTargetProjectId || PROJECTS[0].id;
-    let added = 0;
-    for (const file of files) {
-      try {
-        const { dataUrl, wide } = await compressImage(file, 1000, 0.78);
-        customPhotos.unshift({
-          id: "cp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-          projectId: target, dataUrl,
-          cap: cap || file.name.replace(/\.[^.]+$/, ""), wide
-        });
-        added++;
-      } catch {}
-    }
-    if (added && saveJSON(STORE_PHOTOS, customPhotos)) {
-      $("#studioCaption").value = "";
-      refreshAll();
-      if ($("#detailBackdrop").classList.contains("open")) openDetail(target);
-      toast(`Added ${added} photo${added>1?"s":""} to ${PROJECTS.find(x=>x.id===target)?.title || target}`);
-    }
-  });
-
-  function bindCopy(btn) {
-    btn.addEventListener("click", async () => {
-      const txt = btn.dataset.copy;
-      try { await navigator.clipboard.writeText(txt); toast("Copied: " + txt); }
-      catch { toast(txt); }
-    });
-  }
-  document.querySelectorAll("[data-copy]").forEach(bindCopy);
-
-  $("#searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderProjects(); });
-  $("#openStudioBtn").addEventListener("click", () => openStudio());
-  $("#heroUploadBtn").addEventListener("click", () => openStudio());
-  $("#avatarFrame").addEventListener("click", () => $("#avatarInput").click());
-  $("#studioPickAvatar").addEventListener("click", () => $("#avatarInput").click());
-  $("#studioRemoveAvatar").addEventListener("click", () => {
-    localStorage.removeItem(STORE_AVATAR);
-    renderAvatar();
-    toast("Profile photo removed");
-  });
-  $("#studioProjectSelect").addEventListener("change", e => pendingTargetProjectId = e.target.value);
-  $("#studioDropzone").addEventListener("click", () => {
-    pendingTargetProjectId = $("#studioProjectSelect").value;
-    $("#projectPhotoInput").click();
-  });
-  $("#clearAllBtn").addEventListener("click", () => {
-    if (!customPhotos.length) { toast("Nothing to clear"); return; }
-    $("#clearConfirmBox").classList.remove("hidden");
-  });
-  $("#clearNoBtn").addEventListener("click", () => $("#clearConfirmBox").classList.add("hidden"));
-  $("#clearYesBtn").addEventListener("click", () => {
-    customPhotos = [];
-    saveJSON(STORE_PHOTOS, customPhotos);
-    $("#clearConfirmBox").classList.add("hidden");
-    refreshAll();
-    toast("All uploaded photos cleared");
-  });
-  $("#studioExportBtn").addEventListener("click", () => {
-    const payload = JSON.stringify({ avatar: localStorage.getItem(STORE_AVATAR), customPhotos }, null, 2);
-    const blob = new Blob([payload], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "krishna-portfolio-photos.json";
-    a.click();
-    URL.revokeObjectURL(a.href);
-    toast("Exported krishna-portfolio-photos.json");
-  });
-
   $("#detailClose").addEventListener("click", () => $("#detailBackdrop").classList.remove("open"));
   $("#detailBackdrop").addEventListener("click", e => { if (e.target.id === "detailBackdrop") $("#detailBackdrop").classList.remove("open"); });
-  $("#studioClose").addEventListener("click", () => $("#studioBackdrop").classList.remove("open"));
-  $("#studioBackdrop").addEventListener("click", e => { if (e.target.id === "studioBackdrop") $("#studioBackdrop").classList.remove("open"); });
+  $("#searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderProjects(); });
 
   window.addEventListener("keydown", e => {
     if (e.key === "Escape") {
       $("#lightbox").classList.remove("open");
       $("#detailBackdrop").classList.remove("open");
-      $("#studioBackdrop").classList.remove("open");
     } else if ($("#lightbox").classList.contains("open")) {
       if (e.key === "ArrowLeft") $("#lbPrev").click();
       if (e.key === "ArrowRight") $("#lbNext").click();
     }
   });
 
-  // Scroll reveal
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
   }, { threshold: 0.08 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-  function renderMetrics(metrics) {
-    if (!Array.isArray(metrics) || !metrics.length) return;
-    const box = document.querySelector(".metrics");
-    if (!box) return;
-    box.innerHTML = metrics.slice(0, 4).map(m => `
-      <div class="metric">
-        <div class="metric-val">${esc(m.value)}</div>
-        <div class="metric-label">${esc(m.label)}</div>
-      </div>
-    `).join("");
-  }
-
-  async function bootCatalog() {
+  async function boot() {
     try {
       const res = await fetch("./data/apps.json?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
       PROJECTS = Array.isArray(data.projects) ? data.projects : [];
-      ARCHIVE = Array.isArray(data.archive) ? data.archive : [];
-      SITE_AVATAR_URL = (data.profile && data.profile.avatarUrl) || "";
-      if (PROJECTS.length) pendingTargetProjectId = PROJECTS[0].id;
-      renderMetrics(data.metrics);
+      if (Array.isArray(data.metrics) && data.metrics.length) {
+        $("#metricsStrip").innerHTML = data.metrics.slice(0, 4).map(m => `
+          <div class="metric"><div class="metric-val">${esc(m.value)}</div><div class="metric-label">${esc(m.label)}</div></div>
+        `).join("");
+      }
     } catch (err) {
-      $("#projectGrid").innerHTML = `<div class="empty-state">Could not load <code>./data/apps.json</code> (${esc(err.message)}). Serve via HTTP/GitHub Pages or refresh.</div>`;
+      $("#projectGrid").innerHTML = `<div class="empty-state">Could not load <code>./data/apps.json</code> (${esc(err.message)}).</div>`;
     }
-    renderAvatar();
     renderFilters();
     renderProjects();
     renderContactSheet();
-    renderArchive();
   }
-
-  bootCatalog();
+  boot();
 })();
 </script>
 </body>
