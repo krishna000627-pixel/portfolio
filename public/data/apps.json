@@ -39,7 +39,7 @@
       "tagline": "Editorial Dark Obsidian personal App Store + AI & ZIP publisher synced live with this portfolio.",
       "category": "Flagships",
       "visibility": "private",
-      "stats": "v1.4.0 · Kotlin · Cached Git API",
+      "stats": "v1.5.0 · Kotlin · Cached Git API",
       "repoUrl": "https://github.com/krishna000627-pixel/krishna-store",
       "stack": [
         "Kotlin",
@@ -77,7 +77,9 @@
           "cap": "Atelier — GitHub & AI Settings",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/atelier.jpg",
+      "iconUrl": "./assets/icons/atelier.png"
     },
     {
       "id": "vellum-journal",
@@ -126,7 +128,8 @@
           "wide": false
         }
       ],
-      "bannerUrl": "./assets/covers/vellum-hero.jpg"
+      "bannerUrl": "./assets/covers/vellum-hero.jpg",
+      "iconUrl": "./assets/icons/vellum-journal.png"
     },
     {
       "id": "calmread",
@@ -190,7 +193,8 @@
           "wide": false
         }
       ],
-      "bannerUrl": "./assets/covers/calmread.jpg"
+      "bannerUrl": "./assets/covers/calmread.jpg",
+      "iconUrl": "./assets/icons/calmread.png"
     },
     {
       "id": "swarkatha",
@@ -253,7 +257,8 @@
           "wide": false
         }
       ],
-      "bannerUrl": "./assets/covers/swarkatha.jpg"
+      "bannerUrl": "./assets/covers/swarkatha.jpg",
+      "iconUrl": "./assets/icons/swarkatha.png"
     },
     {
       "id": "questblock",
@@ -326,7 +331,8 @@
           "wide": false
         }
       ],
-      "bannerUrl": "./assets/showcase/themes-hero.png"
+      "bannerUrl": "./assets/showcase/themes-hero.png",
+      "iconUrl": "./assets/icons/questblock.png"
     },
     {
       "id": "llm-boundaries",
@@ -372,7 +378,8 @@
           "cap": "Figure 3 — Decomposition Depth Scaling Paradox",
           "wide": true
         }
-      ]
+      ],
+      "bannerUrl": "./assets/showcase/llm-fig4_empirical_results.jpg"
     },
     {
       "id": "flownode",
@@ -419,7 +426,8 @@
           "wide": false
         }
       ],
-      "bannerUrl": "./assets/covers/flownode.jpg"
+      "bannerUrl": "./assets/covers/flownode.jpg",
+      "iconUrl": "./assets/icons/flownode.png"
     },
     {
       "id": "tiledeck",
@@ -461,7 +469,8 @@
           "wide": false
         }
       ],
-      "bannerUrl": "./assets/covers/tiledeck.jpg"
+      "bannerUrl": "./assets/covers/tiledeck.jpg",
+      "iconUrl": "./assets/icons/tiledeck.png"
     },
     {
       "id": "ashwa",
@@ -523,7 +532,8 @@
           "wide": false
         }
       ],
-      "bannerUrl": "./assets/covers/ashwa.jpg"
+      "bannerUrl": "./assets/covers/ashwa.jpg",
+      "iconUrl": "./assets/icons/ashwa.png"
     },
     {
       "id": "apphub",
@@ -598,7 +608,9 @@
           "cap": "App Hub — Silent Update Release Log",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/apphub.jpg",
+      "iconUrl": "./assets/icons/apphub.png"
     },
     {
       "id": "sentinel",
@@ -637,7 +649,8 @@
           "wide": false
         }
       ],
-      "bannerUrl": "./assets/covers/sentinel.jpg"
+      "bannerUrl": "./assets/covers/sentinel.jpg",
+      "iconUrl": "./assets/icons/sentinel.png"
     },
     {
       "id": "aria-reply",
@@ -687,7 +700,9 @@
           "cap": "Aria Reply — Rules & Logs",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/aria-reply.jpg",
+      "iconUrl": "./assets/icons/aria-reply.png"
     },
     {
       "id": "novelscraper",
@@ -726,7 +741,9 @@
           "cap": "NovelScraper — Multi-Source Add Book",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/novelscraper.jpg",
+      "iconUrl": "./assets/icons/novelscraper.png"
     },
     {
       "id": "sleeptimer",
@@ -754,8 +771,20 @@
           "url": "./assets/screens/sleeptimer/01-dial.jpg",
           "cap": "SleepTimer — Starfield 30m Dial",
           "wide": false
+        },
+        {
+          "url": "./assets/screens/sleeptimer/02-settings.jpg",
+          "cap": "SleepTimer — Shizuku & Controls Settings",
+          "wide": false
+        },
+        {
+          "url": "./assets/screens/sleeptimer/03-appearance.jpg",
+          "cap": "SleepTimer — Appearance, Ocean & Fade",
+          "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/sleeptimer.jpg",
+      "iconUrl": "./assets/icons/sleeptimer.png"
     },
     {
       "id": "trackit",
@@ -782,7 +811,9 @@
           "cap": "Trackit — Live RSSI Radar Gauge",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/trackit.jpg",
+      "iconUrl": "./assets/icons/trackit.png"
     },
     {
       "id": "appboundry",
@@ -836,7 +867,9 @@
           "cap": "AppBoundary — Security Options",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/appboundry.jpg",
+      "iconUrl": "./assets/icons/appboundry.png"
     },
     {
       "id": "bgbrowser",
@@ -885,7 +918,9 @@
           "cap": "BgBrowser — Tor & Privacy",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/bgbrowser.jpg",
+      "iconUrl": "./assets/icons/bgbrowser.png"
     },
     {
       "id": "gscholar",
@@ -935,7 +970,9 @@
           "cap": "GScholar — Paper Detail",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/gscholar.jpg",
+      "iconUrl": "./assets/icons/gscholar.png"
     },
     {
       "id": "videowall",
@@ -988,7 +1025,9 @@
           "cap": "VideoWall — Batch Controls",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/videowall.jpg",
+      "iconUrl": "./assets/icons/videowall.png"
     },
     {
       "id": "locallift",
@@ -1035,7 +1074,8 @@
           "cap": "LocalLift Demo — Fitness Studio",
           "wide": true
         }
-      ]
+      ],
+      "bannerUrl": "./assets/showcase/locallift-hero.jpg"
     },
     {
       "id": "myne",
@@ -1087,7 +1127,9 @@
           "cap": "Myne — Reading View",
           "wide": false
         }
-      ]
+      ],
+      "bannerUrl": "./assets/covers/myne.jpg",
+      "iconUrl": "./assets/icons/myne.png"
     }
   ],
   "archive": []
