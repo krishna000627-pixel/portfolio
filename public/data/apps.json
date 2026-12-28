@@ -379,7 +379,8 @@
           "wide": true
         }
       ],
-      "bannerUrl": "./assets/showcase/llm-fig4_empirical_results.jpg"
+      "bannerUrl": "./assets/showcase/llm-fig4_empirical_results.jpg",
+      "iconUrl": "./assets/icons/llm-boundaries.png"
     },
     {
       "id": "flownode",
@@ -1075,7 +1076,8 @@
           "wide": true
         }
       ],
-      "bannerUrl": "./assets/showcase/locallift-hero.jpg"
+      "bannerUrl": "./assets/showcase/locallift-hero.jpg",
+      "iconUrl": "./assets/icons/locallift.png"
     },
     {
       "id": "myne",
