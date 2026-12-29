@@ -11,7 +11,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://krishna000627-pixel.github.io/portfolio/" />
 <meta property="og:title" content="Krishna Tiwari — Android Systems &amp; AI Safety" />
-<meta property="og:description" content="21 shipped Android &amp; AI safety projects — Atelier, Vellum Journal, CalmRead, SwarKatha, QuestBlock, FlowNode, TileDeck &amp; LLM compositional safety research." />
+<meta property="og:description" content="21 shipped apps &amp; 1 AI safety preprint — PageFloat, Atelier, Vellum Journal, CalmRead, SwarKatha, QuestBlock, FlowNode, TileDeck &amp; LLM compositional safety research." />
 <meta property="og:image" content="https://krishna000627-pixel.github.io/portfolio/assets/hero-art.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Krishna Tiwari — Android Systems &amp; AI Safety" />
@@ -260,7 +260,21 @@
     .flagship-media { border-right: none; border-bottom: 1px solid var(--border); min-height: 250px; }
   }
   .cover-full { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+  .flagship-media.contain-chart {
+    padding: 18px;
+    background: radial-gradient(circle at 50% 0%, rgba(125,211,252,0.06), #0b0b0f 75%);
+  }
+  .cover-contain {
+    width: 100%; height: 100%; max-height: 360px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 6px;
+    transition: transform .35s ease;
+  }
   .flagship-card:hover .cover-full { transform: scale(1.03); }
+  .flagship-card:hover .cover-contain { transform: scale(1.015); }
 
   .phone-trio {
     display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%;
@@ -367,6 +381,8 @@
   @media (max-width: 520px) { .cs-item.wide { grid-column: span 1; aspect-ratio: 4 / 3; } }
   .cs-item:hover { transform: translateY(-2px); border-color: var(--accent); }
   .cs-item img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .cs-item.contain-chart { background: #0c0c10; padding: 6px; }
+  .cs-item.contain-chart img { object-fit: contain; object-position: center; background: #fff; border-radius: 8px; }
   .cs-cap {
     position: absolute; inset: auto 0 0 0; padding: 24px 10px 8px;
     background: linear-gradient(transparent, rgba(8,8,10,0.92));
@@ -426,15 +442,43 @@
   .modal-close:hover { background: rgba(255,255,255,0.16); }
   .modal-body { padding: 20px 22px 26px; display: flex; flex-direction: column; gap: 22px; }
 
-  .gallery-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 10px; }
+  /* Smooth skeleton loader for lazy/modal images */
+  @keyframes imgShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  .img-skel {
+    background: linear-gradient(90deg, #121217 25%, #1d1d26 50%, #121217 75%);
+    background-size: 200% 100%;
+    animation: imgShimmer 1.4s ease-in-out infinite;
+  }
+  .img-skel.loaded { animation: none; background: #0c0c10; }
+  .img-skel img { opacity: 0; transition: opacity .28s ease; }
+  .img-skel.loaded img { opacity: 1; }
+
+  .gallery-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 14px 10px; }
+  .gal-item {
+    display: flex; flex-direction: column; gap: 6px;
+    cursor: pointer; margin: 0;
+  }
+  .gal-item.wide { grid-column: span 2; }
+  @media (max-width: 520px) { .gal-item.wide { grid-column: span 1; } }
   .gal-thumb {
     aspect-ratio: 9 / 19; border-radius: 12px; overflow: hidden;
-    border: 1px solid var(--border); background: #0c0c10; cursor: pointer;
-    transition: border-color .16s;
+    border: 1px solid var(--border); background: #0c0c10;
+    transition: border-color .16s, transform .16s;
   }
-  .gal-thumb.wide { aspect-ratio: 16 / 10; grid-column: span 2; }
+  .gal-item.wide .gal-thumb { aspect-ratio: 16 / 10; }
   .gal-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .gal-thumb:hover { border-color: var(--accent); }
+  .gal-thumb.contain-chart { background: #ffffff; padding: 4px; }
+  .gal-thumb.contain-chart img { object-fit: contain; object-position: center; }
+  .gal-item:hover .gal-thumb { border-color: var(--accent); transform: translateY(-1px); }
+  .gal-cap {
+    font-family: var(--mono); font-size: 10.5px; line-height: 1.35;
+    color: var(--ink-dim); padding: 0 2px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .gal-item:hover .gal-cap { color: var(--ink); }
 
   .steps-list { display: flex; flex-direction: column; gap: 8px; list-style: none; }
   .steps-list li {
@@ -532,7 +576,7 @@
           Every showcase entry below uses real screenshots from the shipped app.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#work">Explore 21 Shipped Apps ↓</a>
+          <a class="btn btn-primary" id="heroCta" href="#work">Explore 21 Apps &amp; 1 Paper ↓</a>
           <a class="btn btn-ghost" href="https://orcid.org/0009-0005-4562-8883" target="_blank" rel="noopener">ORCID Research ↗</a>
           <a class="btn btn-ghost" href="https://github.com/krishna000627-pixel" target="_blank" rel="noopener">GitHub Profile ↗</a>
         </div>
@@ -544,7 +588,7 @@
     </div>
 
     <div class="metrics" id="metricsStrip">
-      <div class="metric"><div class="metric-val">21</div><div class="metric-label">Apps</div></div>
+      <div class="metric"><div class="metric-val">21 + 1</div><div class="metric-label">Apps · Paper</div></div>
       <div class="metric"><div class="metric-val">49k+</div><div class="metric-label">LOC</div></div>
       <div class="metric"><div class="metric-val">141</div><div class="metric-label">QS Tiles</div></div>
       <div class="metric"><div class="metric-val">93→0%</div><div class="metric-label">Refusal Drop</div></div>
@@ -712,8 +756,13 @@
       let mediaClass = "flagship-media";
       let media = "";
       if (firstWide) {
-        mediaClass += " edge";
-        media = `<img class="cover-full" loading="lazy" src="${photos[0].url}" alt="${esc(photos[0].cap)}">`;
+        if (photos[0].contain) {
+          mediaClass += " contain-chart";
+          media = `<img class="cover-contain" loading="lazy" src="${photos[0].url}" alt="${esc(photos[0].cap)}">`;
+        } else {
+          mediaClass += " edge";
+          media = `<img class="cover-full" loading="lazy" src="${photos[0].url}" alt="${esc(photos[0].cap)}">`;
+        }
       } else if (photos.length >= 3) {
         media = `<div class="phone-trio">${photos.slice(0, 3).map(ph => `<div class="phone-shot"><img loading="lazy" src="${ph.url}" alt="${esc(ph.cap)}"></div>`).join("")}</div>`;
       } else if (photos.length >= 1) {
@@ -789,13 +838,27 @@
       if (p.photos && p.photos[1] && p.flagship) items.push(p.photos[1]);
     });
     $("#contactSheet").innerHTML = items.map((ph, i) => `
-      <div class="cs-item ${ph.wide ? "wide" : ""}" data-cs="${i}">
+      <div class="cs-item img-skel ${ph.wide ? "wide" : ""} ${ph.contain ? "contain-chart" : ""}" data-cs="${i}">
         <img loading="lazy" src="${ph.url}" alt="${esc(ph.cap)}">
         <div class="cs-cap">${esc(ph.cap)}</div>
       </div>
     `).join("");
+    wireSkeletons($("#contactSheet"));
     $("#contactSheet").querySelectorAll("[data-cs]").forEach(el => {
       el.addEventListener("click", () => openLightbox(items, Number(el.dataset.cs)));
+    });
+  }
+
+  function wireSkeletons(root) {
+    root.querySelectorAll(".img-skel img").forEach(img => {
+      const box = img.closest(".img-skel");
+      if (!box) return;
+      if (img.complete && img.naturalWidth > 0) {
+        box.classList.add("loaded");
+      } else {
+        img.addEventListener("load", () => box.classList.add("loaded"), { once: true });
+        img.addEventListener("error", () => box.classList.add("loaded"), { once: true });
+      }
     });
   }
 
@@ -815,9 +878,12 @@
       <div>
         <div class="sec-kicker" style="margin-bottom:10px;">Screenshots (${photos.length})</div>
         <div class="gallery-strip">${photos.map((ph, i) => `
-          <div class="gal-thumb ${ph.wide ? "wide" : ""}" data-gal="${i}">
-            <img loading="lazy" src="${ph.url}" alt="${esc(ph.cap)}">
-          </div>
+          <figure class="gal-item ${ph.wide ? "wide" : ""}" data-gal="${i}">
+            <div class="gal-thumb img-skel ${ph.contain ? "contain-chart" : ""}">
+              <img loading="eager" src="${ph.url}" alt="${esc(ph.cap)}">
+            </div>
+            <figcaption class="gal-cap">${esc(ph.cap)}</figcaption>
+          </figure>
         `).join("")}</div>
       </div>
       <div>
@@ -834,6 +900,7 @@
         </div>
       </div>
     `;
+    wireSkeletons($("#detailBody"));
     $("#detailBody").querySelectorAll("[data-gal]").forEach(el => {
       el.addEventListener("click", () => openLightbox(photos, Number(el.dataset.gal)));
     });
@@ -888,6 +955,14 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
       PROJECTS = Array.isArray(data.projects) ? data.projects : [];
+      const paperCount = PROJECTS.filter(p => /preprint|paper/i.test((p.stats || "") + " " + (p.stack || []).join(" "))).length;
+      const appCount = Math.max(0, PROJECTS.length - paperCount);
+      const cta = $("#heroCta");
+      if (cta) {
+        cta.textContent = paperCount
+          ? `Explore ${appCount} Apps & ${paperCount} Paper ↓`
+          : `Explore ${PROJECTS.length} Shipped Apps ↓`;
+      }
       if (Array.isArray(data.metrics) && data.metrics.length) {
         $("#metricsStrip").innerHTML = data.metrics.slice(0, 4).map(m => `
           <div class="metric"><div class="metric-val">${esc(m.value)}</div><div class="metric-label">${esc(m.label)}</div></div>
