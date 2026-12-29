@@ -39,7 +39,7 @@
             "tagline": "Float razor-sharp assignment photos and PDF pages right over any running app.",
             "category": "Android Utilities",
             "visibility": "private",
-            "stats": "v1.1.0 · Kotlin · 17 files",
+            "stats": "v1.1.1 · Kotlin · 17 files",
             "repoUrl": "https://github.com/krishna000627-pixel/pagefloat",
             "iconUrl": "",
             "bannerUrl": "./assets/uploads/pagefloat/banner.jpg",
@@ -50,31 +50,36 @@
                 "BitmapRegionDecoder",
                 "PdfRenderer"
             ],
-            "summary": "PageFloat is an offline floating assignment reader built for multitasking alongside foreground apps like coding agents. It uses dual-layer BitmapRegionDecoder rendering for crisp native-resolution zoom up to 8x, with full edge-to-edge coverage, Fit/Fill/Stretch gallery scaling, readability filters, and instant bubble minimization.",
+            "summary": "PageFloat is an offline floating assignment reader built for multitasking alongside foreground apps like coding agents. It uses dual-layer BitmapRegionDecoder rendering for crisp native-resolution zoom up to 8x, with full edge-to-edge coverage, Fit/Fill/Stretch gallery scaling, image-only opacity (15–100%) that keeps controls sharp, readability filters, and instant bubble minimization.",
             "howItWorks": [
                 "Import assignment photos or PDF pages from your gallery, files, or directly via Share to PageFloat.",
                 "Tap Float to launch the overlay above any running app while PageFloat clears its own backdrop to stay out of the way.",
-                "Pinch-zoom razor-sharp, switch Fit / Fill / Stretch scaling, toggle readability filters, or collapse to an edge-snapping bubble."
+                "Pinch-zoom razor-sharp, adjust image-only opacity with solid controls, switch Fit / Fill / Stretch scaling, or collapse to an edge-snapping bubble."
             ],
             "photos": [
                 {
-                    "url": "./assets/uploads/pagefloat/5628-1-screen-1.jpg",
+                    "url": "./assets/uploads/pagefloat/58422-1-screen-1.jpg",
                     "cap": "Screen 1",
                     "wide": false
                 },
                 {
-                    "url": "./assets/uploads/pagefloat/10332-2-screen-2.jpg",
+                    "url": "./assets/uploads/pagefloat/60615-2-screen-2.jpg",
                     "cap": "Screen 2",
                     "wide": false
                 },
                 {
-                    "url": "./assets/uploads/pagefloat/12572-3-screen-3.jpg",
+                    "url": "./assets/uploads/pagefloat/62470-3-screen-3.jpg",
                     "cap": "Screen 3",
                     "wide": false
                 },
                 {
-                    "url": "./assets/uploads/pagefloat/24563-4-screen-4.jpg",
+                    "url": "./assets/uploads/pagefloat/67779-4-screen-4.jpg",
                     "cap": "Screen 4",
+                    "wide": false
+                },
+                {
+                    "url": "./assets/uploads/pagefloat/71014-5-screen-5.jpg",
+                    "cap": "Screen 5",
                     "wide": false
                 }
             ],
