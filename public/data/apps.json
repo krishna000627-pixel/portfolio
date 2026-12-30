@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "updatedAt": "2026-12-29",
+    "updatedAt": "2026-12-31",
     "owner": "krishna000627-pixel",
     "siteUrl": "https://krishna000627-pixel.github.io/portfolio/",
     "profile": {
@@ -31,6 +31,68 @@
         }
     ],
     "projects": [
+        {
+            "id": "agentx",
+            "flagship": true,
+            "isNew": true,
+            "title": "AgentX",
+            "tagline": "Multi-agent AI coding workspace with frosted-glass live plans, CI tracking, and 3D companions right on Android.",
+            "category": "Flagships",
+            "visibility": "public",
+            "stats": "v3.0.0-beta.44 · Kotlin · 1,039 files",
+            "repoUrl": "https://github.com/krishna000627-pixel/agentx",
+            "iconUrl": "",
+            "bannerUrl": "./assets/uploads/agentx/banner.jpg",
+            "stack": [
+                "Kotlin",
+                "Jetpack Compose",
+                "Material 3",
+                "Termux",
+                "GitHub CLI"
+            ],
+            "summary": "AgentX brings Antigravity, Claude Code, Codex, OpenCode, and DeepSeek Harness together inside a standalone Android workspace with a built-in Linux environment. It pairs real-blur frosted glass UI, live multi-step plan cards, expandable GitHub Actions runner tracking, and flexible in-app intent links with 20 animated 3D companion pets.",
+            "howItWorks": [
+                "Connect Antigravity, Claude Code, OpenCode, Codex, or local models right from the multi-agent picker.",
+                "Track multi-step builds in the docked frosted-glass Live Plan pill with Running, Paused, Stopped, and Done states.",
+                "Push code and monitor live GitHub Actions steps, failure logs, cancel, and re-run actions from a blurred slide-up phases sheet.",
+                "Jump straight to any screen with tappable agentx:// links, customize Floating chat controls presets, and test states offline inside UI Sandbox."
+            ],
+            "photos": [
+                {
+                    "url": "./assets/uploads/agentx/36139-1-screen-1.jpg",
+                    "cap": "Screen 1",
+                    "wide": false
+                },
+                {
+                    "url": "./assets/uploads/agentx/37635-2-screen-2.jpg",
+                    "cap": "Screen 2",
+                    "wide": false
+                },
+                {
+                    "url": "./assets/uploads/agentx/39255-3-screen-3.jpg",
+                    "cap": "Screen 3",
+                    "wide": false
+                },
+                {
+                    "url": "./assets/uploads/agentx/40906-4-screen-4.jpg",
+                    "cap": "Screen 4",
+                    "wide": false
+                },
+                {
+                    "url": "./assets/uploads/agentx/42435-5-screen-5.jpg",
+                    "cap": "Screen 5",
+                    "wide": false
+                },
+                {
+                    "url": "./assets/uploads/agentx/43771-6-screen-6.jpg",
+                    "cap": "Screen 6",
+                    "wide": false
+                }
+            ],
+            "bpIcon": null,
+            "bpGlow": null,
+            "bpSub": null
+        },
         {
             "id": "cyber-llm",
             "flagship": false,
